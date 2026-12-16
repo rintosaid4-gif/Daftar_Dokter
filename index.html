@@ -61,11 +61,8 @@ input, textarea{box-sizing:border-box}
 <p style="padding:20px">© 2026 Rinto Yasin</p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="koneksi.js"></script>
 <script>
-const SUPABASE_URL = "https://triegfkonjsixzhbyqte.supabase.co";
-const SUPABASE_KEY = "sb_publishable_7F5OWpb0w_scr-d5W-S7iQ_dqAMTbpI";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 document.getElementById('formPesan').addEventListener('submit', async (e) => {
   e.preventDefault();
   const nama = document.getElementById('nama').value;
