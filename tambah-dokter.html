@@ -34,11 +34,8 @@ img{width:80px;height:80px;border-radius:50%;object-fit:cover;display:block;marg
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="koneksi.js"></script>
 <script>
-const SUPABASE_URL = "https://triegfkonjsixzhbyqte.supabase.co";
-const SUPABASE_KEY = "sb_publishable_7F5OWpb0w_scr-d5W-S7iQ_dqAMTbpI";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 document.getElementById('fotoFile').addEventListener('change', e => {
   const f = e.target.files[0];
   if(f) document.getElementById('preview').src = URL.createObjectURL(f);
