@@ -1,27 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rinto Yasin - IT Developer</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#0f172a;color:white;text-align:center}
+header{padding:80px 20px}
+h1{font-size:40px;margin:0}
+p{color:#cbd5e1}
+.btn{display:inline-block;background:#38bdf8;color:black;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:20px}
+.box{background:white;color:black;margin:20px;padding:25px;border-radius:15px;text-align:left;max-width:700px;margin-left:auto;margin-right:auto}
+.box p{color:#334155}
+h2{margin-top:0;color:#0f172a}
+.skill{background:#e2e8f0;padding:8px 12px;border-radius:20px;display:inline-block;margin:5px;color:black}
+input, textarea{box-sizing:border-box}
+</style>
+</head>
+<body>
+<header>
+<h1>Halo, Saya Rinto Yasin</h1>
+<p>IT Developer | Web Developer | Maluku Utara</p>
+<a class="btn" href="#project">Lihat Project Saya</a>
+</header>
+
 <div class="box">
+<h2>Tentang Saya</h2>
+<p>Saya fokus bangun web yang cepat, aman, dan gampang dipakai. Berpengalaman bikin web topup game, landing page, dan sistem pakai Supabase & GitHub.</p>
+</div>
+
+<div class="box">
+<h2>Skills</h2>
+<span class="skill">HTML</span>
+<span class="skill">CSS</span>
+<span class="skill">JavaScript</span>
+<span class="skill">Supabase</span>
+<span class="skill">GitHub</span>
+<span class="skill">MySQL</span>
+</div>
+
+<div class="box" id="project">
+<h2>Project Saya</h2>
+<p><b>1. Melostore - Web Topup Game</b><br>Web order diamond FF, pakai GitHub + Supabase.</p>
+<p><b>2. Portfolio Website</b><br>Web ini sendiri, di-host di GitHub Pages.</p>
+<p><b>3. Sistem Kasir Sederhana</b><br>Web kasir untuk toko / UMKM.</p>
+</div>
+
+<div class="box" id="contact">
 <h2>Hubungi Saya</h2>
 <form id="formPesan">
   <input id="nama" placeholder="Nama kamu" required style="width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc">
   <input id="wa" placeholder="Nomor WA" required style="width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc">
   <textarea id="pesan" placeholder="Pesan kamu" required style="width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc"></textarea>
-  <button type="submit" style="background:#38bdf8;padding:12px;border:none;border-radius:20px;font-weight:bold;width:100%">Kirim Pesan</button>
+  <button type="submit" style="background:#38bdf8;padding:12px;border:none;border-radius:20px;font-weight:bold;width:100%;cursor:pointer">Kirim Pesan</button>
 </form>
-<p id="status" style="color:green"></p>
+<p id="status" style="color:green;font-weight:bold"></p>
+<p>WhatsApp: 0852-xxxx-xxxx<br>Instagram: @rintoyasin<br>Lokasi: Lelilef, Maluku Utara</p>
 </div>
+
+<p style="padding:20px">© 2026 Rinto Yasin</p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://triegfkonjsixzhbyqte.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7F5OWpb0w_scr-d5W-S7iQ_dqAMTbpI";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 document.getElementById('formPesan').addEventListener('submit', async (e) => {
   e.preventDefault();
   const nama = document.getElementById('nama').value;
   const wa = document.getElementById('wa').value;
   const pesan = document.getElementById('pesan').value;
-  const { error } = await supabase.from('pesan').insert([{ nama, wa, pesan }]);
-  document.getElementById('status').innerText = error ? "Gagal: " + error.message : "Pesan terkirim! Terima kasih.";
-  if(!error) e.target.reset();
+  document.getElementById('status').innerText = "Mengirim...";
+  const { error } = await supabaseClient.from('pesan').insert([{ nama, wa, pesan }]);
+  if (error) {
+    document.getElementById('status').innerText = "Gagal: " + error.message;
+    document.getElementById('status').style.color = "red";
+  } else {
+    document.getElementById('status').innerText = "Pesan terkirim! Terima kasih.";
+    document.getElementById('status').style.color = "green";
+    e.target.reset();
+  }
 });
 </script>
+</body>
+</html>
