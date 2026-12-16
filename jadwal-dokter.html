@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadwal Dokter - I-Medis WMC</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f1f5f9;padding:15px}
+h1{text-align:center;color:#0f172a}
+.card{background:white;border-radius:15px;padding:15px;margin-bottom:12px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.card img{width:70px;height:70px;border-radius:50%;object-fit:cover;background:#e2e8f0}
+.avatar{width:70px;height:70px;border-radius:50%;background:#38bdf8;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;flex-shrink:0}
+.info{flex:1}
+.info b{font-size:17px}
+.info p{margin:3px 0;color:#475569;font-size:14px}
+.jam{background:#dcfce7;color:#166534;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap}
+#loading{text-align:center;color:#64748b}
+</style>
+</head>
+<body>
+<h1>🩺 Jadwal Dokter</h1>
+<p style="text-align:center;color:#64748b;margin-top:-10px">RS WMC - I-Medis</p>
+<div id="loading">Memuat jadwal...</div>
+<div id="list"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://triegfkonjsixzhbyqte.supabase.co";
+const SUPABASE_KEY = "ISI_DENGAN_SB_PUBLISHABLE_KAMU";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function loadDokter(){
+  const { data, error } = await supabaseClient.from('dokter').select('*').eq('is_active', true).order('id');
+  const list = document.getElementById('list');
+  document.getElementById('loading').style.display = 'none';
+  if(error){ list.innerHTML = '<p style="text-align:center">Gagal: '+error.message+'</p>'; return; }
+  if(!data || data.length===0){ list.innerHTML = '<p style="text-align:center">Belum ada dokter</p>'; return; }
+  list.innerHTML = data.map(d => {
+    const foto = d.foto ? `<img src="${d.foto}">` : `<div class="avatar">${(d.nama||'D').replace('dr. ','').charAt(0)}</div>`;
+    return `<div class="card">${foto}<div class="info"><b>${d.nama}</b><p>${d.spesialis||''}</p><p>📅 ${d.hari||''}</p></div><div class="jam">${d.jam_mulai||''} - ${d.jam_selesai||''}</div></div>`;
+  }).join('');
+}
+loadDokter();
+</script>
+</body>
+</html>
