@@ -1,81 +1,27 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Portofolio personal â€” web developer, UI designer, dan digital problem solver.">
-<title>PORTOFOLIO â€” Creative Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#080b12;--panel:#101622;--muted:#929bad;--text:#f4f7fb;--line:rgba(255,255,255,.11);--lime:#c8ff52;--cyan:#65e6ff;--purple:#a78bfa}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 80% 10%,rgba(101,230,255,.10),transparent 35%),radial-gradient(ellipse at 12% 35%,rgba(167,139,250,.11),transparent 32%)}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.mono{font-family:"DM Mono",monospace;color:var(--lime);font-size:12px;letter-spacing:.13em;text-transform:uppercase}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:-.06em;font-size:20px}.brand span{color:var(--lime)}.navlinks{display:flex;gap:30px;color:#c2c9d5;font-size:13px}.navlinks a:hover{color:var(--lime)}.nav-cta,.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:var(--lime);color:#11170a;font-weight:800;font-size:13px;border:1px solid var(--lime);transition:.25s}.nav-cta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px #c8ff5233}.hero{min-height:690px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;padding:80px 0 90px}.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:26px}.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 18px var(--lime)}h1{font-size:clamp(48px,7vw,88px);line-height:.99;letter-spacing:-.075em;margin:0 0 26px;max-width:760px}h1 em{font-style:normal;color:var(--lime)}.lead{font-size:17px;line-height:1.85;color:#aab3c2;max-width:570px}.hero-actions{display:flex;gap:13px;align-items:center;margin-top:34px;flex-wrap:wrap}.btn-outline{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700}.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}.hero-note{font-family:"DM Mono";font-size:11px;color:#727e91;margin-top:25px}.visual{position:relative;min-height:430px;display:grid;place-items:center}.orb{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e7ffad 0,#c8ff52 13%,#4b7c3b 38%,#17291f 67%,#0b1118 72%);box-shadow:0 0 90px #c8ff5225, inset -25px -25px 55px #05090d;animation:float 6s ease-in-out infinite}.orbit{position:absolute;width:420px;height:420px;border:1px solid #c8ff5233;border-radius:50%;transform:rotate(-25deg) scaleY(.36)}.orbit.two{width:470px;height:470px;transform:rotate(55deg) scaleY(.35);border-color:#65e6ff44}.float-card{position:absolute;padding:15px 18px;background:#111a27dd;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;font-size:12px;box-shadow:0 20px 60px #0005}.float-card strong{display:block;font-size:17px;margin-top:5px}.fc1{top:45px;right:0}.fc2{bottom:55px;left:0}.fc3{bottom:12px;right:15px;color:var(--lime)}@keyframes float{50%{transform:translateY(-16px) rotate(5deg)}}section{padding:100px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.section-head h2{font-size:clamp(34px,5vw,54px);letter-spacing:-.06em;margin:10px 0 0}.section-head p{color:var(--muted);max-width:390px;line-height:1.7;font-size:14px}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px}.about-card{padding:30px;border-radius:22px;background:linear-gradient(145deg,#172131,#0d121c);border:1px solid var(--line);min-height:260px;display:flex;flex-direction:column;justify-content:space-between}.about-card .big{font-size:58px;letter-spacing:-.08em;font-weight:800;color:var(--lime)}.about-copy{font-size:17px;line-height:1.9;color:#b5bfcd}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}.stat{border-top:1px solid var(--line);padding-top:17px}.stat strong{font-size:24px;display:block}.stat span{font-size:11px;color:var(--muted)}.skills{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.chip{border:1px solid var(--line);padding:10px 14px;border-radius:999px;color:#d4dbe5;font-size:12px}.chip:hover{border-color:var(--lime);color:var(--lime)}.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s}.project:hover{transform:translateY(-6px);border-color:#c8ff5266}.project-art{height:220px;position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#1d2a3c,#101722)}.project-art:before,.project-art:after{content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;width:260px;height:260px}.project-art:after{width:190px;height:190px}.art-icon{font-size:72px;z-index:1;filter:drop-shadow(0 15px 20px #0008)}.project:nth-child(2) .project-art{background:linear-gradient(135deg,#282044,#151126)}.project:nth-child(3) .project-art{background:linear-gradient(135deg,#173a3b,#0c2024)}.project:nth-child(4) .project-art{background:linear-gradient(135deg,#3a2530,#1b121b)}.project-body{padding:24px}.project-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.project-top span{font:11px "DM Mono";color:var(--lime)}.project h3{font-size:21px;margin:15px 0 8px;letter-spacing:-.04em}.project p{font-size:13px;line-height:1.75;color:var(--muted);margin:0}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tags span{font-size:10px;color:#aeb8c7;background:#ffffff09;padding:7px 9px;border-radius:6px}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{padding:26px;border:1px solid var(--line);border-radius:18px;background:#0e1420}.service .num{font:12px "DM Mono";color:var(--lime)}.service h3{font-size:19px;margin:32px 0 10px}.service p{color:var(--muted);font-size:13px;line-height:1.8}.contact{background:linear-gradient(135deg,#c8ff52,#a6f1a0);color:#10170c;border-radius:26px;padding:clamp(30px,6vw,70px);display:flex;justify-content:space-between;align-items:center;gap:30px}.contact .mono{color:#32471b}.contact h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.07em;line-height:1.05;margin:14px 0}.contact p{color:#35462a;max-width:500px;line-height:1.7}.contact .btn{background:#10170c;color:#d8ff8b;border-color:#10170c;white-space:nowrap}.footer{padding:30px 0;display:flex;justify-content:space-between;gap:20px;color:#778295;font-size:11px}.footer strong{color:#dce4ee}.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.show{opacity:1;transform:none}
-@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:65px 0 50px;min-height:auto}.visual{min-height:350px}.orb{width:260px}.orbit{width:330px;height:330px}.orbit.two{width:370px;height:370px}.about-grid{grid-template-columns:1fr;gap:25px}.projects{grid-template-columns:1fr}.services{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:16px}.contact{display:block}.contact .btn{margin-top:15px}.footer{flex-direction:column}.wrap{width:min(100% - 34px,1160px)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-<header class="wrap nav">
-  <a class="brand" href="#home">PORTO<span>FOLIO.</span></a>
-  <nav class="navlinks"><a href="#about">Tentang</a><a href="#projects">Proyek</a><a href="#skills">Keahlian</a><a href="#contact">Kontak</a></nav>
-  <a class="nav-cta" href="#contact">Hubungi Saya â†—</a>
-</header>
-<main>
-<section class="wrap hero" id="home">
-  <div>
-    <div class="eyebrow"><span class="dot"></span><span class="mono">Terbuka untuk peluang baru</span></div>
-    <h1>Membangun ide.<br><em>Menciptakan</em><br>pengalaman digital.</h1>
-    <p class="lead">Halo, saya <strong>[NAMA ANDA]</strong> â€” developer dan kreator digital yang mengubah ide menjadi website, aplikasi, dan sistem yang bermanfaat.</p>
-    <div class="hero-actions"><a class="btn" href="#projects">Jelajahi Karya <span>â†˜</span></a><a class="btn-outline" href="#about">Kenali Saya <span>â†—</span></a></div>
-    <div class="hero-note">WEB DEVELOPMENT Â· UI/UX Â· DIGITAL SOLUTIONS</div>
-  </div>
-  <div class="visual" aria-label="Ilustrasi bola futuristik"><div class="orbit"></div><div class="orbit two"></div><div class="orb"></div><div class="float-card fc1">FOCUS<strong>Build with purpose.</strong></div><div class="float-card fc2">CREATIVE MODE<strong>Always learning â†—</strong></div><div class="float-card fc3">â— AVAILABLE</div></div>
-</section>
-<section id="about">
- <div class="wrap">
-  <div class="section-head reveal"><div><div class="mono">01 / Tentang Saya</div><h2>Teknologi dengan<br>sentuhan manusia.</h2></div><p>Saya percaya teknologi terbaik bukan hanya terlihat hebat, tetapi juga menyelesaikan masalah nyata dan mudah digunakan.</p></div>
-  <div class="about-grid reveal">
-   <div class="about-card"><div class="mono">MY MINDSET / 2026</div><div class="big">Think.<br>Build.<br>Improve.</div><div style="color:#929bad;font-size:12px">Kreativitas bertemu solusi.</div></div>
-   <div><p class="about-copy">Saya senang merancang dan mengembangkan solusi digital dari awal â€” mulai dari memahami kebutuhan, menyusun alur, membangun antarmuka, hingga memastikan sistem berjalan dengan baik. Saya menikmati tantangan, detail, dan proses belajar hal baru.</p>
-    <div class="stats"><div class="stat"><strong>01</strong><span>Berpikir solutif</span></div><div class="stat"><strong>02</strong><span>Fokus pengguna</span></div><div class="stat"><strong>03</strong><span>Terus berkembang</span></div></div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="projects">
- <div class="wrap">
-  <div class="section-head reveal"><div><div class="mono">02 / Karya Pilihan</div><h2>Proyek yang<br>punya tujuan.</h2></div><p>Beberapa contoh proyek sistem dan aplikasi. Ganti deskripsi, tautan, dan teknologi sesuai hasil karya yang ingin ditampilkan.</p></div>
-  <div class="projects">
-   <article class="project reveal"><div class="project-art"><div class="art-icon">ðŸ¥</div></div><div class="project-body"><div class="project-top"><span>01 â€” HEALTHCARE SYSTEM</span><span>â†—</span></div><h3>iMedis WMC</h3><p>Aplikasi informasi rumah sakit untuk pengelolaan akun petugas, verifikasi admin, profil, dan alur layanan digital.</p><div class="tags"><span>Flutter</span><span>Supabase</span><span>Dart</span></div></div></article>
-   <article class="project reveal"><div class="project-art"><div class="art-icon">ðŸ–¥ï¸</div></div><div class="project-body"><div class="project-top"><span>02 â€” WEB APPLICATION</span><span>â†—</span></div><h3>SIMWMC</h3><p>Sistem informasi berbasis web dengan autentikasi, dashboard admin, manajemen pengguna, dan pencatatan aktivitas.</p><div class="tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span></div></div></article>
-   <article class="project reveal"><div class="project-art"><div class="art-icon">ðŸ¡</div></div><div class="project-body"><div class="project-top"><span>03 â€” COMMUNITY PLATFORM</span><span>â†—</span></div><h3>Morotai Kos</h3><p>Platform listing kos dengan pengelolaan data, verifikasi, media foto/video, serta fitur interaksi pengguna.</p><div class="tags"><span>PHP</span><span>Supabase Storage</span><span>MySQL</span></div></div></article>
-   <article class="project reveal"><div class="project-art"><div class="art-icon">ðŸŽ“</div></div><div class="project-body"><div class="project-top"><span>04 â€” EDUCATION DASHBOARD</span><span>â†—</span></div><h3>Dashboard MTs Morodai</h3><p>Dashboard sekolah dengan manajemen menu berbasis hak akses, visualisasi data, dan antarmuka responsif.</p><div class="tags"><span>PHP</span><span>Bootstrap</span><span>Chart.js</span></div></div></article>
-  </div>
- </div>
-</section>
-<section id="skills">
- <div class="wrap">
-  <div class="section-head reveal"><div><div class="mono">03 / Keahlian</div><h2>Tools of the trade.</h2></div><p>Teknologi yang dapat dicantumkan sesuai kemampuan dan pengalaman nyata.</p></div>
-  <div class="services reveal">
-   <div class="service"><div class="num">01 / DEVELOPMENT</div><h3>Web & App Development</h3><p>Membangun aplikasi web dan mobile yang responsif, fungsional, dan mudah dikembangkan.</p></div>
-   <div class="service"><div class="num">02 / DATA & BACKEND</div><h3>Database & Integration</h3><p>Mengelola data, autentikasi, API, penyimpanan file, dan integrasi layanan backend.</p></div>
-   <div class="service"><div class="num">03 / EXPERIENCE</div><h3>UI & User Experience</h3><p>Menyusun tampilan yang rapi, konsisten, mudah dipahami, dan nyaman digunakan.</p></div>
-  </div>
-  <div class="skills reveal"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Supabase</span><span class="chip">Bootstrap</span><span class="chip">Git</span></div>
- </div>
-</section>
-<section id="contact" style="border:0;padding-top:30px">
- <div class="wrap">
-  <div class="contact reveal"><div><div class="mono">04 / Mari Terhubung</div><h2>Punya ide hebat?<br>Mari wujudkan.</h2><p>Saya terbuka untuk kolaborasi, proyek menarik, dan kesempatan baru. Ceritakan apa yang sedang Anda bangun.</p></div><a class="btn" href="mailto:emailanda@example.com">Kirim Email â†—</a></div>
- </div>
-</section>
-</main>
-<footer class="wrap footer"><div><strong>[NAMA ANDA]</strong> Â· Personal Portfolio</div><div>Â© <span id="year"></span> â€” Dibuat dengan ide dan semangat.</div><div><a href="#home">Kembali ke atas â†‘</a></div></footer>
+<div class="box">
+<h2>Hubungi Saya</h2>
+<form id="formPesan">
+  <input id="nama" placeholder="Nama kamu" required style="width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc">
+  <input id="wa" placeholder="Nomor WA" required style="width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc">
+  <textarea id="pesan" placeholder="Pesan kamu" required style="width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc"></textarea>
+  <button type="submit" style="background:#38bdf8;padding:12px;border:none;border-radius:20px;font-weight:bold;width:100%">Kirim Pesan</button>
+</form>
+<p id="status" style="color:green"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const SUPABASE_URL = "https://triegfkonjsixzhbyqte.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7F5OWpb0w_scr-d5W-S7iQ_dqAMTbpI";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+document.getElementById('formPesan').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nama = document.getElementById('nama').value;
+  const wa = document.getElementById('wa').value;
+  const pesan = document.getElementById('pesan').value;
+  const { error } = await supabase.from('pesan').insert([{ nama, wa, pesan }]);
+  document.getElementById('status').innerText = error ? "Gagal: " + error.message : "Pesan terkirim! Terima kasih.";
+  if(!error) e.target.reset();
+});
 </script>
-</body>
-</html>
