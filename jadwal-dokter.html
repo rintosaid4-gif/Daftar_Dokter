@@ -24,11 +24,8 @@ h1{text-align:center;color:#0f172a}
 <div id="list"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="koneksi.js"></script>
 <script>
-const SUPABASE_URL = "https://triegfkonjsixzhbyqte.supabase.co";
-const SUPABASE_KEY = "sb_publishable_7F5OWpb0w_scr-d5W-S7iQ_dqAMTbpI";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 async function loadDokter(){
   const { data, error } = await supabaseClient.from('dokter').select('*').eq('is_active', true).order('id');
   const list = document.getElementById('list');
