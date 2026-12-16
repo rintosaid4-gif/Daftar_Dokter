@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<script>
+  if(localStorage.getItem('sudah_login') !== 'ya'){
+    window.location.href = 'login.html'; }
+</script>
+  
 <title>Rinto Yasin - IT Developer</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#0f172a;color:white;text-align:center}
