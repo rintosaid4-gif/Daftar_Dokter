@@ -3,161 +3,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rinto Yasin - IT Developer</title>
+<title>CAT INTERNAL - Pribadi</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="koneksi.js"></script>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#0f172a;color:white;text-align:center}
-header{padding:80px 20px}
-h1{font-size:40px;margin:0}
-p{color:#cbd5e1}
-.btn{display:inline-block;background:#38bdf8;color:black;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:20px}
-.box{background:white;color:black;margin:20px;padding:25px;border-radius:15px;text-align:left;max-width:700px;margin-left:auto;margin-right:auto}
-.box p{color:#334155}
-h2{margin-top:0;color:#0f172a}
-.skill{background:#e2e8f0;padding:8px 12px;border-radius:20px;display:inline-block;margin:5px;color:black}
-input, textarea{box-sizing:border-box}
-/* CHAT WA STYLE */
-#chatBox{height:350px;overflow-y:auto;background:#ece5dd;padding:10px;border-radius:12px;display:flex;flex-direction:column;gap:8px}
-.bubble{max-width:80%;padding:8px 12px;border-radius:12px;font-size:14px;word-wrap:break-word}
-.me{align-self:flex-end;background:#d9fdd3;color:#111}
-.admin{align-self:flex-start;background:white;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.bubble img{max-width:100%;border-radius:8px;margin-top:5px}
-.bubble small{display:block;font-size:11px;color:#667781;margin-top:4px;text-align:right}
-.file-link{display:block;background:#f0f2f5;padding:10px;border-radius:8px;text-decoration:none;color:#111;margin-top:5px;font-weight:bold}
-.chat-input{display:flex;gap:5px;margin-top:10px;align-items:center}
-.chat-input input[type=text]{flex:1;padding:12px;border-radius:20px;border:1px solid #ccc}
-.icon-btn{background:#f0f2f5;border:none;font-size:20px;width:42px;height:42px;border-radius:50%;cursor:pointer}
-.send-btn{background:#00a884;color:white;border:none;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0f0f0;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;background:#fff;min-height:100vh;display:flex;flex-direction:column;position:relative;padding-bottom:70px}
+.header{background:#f8f9fa;padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:42px;height:42px;background:#075e54;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.logo b{color:#075e54;font-size:20px}
+.profile{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:8px solid #f0f0f0}
+.avatar{width:58px;height:58px;border-radius:50%;background:#d9f0e8;color:#075e54;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;flex-shrink:0}
+.profile-info{flex:1}
+.profile-info b{font-size:17px}
+.profile-info p{font-size:13px;color:#555}
+.online{color:#25d366;font-size:13px;font-weight:bold}
+.login-box{padding:20px}
+.login-box h2{text-align:center;color:#075e54;margin-bottom:15px}
+.login-box input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:15px;outline:none}
+.login-box button{width:100%;padding:14px;background:#009688;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.add-box{padding:12px}
+.add-box label{font-size:12px;color:#555}
+.add-row{display:flex;gap:8px;margin-top:8px}
+.add-row input{flex:1;padding:12px;border:1px solid #ddd;border-radius:8px;outline:none}
+.add-row button{background:#009688;color:#fff;border:none;padding:0 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+.search{padding:8px 12px}
+.search input{width:100%;padding:12px;border:none;background:#f0f2f5;border-radius:8px;outline:none}
+.chat-item{display:flex;gap:12px;padding:12px;align-items:center;cursor:pointer;border-bottom:1px solid #f5f5f5}
+.chat-item .avatar{width:52px;height:52px;font-size:22px}
+.chat-item-info{flex:1;min-width:0}
+.chat-item-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item-info p{font-size:13px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time{font-size:12px;color:#666}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 0;z-index:20}
+.nav-item{text-align:center;color:#666;font-size:12px;flex:1}
+.nav-item.active{color:#009688}
+.nav-item div{font-size:22px}
+.chat-room{display:none;flex-direction:column;min-height:100vh;background:#ece5dd}
+.chat-room-header{background:#075e54;color:#fff;padding:10px;display:flex;align-items:center;gap:10px}
+.chat-room-header .avatar{width:40px;height:40px;font-size:18px;background:#fff}
+.messages{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.bubble{max-width:80%;padding:8px 10px;border-radius:8px;font-size:15px}
+.bubble.me{align-self:flex-end;background:#dcf8c6}
+.bubble.other{align-self:flex-start;background:#fff}
+.bubble small{display:block;text-align:right;font-size:10px;color:#666}
+.input-bar{display:flex;gap:8px;padding:8px;background:#f0f0f0;position:sticky;bottom:70px}
+.input-bar input{flex:1;padding:12px;border:none;border-radius:25px;outline:none}
+.input-bar button{width:45px;height:45px;border:none;border-radius:50%;background:#00a884;color:#fff;font-size:20px;cursor:pointer}
+.toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;display:none;z-index:100}
 </style>
 </head>
 <body>
-<header>
-<h1>Halo, Saya Rinto Yasin</h1>
-<p>IT Developer | Web Developer | Maluku Utara</p>
-<a class="btn" href="#project">Lihat Project Saya</a>
-</header>
-
-<div class="box">
-<h2>Tentang Saya</h2>
-<p>Saya fokus bangun web yang cepat, aman, dan gampang dipakai. Berpengalaman bikin web topup game, landing page, dan sistem pakai Supabase & GitHub.</p>
-</div>
-
-<div class="box">
-<h2>Skills</h2>
-<span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">Supabase</span><span class="skill">GitHub</span><span class="skill">MySQL</span>
-</div>
-
-<div class="box" id="project">
-<h2>Project Saya</h2>
-<p><b>1. Melostore - Web Topup Game</b><br>Web order diamond FF, pakai GitHub + Supabase.</p>
-<p><b>2. Portfolio Website</b><br>Web ini sendiri, di-host di GitHub Pages.</p>
-<p><b>3. Sistem Kasir Sederhana</b><br>Web kasir untuk toko / UMKM.</p>
-</div>
-
-<div class="box" id="contact">
-<h2>Chat Pribadi 💬</h2>
-<p style="font-size:13px">Tanpa login. Langsung chat kayak WA, bisa kirim gambar & PDF.</p>
-
-<!-- ISI DATA SEKALI -->
-<div id="formIdentitas">
-  <input id="nama" placeholder="Nama kamu" style="width:100%;padding:12px;margin:5px 0;border-radius:8px;border:1px solid #ccc">
-  <input id="wa" placeholder="Nomor WA" style="width:100%;padding:12px;margin:5px 0;border-radius:8px;border:1px solid #ccc">
-  <button onclick="mulaiChat()" style="background:#00a884;color:white;padding:12px;border:none;border-radius:20px;font-weight:bold;width:100%;cursor:pointer">Mulai Chat</button>
-</div>
-
-<!-- AREA CHAT -->
-<div id="areaChat" style="display:none">
-  <p id="infoUser" style="font-size:13px;font-weight:bold"></p>
-  <div id="chatBox"></div>
-  <div class="chat-input">
-    <label class="icon-btn" style="display:flex;align-items:center;justify-content:center">📎<input type="file" id="fileInput" hidden accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.mp4,.mp3"></label>
-    <input type="text" id="inputPesan" placeholder="Ketik pesan...">
-    <button class="send-btn" onclick="kirimPesan()">➤</button>
+<!-- LOGIN -->
+<div class="app" id="loginPage">
+  <div class="header"><div class="logo"><div class="logo-icon">💬</div><b>CAT INTERNAL</b></div></div>
+  <div class="login-box">
+    <h2>Masuk Pake Nomor HP</h2>
+    <input id="loginNama" placeholder="Nama Kamu (cth: Rinto Said)">
+    <input id="loginHP" placeholder="Nomor HP (cth: 081355330573)" inputmode="numeric">
+    <button onclick="login()">MASUK CHAT →</button>
+    <p style="font-size:12px;color:#888;text-align:center;margin-top:12px">Nomor HP jadi ID kamu. Orang lain chat kamu pake nomor ini.</p>
   </div>
-  <p id="status" style="font-size:12px;color:green"></p>
-  <button onclick="gantiAkun()" style="background:none;border:none;color:#00a884;cursor:pointer;font-size:12px">Ganti Nama / WA</button>
-</div>
-<p>WhatsApp: 0852-xxxx-xxxx<br>Instagram: @rintoyasin<br>Lokasi: Lelilef, Maluku Utara</p>
 </div>
 
-<p style="padding:20px">© 2026 Rinto Yasin</p>
+<!-- LIST CHAT -->
+<div class="app" id="mainApp" style="display:none">
+  <div class="header"><div class="logo"><div class="logo-icon">💬</div><b>CAT INTERNAL</b></div><span onclick="logout()" style="cursor:pointer">↪ Logout</span></div>
+  <div class="profile"><div class="avatar" id="myAvatar">R</div><div class="profile-info"><b id="myName">...</b><p>Nomor HP: <span id="myHP">...</span></p></div><div class="online">● Online</div></div>
+  <div class="add-box"><label>👥 TAMBAHKAN KONTAK DENGAN NOMOR HP</label><div class="add-row"><input id="hpInput" placeholder="Masukkan nomor HP"><button onclick="tambahKontak()">+ Tambah</button></div></div>
+  <div class="search"><input id="searchInput" placeholder="Cari nama atau nomor HP..." oninput="renderList()"></div>
+  <div id="chatList"></div>
+  <div class="bottom-nav"><div class="nav-item active"><div>💬</div><b>CAT</b></div><div class="nav-item"><div>◎</div><b>Status</b></div><div class="nav-item"><div>👥</div><b>Komunitas</b></div><div class="nav-item"><div>📞</div><b>Telepon</b></div></div>
+</div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="koneksi.js"></script>
+<!-- ROOM CHAT -->
+<div class="app chat-room" id="chatRoom">
+  <div class="chat-room-header"><span onclick="kembali()" style="font-size:22px;cursor:pointer">←</span><div class="avatar" id="chatAvatar">R</div><div style="flex:1"><b id="chatName">Nama</b><br><small>Online</small></div><span>📞</span></div>
+  <div class="messages" id="messages"></div>
+  <div class="input-bar"><input id="pesanInput" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter') kirimPesan()"><button onclick="kirimPesan()">➤</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
-let namaUser = localStorage.getItem('chat_nama') || '';
-let waUser = localStorage.getItem('chat_wa') || '';
-let fileTerpilih = null;
+// ===== KONEKSI UDAH DI koneksi.js, NGGAK ADA KEY DI SINI LAGI! =====
+// supabaseClient diambil dari koneksi.js
 
-if(namaUser && waUser){
-  document.getElementById('nama').value = namaUser;
-  document.getElementById('wa').value = waUser;
-  mulaiChat();
+let myNama = localStorage.getItem('cat_nama') || '';
+let myHP = localStorage.getItem('cat_hp') || '';
+let contacts = JSON.parse(localStorage.getItem('cat_kontak')||'[]');
+let currentHP = null, currentNama = '', currentConvId = '';
+let channel = null;
+
+function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000);}
+function buatConvId(a,b){ return [a,b].sort().join('_'); }
+
+async function login(){
+  let nama=document.getElementById('loginNama').value.trim();
+  let hp=document.getElementById('loginHP').value.trim();
+  if(!nama||!hp) return toast('Isi nama & nomor HP dulu!');
+  myNama=nama; myHP=hp;
+  localStorage.setItem('cat_nama',nama); localStorage.setItem('cat_hp',hp);
+  await supabaseClient.from('users_chat').upsert({wa:hp, nama:nama, status:'Online'});
+  tampilkanMain();
+}
+function tampilkanMain(){
+  if(!myHP){ return; }
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('mainApp').style.display='flex';
+  document.getElementById('myName').innerText=myNama;
+  document.getElementById('myHP').innerText=myHP;
+  document.getElementById('myAvatar').innerText=myNama[0].toUpperCase();
+  renderList();
+}
+function logout(){ localStorage.clear(); location.reload(); }
+
+async function tambahKontak(){
+  let hp=document.getElementById('hpInput').value.trim();
+  if(!hp) return toast('Masukkan nomor HP!');
+  if(hp===myHP) return toast('Itu nomor kamu sendiri!');
+  let {data} = await supabaseClient.from('users_chat').select('*').eq('wa',hp).single();
+  let nama = data ? data.nama : prompt('Nomor belum daftar, masukkan nama untuk '+hp);
+  if(!nama) return;
+  if(contacts.find(c=>c.hp===hp)) return toast('Sudah ada!');
+  contacts.unshift({nama,hp});
+  localStorage.setItem('cat_kontak',JSON.stringify(contacts));
+  document.getElementById('hpInput').value='';
+  renderList(); toast('Kontak ditambah: '+nama);
 }
 
-function mulaiChat(){
-  namaUser = document.getElementById('nama').value.trim();
-  waUser = document.getElementById('wa').value.trim();
-  if(!namaUser || !waUser){ alert('Isi Nama & WA dulu!'); return; }
-  localStorage.setItem('chat_nama', namaUser);
-  localStorage.setItem('chat_wa', waUser);
-  document.getElementById('formIdentitas').style.display = 'none';
-  document.getElementById('areaChat').style.display = 'block';
-  document.getElementById('infoUser').innerText = 'Chat sebagai: ' + namaUser + ' (' + waUser + ')';
-  loadChat();
-}
-function gantiAkun(){
-  localStorage.removeItem('chat_nama'); localStorage.removeItem('chat_wa');
-  location.reload();
-}
-
-// TAMPILKAN CHAT
-async function loadChat(){
-  const { data } = await supabaseClient.from('pesan').select('*').eq('wa', waUser).order('created_at', {ascending:true});
-  const box = document.getElementById('chatBox');
-  box.innerHTML = '';
-  if(!data || data.length===0){ box.innerHTML = '<p style="text-align:center;color:#667781;font-size:13px">Halo '+namaUser+'! Silakan kirim pesan, gambar / PDF di sini 👋</p>'; return; }
-  data.forEach(p => {
-    const div = document.createElement('div');
-    div.className = 'bubble ' + (p.pengirim === 'admin' ? 'admin' : 'me');
-    let isi = '';
-    if(p.tipe_pesan === 'gambar' && p.file_url) isi = (p.pesan ? p.pesan+'<br>' : '') + '<img src="'+p.file_url+'">';
-    else if((p.tipe_pesan === 'pdf' || p.tipe_pesan === 'file') && p.file_url) isi = (p.pesan ? p.pesan+'<br>' : '') + '<a class="file-link" href="'+p.file_url+'" target="_blank">📄 '+ (p.file_nama||'Lihat File') +' ⬇️</a>';
-    else isi = p.pesan;
-    div.innerHTML = isi + '<small>' + new Date(p.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) + '</small>';
-    box.appendChild(div);
+async function renderList(){
+  let q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+  let list=document.getElementById('chatList'); list.innerHTML='';
+  let {data:percakapan} = await supabaseClient.from('percakapan').select('*').or(`user1_wa.eq.${myHP},user2_wa.eq.${myHP}`).order('jam_terakhir',{ascending:false});
+  let gabung = [...contacts];
+  if(percakapan) percakapan.forEach(p=>{
+    let lawanHP = p.user1_wa===myHP ? p.user2_wa : p.user1_wa;
+    if(!gabung.find(c=>c.hp===lawanHP)) gabung.push({nama:lawanHP, hp:lawanHP, pesanTerakhir:p.pesan_terakhir});
   });
-  box.scrollTop = box.scrollHeight;
+  gabung.filter(c=>c.nama.toLowerCase().includes(q)||c.hp.includes(q)).forEach(c=>{
+    let last = percakapan?.find(p=>p.user1_wa===c.hp||p.user2_wa===c.hp)?.pesan_terakhir || c.pesanTerakhir || 'Klik untuk chat';
+    let div=document.createElement('div'); div.className='chat-item'; div.onclick=()=>bukaChat(c.hp,c.nama);
+    div.innerHTML=`<div class="avatar">${c.nama[0].toUpperCase()}</div><div class="chat-item-info"><b>${c.nama}</b><p>${last}</p></div><span class="time">${c.hp}</span>`;
+    list.appendChild(div);
+  });
+  if(list.innerHTML==='') list.innerHTML='<p style="text-align:center;color:#999;padding:20px">Belum ada kontak. Tambah pake nomor HP di atas!</p>';
 }
 
-// PILIH FILE
-document.getElementById('fileInput').addEventListener('change', async (e)=>{
-  const file = e.target.files[0];
-  if(!file) return;
-  document.getElementById('status').innerText = 'Upload ' + file.name + '...';
-  const namaFile = Date.now() + '_' + file.name.replace(/\s/g,'_');
-  const { error: upErr } = await supabaseClient.storage.from('chat-files').upload(namaFile, file);
-  if(upErr){ alert('Gagal upload: ' + upErr.message); return; }
-  const { data: urlData } = supabaseClient.storage.from('chat-files').getPublicUrl(namaFile);
-  let tipe = 'file';
-  if(file.type.startsWith('image/')) tipe = 'gambar';
-  else if(file.type === 'application/pdf') tipe = 'pdf';
-  const { error } = await supabaseClient.from('pesan').insert([{ nama: namaUser, wa: waUser, pesan: 'Mengirim file: ' + file.name, pengirim: 'user', tipe_pesan: tipe, file_url: urlData.publicUrl, file_nama: file.name, file_tipe: file.type, file_ukuran: file.size }]);
-  if(error) alert(error.message); else { document.getElementById('status').innerText = 'File terkirim!'; e.target.value=''; loadChat(); }
-});
+async function bukaChat(hp,nama){
+  currentHP=hp; currentNama=nama; currentConvId=buatConvId(myHP,hp);
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('chatRoom').style.display='flex';
+  document.getElementById('chatName').innerText=nama;
+  document.getElementById('chatAvatar').innerText=nama[0].toUpperCase();
+  await loadPesan();
+  if(channel) supabaseClient.removeChannel(channel);
+  channel = supabaseClient.channel('chat-'+currentConvId)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'pesan',filter:`conversation_id=eq.${currentConvId}`},()=>loadPesan())
+    .subscribe();
+}
+function kembali(){ document.getElementById('chatRoom').style.display='none'; document.getElementById('mainApp').style.display='flex'; renderList(); }
 
-// KIRIM TEKS
+async function loadPesan(){
+  let {data} = await supabaseClient.from('pesan').select('*').eq('conversation_id',currentConvId).order('created_at',{ascending:true});
+  let box=document.getElementById('messages'); box.innerHTML='';
+  (data||[]).forEach(m=>{
+    let d=document.createElement('div'); d.className='bubble '+(m.pengirim_wa===myHP?'me':'other');
+    d.innerHTML=`<div>${m.pesan}</div><small>${new Date(m.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</small>`;
+    box.appendChild(d);
+  });
+  box.scrollTop=box.scrollHeight;
+}
+
 async function kirimPesan(){
-  const input = document.getElementById('inputPesan');
-  const teks = input.value.trim();
-  if(!teks) return;
-  input.value = '';
-  const { error } = await supabaseClient.from('pesan').insert([{ nama: namaUser, wa: waUser, pesan: teks, pengirim: 'user', tipe_pesan: 'teks' }]);
-  if(error) alert(error.message); else loadChat();
+  let inp=document.getElementById('pesanInput'); let teks=inp.value.trim(); if(!teks) return;
+  inp.value='';
+  let {error} = await supabaseClient.from('pesan').insert({
+    nama: myNama, wa: myHP,
+    pengirim_wa: myHP, penerima_wa: currentHP,
+    conversation_id: currentConvId,
+    pesan: teks, pengirim: 'user', tipe_pesan: 'teks'
+  });
+  if(error) toast('Gagal: '+error.message);
+  else loadPesan();
 }
-document.getElementById('inputPesan').addEventListener('keypress', e => { if(e.key === 'Enter') kirimPesan(); });
 
-// AUTO REFRESH BIAR KAYAK WA (BALASAN ADMIN MUNCUL SENDIRI)
-setInterval(()=>{ if(waUser) loadChat(); }, 3000);
+if(myHP && myNama){ document.getElementById('loginNama').value=myNama; document.getElementById('loginHP').value=myHP; tampilkanMain(); }
 </script>
 </body>
 </html>
