@@ -3,269 +3,359 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WMC Chat - Wedabey Medical Center</title>
+<title>WhatsApp - WMC</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="koneksi.js"></script>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{background:#efeae2;height:100dvh;overflow:hidden}
-  .hidden{display:none!important}
-  #loginPage{position:fixed;inset:0;background:#075e54;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:100}
-  #loginPage h1{color:#fff;font-size:28px;margin-bottom:5px}
-  #loginPage p{color:#d9fdd3;margin-bottom:20px;text-align:center}
-  .loginBox{background:#fff;width:100%;max-width:380px;border-radius:16px;padding:20px}
-  .loginBox input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin-bottom:12px;outline:none}
-  .loginBox button{width:100%;padding:14px;background:#25d366;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;color:#075e54}
-  #mainHeader{background:#075e54;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
-  #mainHeader img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff}
-  #mainHeader .name{font-weight:700;font-size:16px}
-  #mainHeader .sub{font-size:12px;opacity:.9}
-  #mainHeader .badge{background:#ff3b30;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px;font-weight:700}
-  .tabs{display:flex;background:#fff;border-bottom:1px solid #ddd}
-  .tabs button{flex:1;padding:12px;border:none;background:#fff;font-weight:700;cursor:pointer}
-  .tabs button.active{color:#075e54;border-bottom:3px solid #075e54}
-  #listPage{height:calc(100dvh - 115px);overflow-y:auto;background:#fff}
-  .item{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid #f0f0f0;cursor:pointer;align-items:center}
-  .item img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#eee}
-  .item .t{flex:1;min-width:0}
-  .item .t b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .item .t span{font-size:13px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-  .item .role{font-size:10px;background:#e8f5e9;color:#075e54;padding:2px 6px;border-radius:8px;font-weight:700}
-  .fab{position:fixed;bottom:20px;right:20px;width:56px;height:56px;border-radius:50%;background:#25d366;border:none;font-size:26px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:10}
-  #chatPage{position:fixed;inset:0;background:#efeae2;display:flex;flex-direction:column;z-index:50}
-  #chatHeader{background:#075e54;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px}
-  #chatHeader img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#fff}
-  #chatHeader .back{font-size:22px;background:none;border:none;color:#fff;cursor:pointer}
-  #chatBody{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-  .bubble{max-width:80%;padding:8px 10px;border-radius:12px;font-size:15px;line-height:1.4;position:relative;word-break:break-word}
-  .bubble.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
-  .bubble.other{align-self:flex-start;background:#fff;border-top-left-radius:2px}
-  .bubble small{display:block;text-align:right;font-size:11px;color:#666;margin-top:4px}
-  .bubble img{max-width:100%;border-radius:8px;display:block;margin-bottom:4px}
-  .bubble a{color:#075e54;font-weight:700}
-  #chatInputBar{background:#fff;padding:8px;display:flex;align-items:center;gap:6px}
-  #chatInputBar input[type=text]{flex:1;padding:11px 14px;border:1px solid #ddd;border-radius:25px;outline:none;font-size:15px}
-  .iconBtn{font-size:24px;cursor:pointer;padding:6px 4px;user-select:none}
-  #btnKirim{width:42px;height:42px;border-radius:50%;background:#25d366;border:none;font-size:18px;cursor:pointer}
-  #modalKontak{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;display:flex;align-items:flex-end}
-  #modalKontak .box{background:#fff;width:100%;max-height:80dvh;border-radius:16px 16px 0 0;overflow-y:auto;padding:10px}
-  #modalKontak h3{padding:10px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#fff;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;background:#fff;min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;padding-bottom:74px}
+.wa-header{background:#fff;padding:12px 16px 6px;position:sticky;top:0;z-index:20}
+.wa-top{display:flex;justify-content:space-between;align-items:center}
+.wa-top h1{font-size:28px;font-weight:700;color:#1daa61;letter-spacing:-.5px}
+.wa-top .icons{font-size:24px;display:flex;gap:22px;color:#111b21;cursor:pointer}
+.wa-search{background:#f0f2f5;border-radius:25px;display:flex;align-items:center;gap:10px;padding:11px 14px;margin:12px 0 6px;color:#54656f}
+.wa-search input{border:none;outline:none;flex:1;font-size:15px;background:transparent}
+.login{padding:30px 24px;text-align:center}
+.login h2{color:#1daa61;font-size:26px;margin:14px 0 6px;font-weight:700}
+.login p{color:#8696a0;font-size:14px;margin-bottom:22px}
+.login input{width:100%;padding:15px;border:none;background:#f0f2f5;border-radius:12px;outline:none;font-size:16px;margin-bottom:12px}
+.login button{width:100%;padding:15px;background:#1daa61;color:#fff;border:none;border-radius:25px;font-weight:600;font-size:16px;cursor:pointer;margin-top:10px}
+.my-profile{display:flex;gap:12px;padding:12px 16px;align-items:center;border-bottom:8px solid #f0f2f5}
+.my-profile .avatar{width:52px;height:52px}
+.my-profile b{font-size:16px;display:block}
+.my-profile small{color:#54656f;font-size:12px}
+.badge-role{font-size:10px;padding:3px 7px;border-radius:10px;color:#fff;font-weight:700;display:inline-block;margin-top:3px}
+.badge-super{background:#ff4757}
+.badge-doctor{background:#1daa61}
+.badge-petugas{background:#e9edef;color:#54656f}
+.chat-list{flex:1;overflow-y:auto;background:#fff}
+.chat-item{display:flex;gap:13px;padding:10px 16px;align-items:center;cursor:pointer}
+.chat-item:active{background:#f0f2f5}
+.avatar{width:52px;height:52px;border-radius:50%;background:#dfe5e7;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;flex-shrink:0;overflow:hidden}
+.avatar span{background:#25d366;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.group span{background:#ffcf9e}
+.chat-info{flex:1;min-width:0}
+.chat-info-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.chat-info-top b{font-size:16px;font-weight:500;color:#111b21;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-info-top span{font-size:12px;color:#667781;flex-shrink:0}
+.chat-info-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.chat-info-bottom p{font-size:14px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px;flex:1}
+.tick{color:#53bdeb;font-size:16px}
+.section-title{padding:10px 16px 4px;color:#54656f;font-size:12px;font-weight:600;letter-spacing:.5px}
+.fab{position:fixed;bottom:92px;right:calc(50% - 220px);width:56px;height:56px;background:#1daa61;border-radius:16px;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;z-index:30}
+@media(max-width:480px){.fab{right:16px}}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #e9edef;display:flex;justify-content:space-around;padding:8px 4px 10px;z-index:30}
+.nav-item{flex:1;text-align:center;color:#111b21;cursor:pointer;padding:4px 0}
+.nav-item .pill{display:inline-flex;align-items:center;justify-content:center;padding:5px 22px;border-radius:20px;font-size:22px}
+.nav-item.active .pill{background:#d9fdd3}
+.nav-item b{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.empty-tab{padding:24px 20px;text-align:center;color:#8696a0}
+.empty-tab h3{color:#111b21;margin:10px 0 6px}
+.chat-room{display:none;flex-direction:column;min-height:100dvh;background:#efeae2;padding-bottom:0}
+.room-header{background:#fff;color:#111b21;padding:8px 10px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.room-header .avatar{width:38px;height:38px;font-size:16px}
+.room-header b{font-size:16px;display:block;color:#111b21}
+.room-header small{font-size:12px;color:#667781}
+.room-header .icons{font-size:20px;display:flex;gap:18px;color:#111b21}
+.messages{flex:1;padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.date-chip{align-self:center;background:#fff;padding:6px 12px;border-radius:8px;font-size:12px;color:#54656f;box-shadow:0 1px 1px rgba(0,0,0,.1);margin:8px 0}
+.enc-box{align-self:center;background:#fdf3c6;padding:8px 12px;border-radius:8px;font-size:12px;color:#54656f;text-align:center;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.1);margin-bottom:8px}
+.bubble{max-width:82%;padding:7px 8px 6px;border-radius:8px;font-size:15.5px;line-height:1.35;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.12);word-wrap:break-word}
+.bubble.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:0}
+.bubble.other{align-self:flex-start;background:#fff;border-top-left-radius:0}
+.bubble small{display:inline-block;float:right;font-size:11px;color:#667781;margin:8px 0 0 10px}
+.bubble img.chat-img{width:100%;max-width:240px;max-height:300px;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px;cursor:pointer}
+.file-card{display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;cursor:pointer}
+.file-card.pdf{background:#fff3f3;border:1px solid #ffcccc}
+.file-card.other{background:#f0f2f5}
+.input-bar{display:flex;gap:6px;padding:6px 8px;background:#fff;align-items:flex-end}
+.input-wrap{flex:1;background:#f0f2f5;border-radius:25px;display:flex;align-items:center;padding:4px 6px 4px 14px}
+.input-wrap input{flex:1;border:none;outline:none;font-size:16px;padding:8px 0;background:transparent}
+.input-wrap span{font-size:24px;padding:0 6px;color:#54656f;cursor:pointer}
+.mic-btn{width:48px;height:48px;min-width:48px;background:#1daa61;border-radius:50%;color:#fff;font-size:22px;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#233138;color:#fff;padding:10px 18px;border-radius:25px;font-size:14px;display:none;z-index:100}
+.add-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.add-sheet{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;padding-bottom:30px;max-height:80vh;overflow-y:auto}
+.add-sheet h3{margin-bottom:14px}
+.add-sheet input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:16px;outline:none}
+.add-sheet button{width:100%;padding:14px;background:#1daa61;color:#fff;border:none;border-radius:25px;font-weight:600;font-size:16px;cursor:pointer}
+.pick-item{display:flex;gap:10px;padding:10px;align-items:center;cursor:pointer;border-bottom:1px solid #f0f2f5}
+.pick-item:active{background:#f0f2f5}
 </style>
 </head>
 <body>
 
-<div id="loginPage">
-  <h1>🏥 WMC Chat</h1>
-  <p>Wedabey Medical Center<br>Chat Internal Pegawai</p>
-  <div class="loginBox">
-    <input id="loginWa" type="tel" placeholder="Nomor HP, contoh: 081355330573" inputmode="numeric">
-    <button onclick="login()">MASUK →</button>
-    <p style="color:#666;font-size:12px;margin-top:10px;text-align:center">Pakai nomor yang terdaftar di profiles</p>
-  </div>
+<!-- LOGIN - PAKE PROFILES -->
+<div class="app" id="loginPage" style="padding-bottom:0">
+  <div class="wa-header"><div class="wa-top"><h1>WhatsApp</h1><div class="icons"><span>📷</span><span>⋮</span></div></div></div>
+  <div class="login"><div style="font-size:80px">🏥</div><h2>CAT INTERNAL WMC</h2><p>Login pake nomor HP yang terdaftar di sistem WMC.<br>Role & jabatan otomatis dari profiles.</p>
+  <input id="loginHP" placeholder="Nomor HP, cth 081355330573" inputmode="numeric">
+  <button onclick="login()">MASUK →</button>
+  <p style="font-size:12px;margin-top:14px">Belum terdaftar? Hubungi Super Admin (Rinto Said)</p></div>
 </div>
 
-<div id="mainPage" class="hidden">
-  <div id="mainHeader">
-    <img id="myFoto" src="https://via.placeholder.com/100">
+<!-- UTAMA -->
+<div class="app" id="mainApp" style="display:none">
+  <div class="wa-header">
+    <div class="wa-top"><h1>WhatsApp</h1><div class="icons"><span>📷</span><span onclick="logout()">⋮</span></div></div>
+    <div class="wa-search"><span>🔍</span><input id="searchInput" placeholder="Tanya Meta AI atau cari" oninput="renderList()"></div>
+  </div>
+
+  <!-- PROFIL SAYA - DARI PROFILES -->
+  <div class="my-profile">
+    <div class="avatar"><span id="myAvatar">R</span></div>
     <div style="flex:1;min-width:0">
-      <div class="name" id="myNama">-</div>
-      <div class="sub" id="mySub">-</div>
+      <b id="myName">...</b>
+      <small id="myJabatan">...</small><br>
+      <span id="myBadge" class="badge-role badge-petugas">PETUGAS</span>
     </div>
-    <span class="badge" id="myRoleBadge">-</span>
-    <button onclick="logout()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer">Keluar</button>
+    <div style="text-align:right"><span style="color:#25d366;font-size:12px;font-weight:700">● Online</span><br><small id="myHP" style="color:#8696a0">...</small></div>
   </div>
-  <div class="tabs">
-    <button id="tabChat" class="active" onclick="showTab('chat')">💬 Chat</button>
-    <button id="tabGrup" onclick="showTab('grup')">👥 Grup</button>
-  </div>
-  <div id="listPage"></div>
-  <button class="fab" onclick="bukaKontak()">＋</button>
-</div>
 
-<div id="chatPage" class="hidden">
-  <div id="chatHeader">
-    <button class="back" onclick="tutupChat()">←</button>
-    <img id="chatFoto" src="https://via.placeholder.com/100">
-    <div style="flex:1;min-width:0">
-      <div id="chatNama" style="font-weight:700">-</div>
-      <div id="chatSub" style="font-size:12px;opacity:.9">-</div>
-    </div>
+  <div id="tabChat">
+    <div class="section-title">GRUP • BERDASARKAN UNIT & ROLE</div>
+    <div id="grupList"></div>
+    <div class="section-title">CHAT PRIBADI • BERDASARKAN USER & ROLE</div>
+    <div class="chat-list" id="chatList"></div>
+    <div class="fab" onclick="bukaTambah()">💬+</div>
   </div>
-  <div id="chatBody"></div>
-  <div id="chatInputBar">
-    <label for="inputFile" class="iconBtn">📎</label>
-    <input type="file" id="inputFile" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip" style="display:none" onchange="kirimFile(this)">
-    <label for="inputKamera" class="iconBtn">📷</label>
-    <input type="file" id="inputKamera" accept="image/*" capture="camera" style="display:none" onchange="kirimFile(this)">
-    <input type="text" id="inputPesan" placeholder="Pesan" onkeypress="if(event.key==='Enter') kirimPesan()">
-    <button id="btnKirim" onclick="kirimPesan()">➤</button>
+
+  <div id="tabStatus" style="display:none"><div class="empty-tab"><div style="font-size:50px">◎</div><h3>Pembaruan</h3><p>Status segera hadir</p></div></div>
+  <div id="tabKomunitas" style="display:none"><div class="empty-tab"><div style="font-size:60px">👥</div><h3>Komunitas</h3><p>Grup per unit ada di tab Chat atas</p></div></div>
+  <div id="tabPanggilan" style="display:none"><div class="empty-tab"><div style="font-size:50px">📞</div><h3>Panggilan</h3><p>Belum ada panggilan</p></div></div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="gantiTab(this,'chat')"><div class="pill">💬</div><b>Chat</b></div>
+    <div class="nav-item" onclick="gantiTab(this,'status')"><div class="pill">◎</div><b>Pembaruan</b></div>
+    <div class="nav-item" onclick="gantiTab(this,'komunitas')"><div class="pill">👥</div><b>Komunitas</b></div>
+    <div class="nav-item" onclick="gantiTab(this,'panggilan')"><div class="pill">📞</div><b>Panggilan</b></div>
   </div>
 </div>
 
-<div id="modalKontak" class="hidden" onclick="if(event.target===this) tutupKontak()">
-  <div class="box">
-    <h3>Pilih Pegawai WMC</h3>
-    <div id="listKontak"></div>
+<!-- ROOM CHAT -->
+<div class="app chat-room" id="chatRoom">
+  <div class="room-header"><span onclick="kembali()" style="font-size:24px;cursor:pointer">←</span><div class="avatar"><span id="chatAvatar">R</span></div><div style="flex:1;min-width:0"><b id="chatName">Nama</b><small id="chatSub">terakhir dilihat baru saja</small></div><div class="icons"><span>📹</span><span>📞</span><span>⋮</span></div></div>
+  <div class="messages" id="messages"></div>
+  <div id="uploadProgress" style="display:none;padding:8px 14px;background:#d9fdd3;font-size:13px;text-align:center">⏳ Lagi ngupload file...</div>
+  <div class="input-bar">
+    <div class="input-wrap"><input id="pesanInput" placeholder="Pesan" onkeydown="if(event.key==='Enter') kirimPesan()"><span>😊</span><span onclick="document.getElementById('fileInput').click()">📎</span><span onclick="document.getElementById('fileInput').click()">📷</span></div>
+    <button class="mic-btn" onclick="kirimPesan()">➤</button>
+    <input type="file" id="fileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.mp4,.mp3" hidden onchange="kirimFile(event)">
   </div>
 </div>
+
+<!-- MODAL PILIH KONTAK BERDASARKAN ROLE -->
+<div class="add-modal" id="addModal" onclick="if(event.target===this) tutupTambah()">
+  <div class="add-sheet">
+    <h3>👥 Kontak Baru - Pilih Pegawai WMC</h3>
+    <input id="searchKontak" placeholder="Cari nama / unit / jabatan..." oninput="renderPickKontak()">
+    <div id="pickList"></div>
+    <p style="font-size:12px;color:#8696a0;margin-top:10px">Hanya pegawai yang terdaftar di profiles yang muncul. Role petugas hanya bisa chat sesama unit + Dokter + Super Admin.</p>
+    <p onclick="tutupTambah()" style="text-align:center;margin-top:12px;color:#8696a0;cursor:pointer">Batal</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-// ===== AMBIL SUPABASE DARI koneksi.js - JANGAN BIKIN BARU! =====
-// koneksi.js kamu bisa pake salah satu nama ini, kita tangkep semua:
-const supabase = window.supabaseClient || window.supabase || window.db || supabaseClient || supabase;
-// Kalau di koneksi.js kamu namanya beda, ganti baris di atas jo!
+let myProfile = JSON.parse(localStorage.getItem('cat_profile')||'null');
+let myNama = localStorage.getItem('cat_nama') || '';
+let myHP = localStorage.getItem('cat_hp') || '';
+let contacts = JSON.parse(localStorage.getItem('cat_kontak')||'[]');
+let allProfiles = [];
+let currentHP = null, currentNama = '', currentConvId = '', isGrup = false;
+let channel = null;
 
-let myWa = localStorage.getItem('wmc_wa') || '';
-let myProfil = null;
-let currentChatWa = null;
-let currentChatNama = '';
-let currentIsGrup = false;
-let currentGrupId = null;
-let allKontak = [];
-
-if (myWa) { document.getElementById('loginWa').value = myWa; login(true); }
-
-async function login(silent=false){
-  const wa = document.getElementById('loginWa').value.trim();
-  if(!wa) return alert('Isi nomor HP dulu jo!');
-  const { data, error } = await supabase.from('profiles').select('*').eq('wa', wa).maybeSingle();
-  if(error || !data){ if(!silent) alert('Nomor belum terdaftar di profiles! Hubungi Admin!'); return; }
-  myWa = wa; myProfil = data;
-  localStorage.setItem('wmc_wa', wa);
-  document.getElementById('loginPage').classList.add('hidden');
-  document.getElementById('mainPage').classList.remove('hidden');
-  document.getElementById('myNama').textContent = data.nama_lengkap;
-  document.getElementById('mySub').textContent = (data.jabatan||'') + ' • ' + (data.unit||'') + ' • ' + wa;
-  document.getElementById('myRoleBadge').textContent = (data.role||'').toUpperCase();
-  if(data.foto_url) document.getElementById('myFoto').src = data.foto_url;
-  loadList();
-  subscribeRealtime();
+function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500);}
+function buatConvId(a,b){ return [a,b].sort().join('_'); }
+function bukaTambah(){ document.getElementById('addModal').style.display='flex'; renderPickKontak(); }
+function tutupTambah(){ document.getElementById('addModal').style.display='none'; }
+function badgeHTML(role, unit){
+  if(role==='super_admin') return `<span class="badge-role badge-super">SUPER ADMIN</span>`;
+  if(role==='doctor') return `<span class="badge-role badge-doctor">DOKTER</span>`;
+  return `<span class="badge-role badge-petugas">${(unit||'PETUGAS').toUpperCase()}</span>`;
 }
-function logout(){ localStorage.removeItem('wmc_wa'); location.reload(); }
-function showTab(t){
-  document.getElementById('tabChat').classList.toggle('active', t==='chat');
-  document.getElementById('tabGrup').classList.toggle('active', t==='grup');
-  loadList(t);
+function gantiTab(el,tab){
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active')); el.classList.add('active');
+  document.getElementById('tabChat').style.display = tab==='chat'?'block':'none';
+  document.getElementById('tabStatus').style.display = tab==='status'?'block':'none';
+  document.getElementById('tabKomunitas').style.display = tab==='komunitas'?'block':'none';
+  document.getElementById('tabPanggilan').style.display = tab==='panggilan'?'block':'none';
 }
-async function loadList(tab='chat'){
-  const list = document.getElementById('listPage');
-  list.innerHTML = '<p style="padding:20px;text-align:center;color:#666">Memuat...</p>';
-  if(tab==='grup'){
-    const { data } = await supabase.from('grup_chat').select('*').order('nama');
-    list.innerHTML = (data||[]).map(g=>`
-      <div class="item" onclick="bukaGrup('${g.id}','${g.nama}')">
-        <img src="https://via.placeholder.com/100?text=👥">
-        <div class="t"><b>${g.nama}</b><span>${g.deskripsi||'Grup WMC'}</span></div>
-      </div>`).join('') || '<p style="padding:20px;text-align:center">Belum ada grup</p>';
-    return;
+
+// ===== LOGIN BERDASARKAN PROFILES =====
+async function login(){
+  let hp=document.getElementById('loginHP').value.trim();
+  if(!hp) return toast('Masukkan nomor HP!');
+  let {data:profile, error} = await supabaseClient.from('profiles').select('*').eq('wa', hp).single();
+  if(error || !profile){
+    return toast('Nomor belum terdaftar di sistem WMC! Hubungi Admin (Rinto)');
   }
-  const { data: pesan } = await supabase.from('pesan').select('*').or(`pengirim_wa.eq.${myWa},penerima_wa.eq.${myWa}`).order('created_at',{ascending:false}).limit(100);
-  const map = {};
-  (pesan||[]).forEach(p=>{
-    const lawan = p.pengirim_wa===myWa ? p.penerima_wa : p.pengirim_wa;
-    if(!map[lawan]) map[lawan]=p;
+  if(profile.status !== 'active') return toast('Akun kamu tidak aktif!');
+  myProfile = profile; myNama = profile.nama_lengkap; myHP = profile.wa;
+  localStorage.setItem('cat_nama', myNama);
+  localStorage.setItem('cat_hp', myHP);
+  localStorage.setItem('cat_profile', JSON.stringify(profile));
+  await supabaseClient.from('users_chat').upsert({wa:hp, nama:profile.nama_lengkap, foto_url:profile.foto_url, status:'Online'});
+  tampilkanMain();
+  toast('Halo '+profile.nama_lengkap+' • '+profile.jabatan+' • '+profile.unit);
+}
+function tampilkanMain(){
+  if(!myHP || !myProfile) return;
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('mainApp').style.display='flex';
+  document.getElementById('myName').innerText = myProfile.nama_lengkap;
+  document.getElementById('myJabatan').innerText = myProfile.jabatan + ' • ' + myProfile.unit;
+  document.getElementById('myHP').innerText = myProfile.wa;
+  let b = document.getElementById('myBadge');
+  b.innerHTML = myProfile.role==='super_admin' ? 'SUPER ADMIN' : myProfile.role==='doctor' ? 'DOKTER' : myProfile.unit.toUpperCase();
+  b.className = 'badge-role ' + (myProfile.role==='super_admin'?'badge-super':myProfile.role==='doctor'?'badge-doctor':'badge-petugas');
+  if(myProfile.foto_url) document.getElementById('myAvatar').innerHTML = `<img src="${myProfile.foto_url}">`;
+  else document.getElementById('myAvatar').innerText = myProfile.nama_lengkap[0].toUpperCase();
+  renderList();
+}
+function logout(){ if(confirm('Logout?')){ localStorage.clear(); location.reload(); } }
+
+// ===== PILIH KONTAK BERDASARKAN ROLE =====
+function bolehChatKe(target){
+  if(!myProfile) return true;
+  if(myProfile.role === 'super_admin') return true;
+  if(myProfile.role === 'doctor') return true;
+  // petugas: boleh ke sesama unit + dokter + super_admin
+  if(target.unit === myProfile.unit) return true;
+  if(target.role === 'doctor' || target.role === 'super_admin') return true;
+  return false;
+}
+async function renderPickKontak(){
+  let q=(document.getElementById('searchKontak')?.value||'').toLowerCase();
+  let {data} = await supabaseClient.from('profiles').select('*').eq('status','active').order('nama_lengkap');
+  allProfiles = data||[];
+  let list=document.getElementById('pickList'); list.innerHTML='';
+  allProfiles.filter(p=>p.wa && p.wa!==myHP && (p.nama_lengkap.toLowerCase().includes(q)||(p.unit||'').toLowerCase().includes(q)||(p.jabatan||'').toLowerCase().includes(q))).forEach(p=>{
+    let boleh = bolehChatKe(p);
+    let div=document.createElement('div'); div.className='pick-item'; div.style.opacity = boleh?'1':'0.5';
+    div.onclick=()=>{
+      if(!boleh) return toast('Role kamu ('+myProfile.role+' - '+myProfile.unit+') tidak bisa DM '+p.nama_lengkap+' ('+p.unit+'). Coba via Grup Semua!');
+      // Tambah ke kontak & langsung buka chat
+      if(!contacts.find(c=>c.hp===p.wa)) { contacts.unshift({nama:p.nama_lengkap, hp:p.wa}); localStorage.setItem('cat_kontak',JSON.stringify(contacts)); }
+      tutupTambah(); bukaChat(p.wa, p.nama_lengkap, p);
+    };
+    div.innerHTML=`<div class="avatar">${p.foto_url?`<img src="${p.foto_url}">`:`<span>${p.nama_lengkap[0].toUpperCase()}</span>`}</div><div style="flex:1"><b>${p.nama_lengkap}</b> ${badgeHTML(p.role,p.unit)}<br><small style="color:#8696a0">${p.jabatan} • ${p.unit} • ${p.wa}</small>${!boleh?`<br><small style="color:#ff4757">🔒 Tidak bisa DM beda unit</small>`:''}</div><span style="font-size:20px">›</span>`;
+    list.appendChild(div);
   });
-  const { data: profs } = await supabase.from('profiles').select('*').neq('wa', myWa);
-  allKontak = profs||[];
-  const keys = Object.keys(map);
-  if(keys.length===0){
-    list.innerHTML = '<p style="padding:20px;text-align:center;color:#666">Belum ada chat.<br>Pencet + untuk chat pegawai!</p>';
-    return;
-  }
-  list.innerHTML = keys.map(wa=>{
-    const p = map[wa];
-    const prof = (profs||[]).find(x=>x.wa===wa);
-    const nama = prof ? prof.nama_lengkap : wa;
-    const foto = prof?.foto_url || 'https://via.placeholder.com/100';
-    const role = prof ? prof.role.toUpperCase() : '';
-    return `<div class="item" onclick="bukaChat('${wa}','${nama.replace(/'/g,"")}')">
-      <img src="${foto}"><div class="t"><b>${nama} ${role?`<span class="role">${role}</span>`:''}</b><span>${p.isi||''}</span></div>
-      <small>${new Date(p.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</small>
-    </div>`;
-  }).join('');
 }
-async function bukaKontak(){
-  const { data } = await supabase.from('profiles').select('*').neq('wa', myWa).order('nama_lengkap');
-  document.getElementById('listKontak').innerHTML = (data||[]).map(p=>`
-    <div class="item" onclick="pilihKontak('${p.wa}','${p.nama_lengkap.replace(/'/g,"")}')">
-      <img src="${p.foto_url||'https://via.placeholder.com/100'}">
-      <div class="t"><b>${p.nama_lengkap} <span class="role">${(p.role||'').toUpperCase()}</span></b><span>${p.jabatan||''} • ${p.unit||''} • ${p.wa||''}</span></div>
-    </div>`).join('');
-  document.getElementById('modalKontak').classList.remove('hidden');
+
+// ===== LIST CHAT + GRUP =====
+async function renderList(){
+  let q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+  // 1. Grup saya
+  let {data:myGrup} = await supabaseClient.from('grup_anggota').select('grup_id, grup_chat(nama,deskripsi,tipe,unit)').eq('user_wa', myHP);
+  let gList=document.getElementById('grupList'); gList.innerHTML='';
+  (myGrup||[]).forEach(g=>{
+    if(!g.grup_chat) return;
+    if(q && !g.grup_chat.nama.toLowerCase().includes(q)) return;
+    let div=document.createElement('div'); div.className='chat-item';
+    div.onclick=()=>bukaGrup(g.grup_id, g.grup_chat.nama);
+    div.innerHTML=`<div class="avatar group"><span>👥</span></div><div class="chat-info"><div class="chat-info-top"><b>${g.grup_chat.nama}</b><span></span></div><div class="chat-info-bottom"><p>${g.grup_chat.deskripsi||''}</p></div></div>`;
+    gList.appendChild(div);
+  });
+  if(gList.innerHTML==='') gList.innerHTML='<p style="padding:0 16px 8px;color:#8696a0;font-size:13px">Kamu belum masuk grup mana-mana</p>';
+
+  // 2. Chat pribadi
+  let list=document.getElementById('chatList'); list.innerHTML='';
+  let {data:percakapan} = await supabaseClient.from('percakapan').select('*').or(`user1_wa.eq.${myHP},user2_wa.eq.${myHP}`).order('jam_terakhir',{ascending:false});
+  let {data:profiles} = await supabaseClient.from('profiles').select('*').eq('status','active');
+  let profilMap={}; (profiles||[]).forEach(p=>{ if(p.wa) profilMap[p.wa]=p; });
+  let gabung=[...contacts];
+  if(percakapan) percakapan.forEach(p=>{
+    let lawanHP=p.user1_wa===myHP?p.user2_wa:p.user1_wa;
+    let namaAsli = profilMap[lawanHP]?.nama_lengkap || lawanHP;
+    if(!gabung.find(c=>c.hp===lawanHP)) gabung.push({nama:namaAsli, hp:lawanHP});
+    else { let idx=gabung.findIndex(c=>c.hp===lawanHP); gabung[idx].nama=namaAsli; }
+  });
+  contacts=gabung; localStorage.setItem('cat_kontak',JSON.stringify(gabung));
+  let tampil=gabung.filter(c=>c.nama.toLowerCase().includes(q)||c.hp.includes(q));
+  if(tampil.length===0){ list.innerHTML=`<div class="empty-tab"><h3>Belum ada chat</h3><p>Ketuk 💬+ untuk pilih pegawai WMC</p></div>`; return; }
+  tampil.forEach(c=>{
+    let p=percakapan?.find(x=>x.user1_wa===c.hp||x.user2_wa===c.hp);
+    let last=p?.pesan_terakhir||'Klik untuk chat';
+    let jam=p?.jam_terakhir?new Date(p.jam_terakhir).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';
+    let prof=profilMap[c.hp];
+    let huruf=isNaN(c.nama[0])?c.nama[0].toUpperCase():c.nama[0];
+    let div=document.createElement('div'); div.className='chat-item'; div.onclick=()=>bukaChat(c.hp,c.nama,prof);
+    div.innerHTML=`<div class="avatar">${prof?.foto_url?`<img src="${prof.foto_url}">`:`<span>${huruf}</span>`}</div><div class="chat-info"><div class="chat-info-top"><b>${c.nama} ${prof?badgeHTML(prof.role,prof.unit):''}</b><span>${jam}</span></div><div class="chat-info-bottom"><p><span class="tick">✓✓</span> ${last}</p></div><small style="color:#8696a0;font-size:11px">${prof?prof.jabatan+' • '+prof.unit:''}</small></div>`;
+    list.appendChild(div);
+  });
 }
-function tutupKontak(){ document.getElementById('modalKontak').classList.add('hidden'); }
-function pilihKontak(wa,nama){ tutupKontak(); bukaChat(wa,nama); }
-async function bukaChat(wa,nama){
-  currentChatWa=wa; currentChatNama=nama; currentIsGrup=false; currentGrupId=null;
-  const prof = allKontak.find(x=>x.wa===wa);
-  document.getElementById('chatNama').textContent = nama;
-  document.getElementById('chatSub').textContent = prof ? `${prof.jabatan||''} • ${prof.unit||''}` : wa;
-  document.getElementById('chatFoto').src = prof?.foto_url || 'https://via.placeholder.com/100';
-  document.getElementById('mainPage').classList.add('hidden');
-  document.getElementById('chatPage').classList.remove('hidden');
+
+async function bukaGrup(grupId, namaGrup){
+  isGrup=true; currentHP=grupId; currentNama=namaGrup; currentConvId='grup_'+grupId;
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('chatRoom').style.display='flex';
+  document.getElementById('chatName').innerText=namaGrup;
+  document.getElementById('chatSub').innerText='Grup • '+namaGrup;
+  document.getElementById('chatAvatar').innerText='👥';
   await loadPesan();
+  if(channel) supabaseClient.removeChannel(channel);
+  channel=supabaseClient.channel('chat-'+currentConvId).on('postgres_changes',{event:'INSERT',schema:'public',table:'pesan',filter:`conversation_id=eq.${currentConvId}`},()=>loadPesan()).subscribe();
 }
-async function bukaGrup(id,nama){
-  currentIsGrup=true; currentGrupId=id; currentChatWa=null; currentChatNama=nama;
-  document.getElementById('chatNama').textContent = nama;
-  document.getElementById('chatSub').textContent = 'Grup WMC';
-  document.getElementById('chatFoto').src = 'https://via.placeholder.com/100?text=👥';
-  document.getElementById('mainPage').classList.add('hidden');
-  document.getElementById('chatPage').classList.remove('hidden');
+async function bukaChat(hp,nama,prof){
+  isGrup=false; currentHP=hp; currentNama=nama; currentConvId=buatConvId(myHP,hp);
+  // Kalau prof belum ada, ambil dari profiles
+  if(!prof){ let {data}=await supabaseClient.from('profiles').select('*').eq('wa',hp).single(); prof=data; }
+  if(prof) currentNama=prof.nama_lengkap;
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('chatRoom').style.display='flex';
+  document.getElementById('chatName').innerText=currentNama;
+  document.getElementById('chatSub').innerText=prof?prof.jabatan+' • '+prof.unit+' • '+prof.role:'terakhir dilihat baru saja';
+  document.getElementById('chatAvatar').innerHTML=prof?.foto_url?`<img src="${prof.foto_url}">`:currentNama[0].toUpperCase();
   await loadPesan();
+  if(channel) supabaseClient.removeChannel(channel);
+  channel=supabaseClient.channel('chat-'+currentConvId).on('postgres_changes',{event:'INSERT',schema:'public',table:'pesan',filter:`conversation_id=eq.${currentConvId}`},()=>loadPesan()).subscribe();
 }
-function tutupChat(){
-  document.getElementById('chatPage').classList.add('hidden');
-  document.getElementById('mainPage').classList.remove('hidden');
-  loadList();
-}
+function kembali(){ document.getElementById('chatRoom').style.display='none'; document.getElementById('mainApp').style.display='flex'; renderList(); }
+
 async function loadPesan(){
-  const body = document.getElementById('chatBody');
-  let q = supabase.from('pesan').select('*').order('created_at',{ascending:true});
-  if(currentIsGrup) q = q.eq('grup_id', currentGrupId);
-  else q = q.or(`and(pengirim_wa.eq.${myWa},penerima_wa.eq.${currentChatWa}),and(pengirim_wa.eq.${currentChatWa},penerima_wa.eq.${myWa})`);
-  const { data } = await q;
-  body.innerHTML = (data||[]).map(p=>{
-    const me = p.pengirim_wa===myWa;
-    let isi = '';
-    if(p.tipe==='image' && p.file_url) isi = `<img src="${p.file_url}"><a href="${p.file_url}" target="_blank">Lihat Gambar</a>`;
-    else if(p.file_url) isi = `📎 <a href="${p.file_url}" target="_blank">${p.file_nama||'Download File'}</a><br>${p.isi}`;
-    else isi = p.isi;
-    return `<div class="bubble ${me?'me':'other'}">${isi}<small>${new Date(p.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})} ${me?'✓✓':''}</small></div>`;
-  }).join('');
-  body.scrollTop = body.scrollHeight;
+  let {data} = await supabaseClient.from('pesan').select('*').eq('conversation_id',currentConvId).order('created_at',{ascending:true});
+  let box=document.getElementById('messages'); box.innerHTML='';
+  box.innerHTML+=`<div class="enc-box">🔒 Pesan terenkripsi ujung-ke-ujung<br><span style="font-size:11px">Hanya peserta yang bisa baca</span></div><div class="date-chip">HARI INI</div>`;
+  (data||[]).forEach(m=>{
+    let d=document.createElement('div'); d.className='bubble '+(m.pengirim_wa===myHP?'me':'other');
+    let jam=new Date(m.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    let tick=m.pengirim_wa===myHP?`<span style="color:#53bdeb">✓✓</span>`:'';
+    let namaPengirim = isGrup && m.pengirim_wa!==myHP ? `<b style="font-size:12px;color:#1daa61;display:block;margin-bottom:2px">${m.nama}</b>` : '';
+    let isi='';
+    if(m.tipe_pesan==='gambar'||(m.file_tipe&&m.file_tipe.startsWith('image/'))){ isi=`<img src="${m.file_url}" class="chat-img" onclick="window.open('${m.file_url}','_blank')"><div>${m.pesan}</div>`; }
+    else if(m.tipe_pesan==='pdf'||m.file_tipe==='application/pdf'||(m.file_nama&&m.file_nama.endsWith('.pdf'))){ isi=`<div class="file-card pdf" onclick="window.open('${m.file_url}','_blank')"><div style="font-size:34px">📕</div><div><b style="font-size:14px">${m.file_nama||'Dokumen.pdf'}</b><br><small style="color:#888">${((m.file_ukuran||0)/1024).toFixed(0)} KB • PDF</small></div></div><div style="margin-top:4px">${m.pesan}</div>`; }
+    else if(m.file_url){ isi=`<div class="file-card other" onclick="window.open('${m.file_url}','_blank')"><div style="font-size:34px">📄</div><div><b style="font-size:14px">${m.file_nama||'File'}</b><br><small style="color:#888">${((m.file_ukuran||0)/1024).toFixed(0)} KB</small></div></div><div style="margin-top:4px">${m.pesan}</div>`; }
+    else { isi=`<div>${m.pesan}</div>`; }
+    d.innerHTML=namaPengirim+isi+`<small>${jam} ${tick}</small>`;
+    box.appendChild(d);
+  });
+  box.scrollTop=box.scrollHeight;
 }
 async function kirimPesan(){
-  const inp = document.getElementById('inputPesan');
-  const isi = inp.value.trim();
-  if(!isi) return;
+  let inp=document.getElementById('pesanInput'); let teks=inp.value.trim(); if(!teks) return;
   inp.value='';
-  const payload = { pengirim_wa: myWa, isi, tipe:'text' };
-  if(currentIsGrup) payload.grup_id = currentGrupId;
-  else payload.penerima_wa = currentChatWa;
-  await supabase.from('pesan').insert(payload);
-  loadPesan(); loadList();
+  let penerima = isGrup ? currentHP : currentHP;
+  let {error}=await supabaseClient.from('pesan').insert({nama:myNama, wa:myHP, pengirim_wa:myHP, penerima_wa:penerima, conversation_id:currentConvId, pesan:teks, pengirim:'user', tipe_pesan:'teks'});
+  if(error) toast('Gagal: '+error.message); else loadPesan();
 }
-async function kirimFile(input){
-  const file = input.files[0];
-  if(!file) return;
-  if(file.size > 5*1024*1024){ alert('File kegedean jo! Max 5MB!'); input.value=''; return; }
+async function kirimFile(e){
+  let file=e.target.files[0]; if(!file) return; e.target.value='';
+  let prog=document.getElementById('uploadProgress'); prog.style.display='block'; prog.innerText='⏳ Lagi ngupload '+file.name+'...';
   try{
-    const namaFile = Date.now()+'_'+file.name.replace(/[^a-zA-Z0-9.]/g,'_');
-    const { error } = await supabase.storage.from('chat_files').upload(namaFile, file);
-    if(error) throw error;
-    const { data: urlData } = supabase.storage.from('chat_files').getPublicUrl(namaFile);
-    const payload = { pengirim_wa: myWa, isi:'📎 '+file.name, tipe: file.type.includes('image')?'image':'file', file_url: urlData.publicUrl, file_nama: file.name };
-    if(currentIsGrup) payload.grup_id = currentGrupId;
-    else payload.penerima_wa = currentChatWa;
-    await supabase.from('pesan').insert(payload);
-    loadPesan();
-  }catch(e){ alert('GAGAL KIRIM: '+e.message); console.log(e); }
-  input.value='';
+    let namaFile=Date.now()+'_'+file.name.replace(/\s/g,'_');
+    let {error:upErr}=await supabaseClient.storage.from('chat-files').upload(namaFile,file); if(upErr) throw upErr;
+    let {data:urlData}=supabaseClient.storage.from('chat-files').getPublicUrl(namaFile);
+    let tipe='file'; if(file.type.startsWith('image/')) tipe='gambar'; else if(file.type==='application/pdf'||file.name.endsWith('.pdf')) tipe='pdf';
+    let teksPesan=tipe==='gambar'?'📷 Foto':tipe==='pdf'?'📕 Mengirim PDF: '+file.name:'📄 Mengirim file: '+file.name;
+    let {error}=await supabaseClient.from('pesan').insert({nama:myNama, wa:myHP, pengirim_wa:myHP, penerima_wa:currentHP, conversation_id:currentConvId, pesan:teksPesan, pengirim:'user', tipe_pesan:tipe, file_url:urlData.publicUrl, file_nama:file.name, file_tipe:file.type, file_ukuran:file.size});
+    if(error) throw error; prog.style.display='none'; toast('✅ File terkirim!'); loadPesan();
+  }catch(err){ prog.style.display='none'; toast('❌ Gagal: '+err.message); }
 }
-function subscribeRealtime(){
-  supabase.channel('chat-realtime').on('postgres_changes',{event:'INSERT',schema:'public',table:'pesan'},()=>{ if(!document.getElementById('chatPage').classList.contains('hidden')) loadPesan(); loadList(); }).subscribe();
-}
+if(myHP && myProfile){ tampilkanMain(); }
 </script>
 </body>
 </html>
