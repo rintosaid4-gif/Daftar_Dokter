@@ -4,25 +4,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WhatsApp Dokter - WMC</title>
+<title>WMC Dokter - Jadwal Live</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="koneksi.js"></script>
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;font-family:Arial,sans-serif;
- background:#e9edef;color:#202c33;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#e9edef;
+ color:#202c33;
 }
+
 header{
- background:#075e54;color:white;padding:13px 16px;
- position:sticky;top:0;z-index:10;
+ background:#075e54;
+ color:white;
+ padding:13px 16px;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
+
 .header{
- max-width:850px;margin:auto;
- display:flex;align-items:center;gap:12px;
+ max-width:850px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ gap:12px;
 }
+
 .logo{
  width:48px;
  height:48px;
@@ -40,167 +53,351 @@ header{
  height:100%;
  object-fit:contain;
 }
+
 .header-title{flex:1}
-.header-title h2{font-size:18px;margin:0 0 4px}
-.header-title small{color:#d0f4e9;font-size:12px}
-.online{
- font-size:11px;background:#128c7e;
- padding:7px 10px;border-radius:20px;
+
+.header-title h2{
+ font-size:18px;
+ margin:0 0 4px;
 }
+
+.header-title small{
+ color:#d0f4e9;
+ font-size:12px;
+}
+
+.online{
+ font-size:11px;
+ background:#128c7e;
+ padding:7px 10px;
+ border-radius:20px;
+ white-space:nowrap;
+}
+
 .container{
- max-width:850px;margin:auto;
+ max-width:850px;
+ margin:auto;
  min-height:calc(100vh - 70px);
  background:#efeae2;
 }
+
 .search-area{
- background:white;padding:13px;
+ background:white;
+ padding:13px;
  border-bottom:1px solid #eee;
 }
+
 .search{
- width:100%;padding:12px 15px;border:0;
- background:#f0f2f5;border-radius:25px;
- outline:none;font-size:14px;
-}
-.summary{
- display:flex;gap:9px;padding:12px;overflow-x:auto;
-}
-.stat{
- min-width:110px;background:white;
- border-radius:12px;padding:12px;
-}
-.stat strong{
- display:block;color:#075e54;font-size:21px;
-}
-.stat small{color:#667781;font-size:11px}
-.section{
- padding:10px 15px;font-size:12px;
- color:#667781;font-weight:bold;
-}
-.doctor-list{background:white}
-.doctor{
- display:flex;align-items:center;gap:13px;
- padding:14px 13px;border-bottom:1px solid #edf0f1;
- cursor:pointer;transition:.2s;
-}
-.doctor:hover{background:#f7fafa}
-.avatar{
- width:57px;height:57px;flex-shrink:0;
- border-radius:50%;background:#d9fdd3;
- display:flex;align-items:center;justify-content:center;
- color:#075e54;font-size:22px;font-weight:bold;
- overflow:hidden;
-}
-.avatar img{
- width:100%;height:100%;object-fit:cover;
-}
-.doctor-content{flex:1;min-width:0}
-.doctor-name{
- font-size:15px;font-weight:bold;
- margin-bottom:5px;text-transform:capitalize;
-}
-.doctor-poli{
- font-size:12px;color:#667781;margin-bottom:6px;
-}
-.doctor-bottom{
- display:flex;align-items:center;
- flex-wrap:wrap;gap:8px;
-}
-.status{
- font-size:10px;font-weight:bold;
- padding:5px 8px;border-radius:20px;
-}
-.status-bertugas{background:#d9fdd3;color:#087e38}
-.status-pindah{background:#dbeafe;color:#1d4ed8}
-.status-lain{background:#fff3cd;color:#856404}
-.status-tidak{background:#fee2e2;color:#b91c1c}
-.timer{
- font-size:11px;color:#128c7e;
- font-weight:bold;font-variant-numeric:tabular-nums;
-}
-.timer.done{color:#dc2626}
-.timer.wait{color:#d97706}
-.detail-btn{
- border:0;border-radius:20px;
- background:#e7f5f2;color:#075e54;
- padding:8px 11px;font-size:11px;
- font-weight:bold;cursor:pointer;white-space:nowrap;
-}
-.empty{
- text-align:center;padding:45px 20px;
- color:#667781;font-size:13px;background:white;
-}
-.footer{
- text-align:center;padding:18px;
- font-size:11px;color:#8696a0;
+ width:100%;
+ padding:12px 15px;
+ border:0;
+ background:#f0f2f5;
+ border-radius:25px;
+ outline:none;
+ font-size:14px;
 }
 
-/* POPUP */
+.summary{
+ display:flex;
+ gap:9px;
+ padding:12px;
+ overflow-x:auto;
+}
+
+.stat{
+ min-width:110px;
+ background:white;
+ border-radius:12px;
+ padding:12px;
+}
+
+.stat strong{
+ display:block;
+ color:#075e54;
+ font-size:21px;
+}
+
+.stat small{
+ color:#667781;
+ font-size:11px;
+}
+
+.section{
+ padding:10px 15px;
+ font-size:12px;
+ color:#667781;
+ font-weight:bold;
+}
+
+.doctor-list{background:white}
+
+.doctor{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:14px 13px;
+ border-bottom:1px solid #edf0f1;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.doctor:hover{background:#f7fafa}
+
+.avatar{
+ width:57px;
+ height:57px;
+ flex-shrink:0;
+ border-radius:50%;
+ background:#d9fdd3;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#075e54;
+ font-size:22px;
+ font-weight:bold;
+ overflow:hidden;
+ position:relative;
+}
+
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.avatar-fallback{
+ display:none;
+ width:100%;
+ height:100%;
+ align-items:center;
+ justify-content:center;
+}
+
+.doctor-content{
+ flex:1;
+ min-width:0;
+}
+
+.doctor-name{
+ font-size:15px;
+ font-weight:bold;
+ margin-bottom:5px;
+ text-transform:capitalize;
+}
+
+.doctor-poli{
+ font-size:12px;
+ color:#667781;
+ margin-bottom:6px;
+}
+
+.doctor-bottom{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:8px;
+}
+
+.status{
+ font-size:10px;
+ font-weight:bold;
+ padding:5px 8px;
+ border-radius:20px;
+}
+
+.status-bertugas{
+ background:#d9fdd3;
+ color:#087e38;
+}
+
+.status-pindah{
+ background:#dbeafe;
+ color:#1d4ed8;
+}
+
+.status-lain{
+ background:#fff3cd;
+ color:#856404;
+}
+
+.status-tidak{
+ background:#fee2e2;
+ color:#b91c1c;
+}
+
+.timer{
+ font-size:11px;
+ color:#128c7e;
+ font-weight:bold;
+ font-variant-numeric:tabular-nums;
+}
+
+.timer.done{color:#dc2626}
+.timer.wait{color:#d97706}
+
+.detail-btn{
+ border:0;
+ border-radius:20px;
+ background:#e7f5f2;
+ color:#075e54;
+ padding:8px 11px;
+ font-size:11px;
+ font-weight:bold;
+ cursor:pointer;
+ white-space:nowrap;
+}
+
+.empty{
+ text-align:center;
+ padding:45px 20px;
+ color:#667781;
+ font-size:13px;
+ background:white;
+}
+
+.footer{
+ text-align:center;
+ padding:18px;
+ font-size:11px;
+ color:#8696a0;
+}
+
+/* POPUP DETAIL */
+
 .modal{
- position:fixed;inset:0;background:#0008;
- z-index:100;display:none;
- align-items:center;justify-content:center;padding:15px;
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:100;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
 }
+
 .modal.show{display:flex}
+
 .modal-card{
- width:100%;max-width:420px;
- background:white;border-radius:18px;
- overflow:hidden;box-shadow:0 15px 50px #0003;
+ width:100%;
+ max-width:420px;
+ background:white;
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 15px 50px #0003;
  animation:masuk .2s ease;
- max-height:90vh;overflow-y:auto;
+ max-height:90vh;
+ overflow-y:auto;
 }
+
 @keyframes masuk{
  from{transform:translateY(20px);opacity:0}
  to{transform:translateY(0);opacity:1}
 }
+
 .modal-head{
- background:#075e54;color:white;
- padding:20px;text-align:center;position:relative;
+ background:#075e54;
+ color:white;
+ padding:20px;
+ text-align:center;
+ position:relative;
 }
+
 .close{
- position:absolute;right:15px;top:13px;
- border:0;background:transparent;
- color:white;font-size:25px;cursor:pointer;
+ position:absolute;
+ right:15px;
+ top:13px;
+ border:0;
+ background:transparent;
+ color:white;
+ font-size:25px;
+ cursor:pointer;
 }
+
 .modal-avatar{
- width:95px;height:95px;border-radius:50%;
- margin:10px auto;background:#d9fdd3;
- color:#075e54;display:flex;
- align-items:center;justify-content:center;
- font-size:30px;font-weight:bold;overflow:hidden;
+ width:95px;
+ height:95px;
+ border-radius:50%;
+ margin:10px auto;
+ background:#d9fdd3;
+ color:#075e54;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:30px;
+ font-weight:bold;
+ overflow:hidden;
  border:3px solid white;
+ position:relative;
 }
+
 .modal-avatar img{
- width:100%;height:100%;object-fit:cover;
+ width:100%;
+ height:100%;
+ object-fit:cover;
 }
+
+.modal-avatar .avatar-fallback{
+ width:100%;
+ height:100%;
+}
+
 .modal-head h3{
- margin:8px 0;font-size:19px;text-transform:capitalize;
+ margin:8px 0;
+ font-size:19px;
+ text-transform:capitalize;
 }
+
 .modal-head p{
- margin:5px 0;font-size:12px;color:#d4eee8;
+ margin:5px 0;
+ font-size:12px;
+ color:#d4eee8;
 }
+
 .modal-body{padding:18px}
+
 .detail-row{
- display:flex;justify-content:space-between;
- gap:10px;padding:12px 0;
- border-bottom:1px solid #eee;font-size:13px;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:12px 0;
+ border-bottom:1px solid #eee;
+ font-size:13px;
 }
+
 .detail-row span{color:#667781}
 .detail-row strong{text-align:right}
+
 .modal-note{
- background:#f0f7f5;padding:13px;
- border-radius:10px;margin-top:15px;font-size:13px;
+ background:#f0f7f5;
+ padding:13px;
+ border-radius:10px;
+ margin-top:15px;
+ font-size:13px;
 }
-.modal-note p{margin-bottom:0;white-space:pre-wrap}
+
+.modal-note p{
+ margin-bottom:0;
+ white-space:pre-wrap;
+}
+
 .modal-footer{padding:0 18px 18px}
+
 .modal-footer button{
- width:100%;border:0;background:#075e54;
- color:white;padding:13px;border-radius:10px;
- font-weight:bold;cursor:pointer;
+ width:100%;
+ border:0;
+ background:#075e54;
+ color:white;
+ padding:13px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
 }
+
 @media(max-width:500px){
  .doctor{gap:10px}
  .avatar{width:49px;height:49px}
  .detail-btn{padding:8px}
+ .online{font-size:10px;padding:7px}
 }
 </style>
 </head>
@@ -209,43 +406,56 @@ header{
 
 <header>
  <div class="header">
+
   <div class="logo">
-  <img src="logo_wmc.png" alt="Logo WMC">
-</div>
+   <img src="logo_wmc.png" alt="Logo WMC">
+  </div>
+
   <div class="header-title">
    <h2>WMC Dokter</h2>
    <small>Informasi Pelayanan Dokter</small>
   </div>
+
   <div class="online">● LIVE</div>
+
  </div>
 </header>
 
 <div class="container">
 
  <div class="search-area">
-  <input class="search" id="cari"
+  <input
+   class="search"
+   id="cari"
    placeholder="Cari nama dokter atau poli..."
-   oninput="tampilkan()">
+   autocomplete="off"
+  >
  </div>
 
  <div class="summary">
+
   <div class="stat">
    <strong id="total">0</strong>
    <small>Total Jadwal</small>
   </div>
+
   <div class="stat">
    <strong id="aktif">0</strong>
-   <small>Bertugas</small>
+   <small>Sedang Bertugas</small>
   </div>
+
   <div class="stat">
    <strong id="lain">0</strong>
    <small>Status Lain</small>
   </div>
+
  </div>
 
  <div class="section">
   DAFTAR JADWAL DOKTER
-  <span id="waktuUpdate" style="float:right;font-weight:normal">
+
+  <span id="waktuUpdate"
+   style="float:right;font-weight:normal">
    Menghubungkan...
   </span>
  </div>
@@ -262,15 +472,27 @@ header{
 </div>
 
 <!-- POPUP DETAIL -->
-<div class="modal" id="modal" onclick="tutupLuar(event)">
+
+<div class="modal" id="modal">
+
  <div class="modal-card">
 
   <div class="modal-head">
-   <button class="close" onclick="tutupDetail()">×</button>
-   <div class="modal-avatar" id="modalFoto">W</div>
+
+   <button class="close" id="btnClose">×</button>
+
+   <div class="modal-avatar" id="modalFoto">
+    W
+   </div>
+
    <h3 id="modalNama">Nama Dokter</h3>
+
    <p id="modalPoli">Poli</p>
-   <span class="status status-bertugas" id="modalStatus">BERTUGAS</span>
+
+   <span class="status status-bertugas" id="modalStatus">
+    BERTUGAS
+   </span>
+
   </div>
 
   <div class="modal-body">
@@ -308,52 +530,69 @@ header{
   </div>
 
   <div class="modal-footer">
-   <button onclick="tutupDetail()">Tutup Detail</button>
+   <button id="btnTutupDetail">Tutup Detail</button>
   </div>
 
  </div>
+
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-let jadwal=[];
-let dokterDipilih=null;
-let channel=null;
+let jadwal = [];
+let dokterDipilih = null;
+let channel = null;
+let sedangMemuat = false;
 
 function escapeHTML(v){
- return String(v??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
+ return String(v ?? '').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
  })[c]);
 }
 
-// INISIAL DOKTER
+// INISIAL NAMA DOKTER
+
 function inisial(nama){
- return String(nama||'W').trim()
+ return String(nama || 'W')
+  .trim()
   .split(/\s+/)
   .slice(0,2)
-  .map(x=>x[0]||'')
+  .map(x=>x[0] || '')
   .join('')
   .toUpperCase();
 }
 
-// FOTO DOKTER DARI SUPABASE
+// FORMAT FOTO DOKTER
+
 function fotoDokter(x){
- const foto=x.foto_url;
+ const nama = escapeHTML(x.nama_dokter);
+ const initial = escapeHTML(inisial(x.nama_dokter));
+ const foto = String(x.foto_url || '').trim();
 
  if(foto && /^https?:\/\//i.test(foto)){
   return `
    <img
     src="${escapeHTML(foto)}"
-    alt="Foto ${escapeHTML(x.nama_dokter)}"
-    onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(inisial(x.nama_dokter))}'"
+    alt="Foto ${nama}"
+    onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'"
    >
+   <span class="avatar-fallback">${initial}</span>
   `;
  }
 
- return escapeHTML(inisial(x.nama_dokter));
+ return `
+  <span class="avatar-fallback" style="display:flex">
+   ${initial}
+  </span>
+ `;
 }
+
+// TANGGAL
 
 function tanggalFormat(t){
  if(!t)return '-';
@@ -365,32 +604,46 @@ function tanggalFormat(t){
  });
 }
 
+// JAM
+
 function waktu(t){
- return t?String(t).substring(0,5):'-';
+ return t ? String(t).substring(0,5) : '-';
 }
 
 // TIMER JADWAL
+
 function waktuJadwal(x){
- if(!x.tanggal||!x.jam_mulai||!x.jam_selesai){
-  return {text:'Jam belum ditentukan',type:'wait'};
+
+ if(!x.tanggal || !x.jam_mulai || !x.jam_selesai){
+  return {
+   text:'Jam belum ditentukan',
+   type:'wait'
+  };
  }
 
- const awal=new Date(x.tanggal+'T'+x.jam_mulai);
- let akhir=new Date(x.tanggal+'T'+x.jam_selesai);
+ const awal = new Date(x.tanggal+'T'+x.jam_mulai);
+ let akhir = new Date(x.tanggal+'T'+x.jam_selesai);
 
- if(akhir<=awal)akhir.setDate(akhir.getDate()+1);
+ // Jika jam selesai melewati tengah malam
 
- const sekarang=new Date();
+ if(akhir <= awal){
+  akhir.setDate(akhir.getDate()+1);
+ }
 
- if(sekarang<awal){
+ const sekarang = new Date();
+
+ if(sekarang < awal){
   return {
    text:'Mulai dalam '+durasi(awal-sekarang),
    type:'wait'
   };
  }
 
- if(sekarang>=akhir){
-  return {text:'Waktu tugas selesai',type:'done'};
+ if(sekarang >= akhir){
+  return {
+   text:'Waktu tugas selesai',
+   type:'done'
+  };
  }
 
  return {
@@ -399,11 +652,15 @@ function waktuJadwal(x){
  };
 }
 
+// FORMAT DURASI
+
 function durasi(ms){
- const total=Math.max(0,Math.floor(ms/1000));
- const jam=Math.floor(total/3600);
- const menit=Math.floor((total%3600)/60);
- const detik=total%60;
+
+ const total = Math.max(0,Math.floor(ms/1000));
+
+ const jam = Math.floor(total/3600);
+ const menit = Math.floor((total%3600)/60);
+ const detik = total%60;
 
  return [
   String(jam).padStart(2,'0'),
@@ -412,75 +669,109 @@ function durasi(ms){
  ].join(':');
 }
 
+// KELAS STATUS
+
 function kelasStatus(status){
- if(status==='Bertugas')return 'status-bertugas';
- if(status==='Pindah Tugas')return 'status-pindah';
- if(status==='Tidak Bertugas')return 'status-tidak';
+
+ if(status === 'Bertugas'){
+  return 'status-bertugas';
+ }
+
+ if(status === 'Pindah Tugas'){
+  return 'status-pindah';
+ }
+
+ if(status === 'Tidak Bertugas'){
+  return 'status-tidak';
+ }
+
  return 'status-lain';
 }
 
-// RINGKASAN
-function hitungRingkasan(){
- $('total').textContent=jadwal.length;
+// HITUNG RINGKASAN
 
- $('aktif').textContent=jadwal.filter(x=>
-  x.status==='Bertugas' &&
-  waktuJadwal(x).type==='active'
+function hitungRingkasan(){
+
+ $('total').textContent = jadwal.length;
+
+ $('aktif').textContent = jadwal.filter(x=>
+  x.status === 'Bertugas' &&
+  waktuJadwal(x).type === 'active'
  ).length;
 
- $('lain').textContent=jadwal.filter(x=>
-  x.status!=='Bertugas' ||
-  waktuJadwal(x).type!=='active'
+ $('lain').textContent = jadwal.filter(x=>
+  x.status !== 'Bertugas' ||
+  waktuJadwal(x).type !== 'active'
  ).length;
 }
 
-// AMBIL DATA SUPABASE
+// MUAT DATA SUPABASE
+
 async function muatJadwal(){
- const {data,error}=await supabaseClient
+
+ if(sedangMemuat)return;
+
+ sedangMemuat = true;
+
+ const {data,error} = await supabaseClient
   .from('jadwal_dokter_live')
   .select('*')
   .order('tanggal',{ascending:true})
   .order('jam_mulai',{ascending:true});
 
+ sedangMemuat = false;
+
  if(error){
-  $('daftar').innerHTML=`
+
+  $('daftar').innerHTML = `
    <div class="empty">
-    Gagal memuat jadwal: ${escapeHTML(error.message)}
-   </div>`;
-  $('waktuUpdate').textContent='Koneksi gagal';
+    <h3>Gagal memuat jadwal</h3>
+    ${escapeHTML(error.message)}
+   </div>
+  `;
+
+  $('waktuUpdate').textContent = 'Koneksi gagal';
+
   return;
  }
 
- jadwal=data||[];
+ jadwal = data || [];
 
  tampilkan();
 
- $('waktuUpdate').textContent=
+ $('waktuUpdate').textContent =
   'Diperbarui '+new Date().toLocaleTimeString('id-ID');
+
 }
 
-// TAMPILKAN DAFTAR DOKTER
-function tampilkan(){
- const q=$('cari').value.toLowerCase().trim();
+// TAMPILKAN DAFTAR
 
- const hasil=jadwal.filter(x=>
-  (x.nama_dokter||'').toLowerCase().includes(q)||
-  (x.poli||'').toLowerCase().includes(q)
+function tampilkan(){
+
+ const q = $('cari').value.toLowerCase().trim();
+
+ const hasil = jadwal.filter(x=>
+  (x.nama_dokter || '').toLowerCase().includes(q) ||
+  (x.poli || '').toLowerCase().includes(q)
  );
 
  hitungRingkasan();
 
  if(!hasil.length){
-  $('daftar').innerHTML=`
+
+  $('daftar').innerHTML = `
    <div class="empty">
     <h3>Belum ada jadwal dokter</h3>
     Jadwal akan muncul setelah admin menambahkan data.
-   </div>`;
+   </div>
+  `;
+
   return;
  }
 
- $('daftar').innerHTML=hasil.map(x=>{
-  const timer=waktuJadwal(x);
+ $('daftar').innerHTML = hasil.map(x=>{
+
+  const timer = waktuJadwal(x);
 
   return `
    <div class="doctor" data-id="${escapeHTML(x.id)}">
@@ -490,6 +781,7 @@ function tampilkan(){
     </div>
 
     <div class="doctor-content">
+
      <div class="doctor-name">
       ${escapeHTML(x.nama_dokter)}
      </div>
@@ -499,135 +791,224 @@ function tampilkan(){
      </div>
 
      <div class="doctor-bottom">
+
       <span class="status ${kelasStatus(x.status)}">
-       ${escapeHTML(x.status)}
+       ${escapeHTML(x.status || '-')}
       </span>
 
-      <span class="timer ${
-       timer.type==='done'?'done':
-       timer.type==='wait'?'wait':''
-      }" data-timer="${escapeHTML(x.id)}">
+      <span
+       class="timer ${timer.type==='done'?'done':timer.type==='wait'?'wait':''}"
+       data-timer="${escapeHTML(x.id)}"
+      >
        ${escapeHTML(timer.text)}
       </span>
+
      </div>
+
     </div>
 
-    <button class="detail-btn" type="button"
-     data-detail="${escapeHTML(x.id)}">
+    <button
+     class="detail-btn"
+     type="button"
+     data-detail="${escapeHTML(x.id)}"
+    >
      Lihat Detail
     </button>
 
    </div>
   `;
+
  }).join('');
+
 }
 
-// POPUP DETAIL
+// BUKA POPUP DETAIL
+
 function bukaDetail(id){
- const x=jadwal.find(a=>String(a.id)===String(id));
+
+ const x = jadwal.find(a=>String(a.id) === String(id));
+
  if(!x)return;
 
- dokterDipilih=x;
+ dokterDipilih = x;
 
- $('modalFoto').innerHTML=fotoDokter(x);
- $('modalNama').textContent=x.nama_dokter||'-';
- $('modalPoli').textContent=x.poli||'-';
+ $('modalFoto').innerHTML = fotoDokter(x);
 
- $('modalStatus').textContent=x.status||'-';
- $('modalStatus').className='status '+kelasStatus(x.status);
+ $('modalNama').textContent = x.nama_dokter || '-';
+ $('modalPoli').textContent = x.poli || '-';
 
- $('modalTanggal').textContent=tanggalFormat(x.tanggal);
- $('modalHari').textContent=x.hari||'-';
- $('modalMulai').textContent=waktu(x.jam_mulai);
- $('modalSelesai').textContent=waktu(x.jam_selesai);
- $('modalKeterangan').textContent=
-  x.keterangan||'Tidak ada keterangan';
+ $('modalStatus').textContent = x.status || '-';
+
+ $('modalStatus').className =
+  'status '+kelasStatus(x.status);
+
+ $('modalTanggal').textContent =
+  tanggalFormat(x.tanggal);
+
+ $('modalHari').textContent =
+  x.hari || '-';
+
+ $('modalMulai').textContent =
+  waktu(x.jam_mulai);
+
+ $('modalSelesai').textContent =
+  waktu(x.jam_selesai);
+
+ $('modalKeterangan').textContent =
+  x.keterangan || 'Tidak ada keterangan';
 
  perbaruiTimerPopup();
 
  $('modal').classList.add('show');
 }
 
+// UPDATE TIMER POPUP
+
 function perbaruiTimerPopup(){
+
  if(!dokterDipilih)return;
 
- $('modalTimer').textContent=
+ $('modalTimer').textContent =
   waktuJadwal(dokterDipilih).text;
 }
 
+// TUTUP POPUP
+
 function tutupDetail(){
+
  $('modal').classList.remove('show');
- dokterDipilih=null;
+
+ dokterDipilih = null;
 }
 
-function tutupLuar(e){
- if(e.target===$('modal'))tutupDetail();
-}
+// KLIK DI LUAR POPUP
 
-// KLIK KARTU ATAU TOMBOL DETAIL
+$('modal').addEventListener('click',e=>{
+ if(e.target === $('modal')){
+  tutupDetail();
+ }
+});
+
+$('btnClose').addEventListener('click',tutupDetail);
+$('btnTutupDetail').addEventListener('click',tutupDetail);
+
+// PENCARIAN
+
+$('cari').addEventListener('input',tampilkan);
+
+// KLIK DAFTAR DOKTER
+
 $('daftar').addEventListener('click',e=>{
- const tombol=e.target.closest('[data-detail]');
- const kartu=e.target.closest('.doctor');
+
+ const tombol = e.target.closest('[data-detail]');
+ const kartu = e.target.closest('.doctor');
 
  if(tombol){
   bukaDetail(tombol.dataset.detail);
  }else if(kartu){
   bukaDetail(kartu.dataset.id);
  }
+
 });
+
+// TUTUP DENGAN ESCAPE
 
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape')tutupDetail();
+ if(e.key === 'Escape'){
+  tutupDetail();
+ }
 });
 
-// TIMER UPDATE SETIAP DETIK
+// TIMER BERJALAN SETIAP DETIK
+
 setInterval(()=>{
+
  document.querySelectorAll('[data-timer]').forEach(el=>{
-  const x=jadwal.find(a=>String(a.id)===el.dataset.timer);
+
+  const x = jadwal.find(a=>
+   String(a.id) === el.dataset.timer
+  );
+
   if(!x)return;
 
-  const timer=waktuJadwal(x);
+  const timer = waktuJadwal(x);
 
-  el.textContent=timer.text;
-  el.className='timer '+(
-   timer.type==='done'?'done':
-   timer.type==='wait'?'wait':''
+  el.textContent = timer.text;
+
+  el.className = 'timer '+(
+   timer.type === 'done' ? 'done' :
+   timer.type === 'wait' ? 'wait' : ''
   );
+
  });
 
  hitungRingkasan();
  perbaruiTimerPopup();
+
 },1000);
 
-// REALTIME SUPABASE
+// SUPABASE REALTIME
+
 function realtime(){
+
  if(channel){
   supabaseClient.removeChannel(channel);
  }
 
- channel=supabaseClient
+ channel = supabaseClient
   .channel('wmc-wa-dokter')
-  .on('postgres_changes',{
-   event:'*',
-   schema:'public',
-   table:'jadwal_dokter_live'
-  },()=>{
-   muatJadwal();
-  })
-  .subscribe(status=>{
-   if(status==='SUBSCRIBED'){
-    $('waktuUpdate').textContent='● LIVE TERHUBUNG';
+  .on(
+   'postgres_changes',
+   {
+    event:'*',
+    schema:'public',
+    table:'jadwal_dokter_live'
+   },
+   ()=>{
+    muatJadwal();
    }
+  )
+  .subscribe(status=>{
+
+   if(status === 'SUBSCRIBED'){
+    $('waktuUpdate').textContent = '● LIVE TERHUBUNG';
+   }
+
+   if(status === 'CHANNEL_ERROR'){
+    $('waktuUpdate').textContent = 'Realtime bermasalah';
+   }
+
   });
+
 }
 
+// MUAT ULANG SAAT KEMBALI KE TAB
+
 document.addEventListener('visibilitychange',()=>{
- if(!document.hidden)muatJadwal();
+
+ if(!document.hidden){
+  muatJadwal();
+ }
+
 });
 
-// MULAI
-realtime();
-muatJadwal();
+// MULAI APLIKASI
+
+if(typeof supabaseClient === 'undefined'){
+
+ $('daftar').innerHTML = `
+  <div class="empty">
+   Koneksi Supabase belum tersedia.
+   Periksa file koneksi.js
+  </div>
+ `;
+
+}else{
+
+ realtime();
+ muatJadwal();
+
+}
 </script>
 
 </body>
