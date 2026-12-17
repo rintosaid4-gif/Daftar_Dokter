@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwal Dokter LIVE - WMC</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="koneksi.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#172033;
+}
+header{
+ background:linear-gradient(120deg,#075985,#0e7490);
+ color:white;
+ padding:28px 20px;
+}
+.header-inner{max-width:1100px;margin:auto}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;font-size:13px;opacity:.9}
+.container{max-width:1100px;margin:auto;padding:20px}
+.toolbar{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;margin-bottom:18px;
+}
+.live{
+ display:flex;align-items:center;gap:7px;
+ color:#15803d;font-weight:bold;font-size:13px;
+}
+.dot{
+ width:9px;height:9px;border-radius:50%;
+ background:#16a34a;
+ box-shadow:0 0 0 4px #bbf7d0;
+}
+button,select,input{
+ border:1px solid #dbe2ea;
+ border-radius:9px;padding:11px;
+ background:white;font-size:14px;
+}
+button{cursor:pointer;background:#0e7490;color:white;border:0}
+.filters{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+ margin-bottom:18px;
+}
+.filters input,.filters select{width:100%}
+.summary{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-bottom:20px;
+}
+.stat{
+ background:white;padding:17px;border-radius:13px;
+ box-shadow:0 3px 12px #00000008;
+}
+.stat strong{display:block;font-size:26px;color:#0e7490}
+.stat span{font-size:12px;color:#64748b}
+.section-title{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-bottom:14px;
+}
+.section-title h2{font-size:18px;margin:0}
+.cards{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+}
+.doctor{
+ background:white;border-radius:14px;padding:18px;
+ box-shadow:0 3px 12px #00000008;
+ border-left:4px solid #0e7490;
+}
+.doctor-top{
+ display:flex;justify-content:space-between;
+ gap:10px;align-items:flex-start;
+}
+.doctor h3{margin:0 0 7px;font-size:17px}
+.poli{font-size:13px;color:#64748b}
+.badge{
+ display:inline-block;padding:6px 10px;border-radius:20px;
+ font-size:11px;font-weight:bold;white-space:nowrap;
+}
+.Bertugas{background:#dcfce7;color:#15803d}
+.Pindah-Tugas{background:#dbeafe;color:#1d4ed8}
+.Cuti,.Izin{background:#fef3c7;color:#92400e}
+.Tidak-Bertugas{background:#fee2e2;color:#b91c1c}
+.info{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin-top:17px;
+}
+.info div{
+ background:#f8fafc;padding:10px;border-radius:9px;
+}
+.info small{display:block;color:#64748b;font-size:11px;margin-bottom:5px}
+.info strong{font-size:13px}
+.keterangan{
+ margin-top:12px;padding-top:12px;
+ border-top:1px solid #eee;font-size:12px;color:#64748b;
+}
+.empty{
+ background:white;text-align:center;padding:40px 15px;
+ border-radius:14px;color:#64748b;
+}
+footer{text-align:center;padding:25px;color:#94a3b8;font-size:11px}
+@media(max-width:650px){
+ .cards{grid-template-columns:1fr}
+ .summary{grid-template-columns:1fr 1fr}
+ .filters{grid-template-columns:1fr}
+ header h1{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="header-inner">
+  <h1>Jadwal Dokter WMC</h1>
+  <p>WEBDABAY MEDICAL CENTER · INFORMASI PELAYANAN DOKTER</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <div class="toolbar">
+  <div>
+   <div class="live"><span class="dot"></span> JADWAL LIVE AKTIF</div>
+   <small id="update" style="color:#64748b">Menghubungkan...</small>
+  </div>
+  <button onclick="muatJadwal()">↻ Refresh</button>
+ </div>
+
+ <div class="summary">
+  <div class="stat">
+   <strong id="total">0</strong>
+   <span>Total Jadwal</span>
+  </div>
+  <div class="stat">
+   <strong id="aktif">0</strong>
+   <span>Dokter Bertugas</span>
+  </div>
+  <div class="stat">
+   <strong id="nonaktif">0</strong>
+   <span>Status Lainnya</span>
+  </div>
+ </div>
+
+ <div class="filters">
+  <input type="search" id="cari"
+   placeholder="Cari nama dokter atau poli..."
+   oninput="tampilkan()">
+
+  <select id="filterTanggal" onchange="tampilkan()">
+   <option value="mendatang">Hari ini dan selanjutnya</option>
+   <option value="semua">Semua tanggal</option>
+   <option value="hariini">Hari ini saja</option>
+  </select>
+ </div>
+
+ <div class="section-title">
+  <h2>Daftar Jadwal Dokter</h2>
+  <small id="jumlah" style="color:#64748b">0 jadwal</small>
+ </div>
+
+ <div class="cards" id="daftar">
+  <div class="empty">Memuat jadwal dokter...</div>
+ </div>
+
+</div>
+
+<footer>
+ Sistem Informasi Wedabay Medical Center<br>
+ Jadwal diperbarui otomatis melalui Supabase Realtime.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let jadwal = [];
+let channel = null;
+
+function tanggalLokal(){
+ const d = new Date();
+ const y = d.getFullYear();
+ const m = String(d.getMonth()+1).padStart(2,'0');
+ const t = String(d.getDate()).padStart(2,'0');
+ return `${y}-${m}-${t}`;
+}
+
+function aman(v){
+ return String(v ?? '').replace(/[&<>"']/g,c=>({
+ '&':'&amp;',
+ '<':'&lt;',
+ '>':'&gt;',
+ '"':'&quot;',
+ "'":'&#39;'
+ })[c]);
+}
+
+function formatTanggal(t){
+ if(!t)return '-';
+ const d = new Date(t+'T12:00:00');
+ return d.toLocaleDateString('id-ID',{
+  day:'numeric',month:'long',year:'numeric'
+ });
+}
+
+function formatJam(t){
+ if(!t)return '-';
+ return String(t).slice(0,5);
+}
+
+async function muatJadwal(){
+ $('update').textContent='Memperbarui data...';
+
+ const {data,error}=await supabaseClient
+  .from('jadwal_dokter_live')
+  .select('*')
+  .order('tanggal',{ascending:true})
+  .order('jam_mulai',{ascending:true});
+
+ if(error){
+  $('daftar').innerHTML=
+   `<div class="empty">Gagal mengambil jadwal: ${aman(error.message)}</div>`;
+  $('update').textContent='Gagal memperbarui';
+  return;
+ }
+
+ jadwal=data||[];
+ tampilkan();
+
+ $('update').textContent=
+  'Terakhir diperbarui: '+new Date().toLocaleTimeString('id-ID');
+}
+
+function tampilkan(){
+ const q=$('cari').value.toLowerCase().trim();
+ const filter=$('filterTanggal').value;
+ const hariIni=tanggalLokal();
+
+ const hasil=jadwal.filter(x=>{
+  const cocokNama=(x.nama_dokter||'').toLowerCase().includes(q);
+  const cocokPoli=(x.poli||'').toLowerCase().includes(q);
+
+  let cocokTanggal=true;
+
+  if(filter==='mendatang'){
+   cocokTanggal=x.tanggal>=hariIni;
+  }
+
+  if(filter==='hariini'){
+   cocokTanggal=x.tanggal===hariIni;
+  }
+
+  return (cocokNama||cocokPoli)&&cocokTanggal;
+ });
+
+ $('total').textContent=jadwal.length;
+ $('aktif').textContent=jadwal.filter(x=>x.status==='Bertugas').length;
+ $('nonaktif').textContent=jadwal.filter(x=>x.status!=='Bertugas').length;
+ $('jumlah').textContent=hasil.length+' jadwal';
+
+ if(!hasil.length){
+  $('daftar').innerHTML=`
+   <div class="empty" style="grid-column:1/-1">
+    <h3>Belum ada jadwal dokter</h3>
+    <p>Jadwal dokter akan muncul di sini setelah admin menyimpannya.</p>
+   </div>`;
+  return;
+ }
+
+ $('daftar').innerHTML=hasil.map(x=>{
+  const status=String(x.status||'').replaceAll(' ','-');
+
+  return `
+   <div class="doctor">
+    <div class="doctor-top">
+     <div>
+      <h3>${aman(x.nama_dokter)}</h3>
+      <div class="poli">${aman(x.poli)}</div>
+     </div>
+     <span class="badge ${aman(status)}">${aman(x.status)}</span>
+    </div>
+
+    <div class="info">
+     <div>
+      <small>Tanggal Tugas</small>
+      <strong>${aman(formatTanggal(x.tanggal))}</strong>
+     </div>
+     <div>
+      <small>Hari</small>
+      <strong>${aman(x.hari)}</strong>
+     </div>
+     <div>
+      <small>Jam Mulai</small>
+      <strong>${aman(formatJam(x.jam_mulai))}</strong>
+     </div>
+     <div>
+      <small>Jam Selesai</small>
+      <strong>${aman(formatJam(x.jam_selesai))}</strong>
+     </div>
+    </div>
+
+    ${x.keterangan?`
+     <div class="keterangan">
+      Keterangan: ${aman(x.keterangan)}
+     </div>`:''}
+   </div>
+  `;
+ }).join('');
+}
+
+// Sinkronisasi otomatis dari database
+function aktifkanRealtime(){
+ if(channel){
+  supabaseClient.removeChannel(channel);
+ }
+
+ channel=supabaseClient
+  .channel('jadwal-dokter-live-wmc')
+  .on('postgres_changes',{
+   event:'*',
+   schema:'public',
+   table:'jadwal_dokter_live'
+  },()=>{
+   muatJadwal();
+  })
+  .subscribe(status=>{
+   if(status==='SUBSCRIBED'){
+    $('update').textContent='Terhubung · LIVE AKTIF';
+   }
+  });
+}
+
+// Periksa kembali saat halaman dibuka dari background
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden)muatJadwal();
+});
+
+aktifkanRealtime();
+muatJadwal();
+</script>
+
+</body>
+</html>
