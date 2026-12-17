@@ -73,7 +73,7 @@ body{background:#fff;display:flex;justify-content:center}
 .input-bar{display:flex;gap:6px;padding:6px 8px;background:#fff;align-items:flex-end}
 .input-wrap{flex:1;background:#f0f2f5;border-radius:25px;display:flex;align-items:center;padding:4px 6px 4px 14px}
 .input-wrap input{flex:1;border:none;outline:none;font-size:16px;padding:8px 0;background:transparent}
-.input-wrap span{font-size:24px;padding:0 6px;color:#54656f;cursor:pointer}
+.input-wrap .icon-label{font-size:24px;padding:0 6px;color:#54656f;cursor:pointer;user-select:none}
 .mic-btn{width:48px;height:48px;min-width:48px;background:#1daa61;border-radius:50%;color:#fff;font-size:22px;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#233138;color:#fff;padding:10px 18px;border-radius:25px;font-size:14px;display:none;z-index:100}
 .add-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
@@ -87,7 +87,6 @@ body{background:#fff;display:flex;justify-content:center}
 </head>
 <body>
 
-<!-- LOGIN - PAKE PROFILES -->
 <div class="app" id="loginPage" style="padding-bottom:0">
   <div class="wa-header"><div class="wa-top"><h1>WhatsApp</h1><div class="icons"><span>📷</span><span>⋮</span></div></div></div>
   <div class="login"><div style="font-size:80px">🏥</div><h2>CAT INTERNAL WMC</h2><p>Login pake nomor HP yang terdaftar di sistem WMC.<br>Role & jabatan otomatis dari profiles.</p>
@@ -96,14 +95,11 @@ body{background:#fff;display:flex;justify-content:center}
   <p style="font-size:12px;margin-top:14px">Belum terdaftar? Hubungi Super Admin (Rinto Said)</p></div>
 </div>
 
-<!-- UTAMA -->
 <div class="app" id="mainApp" style="display:none">
   <div class="wa-header">
     <div class="wa-top"><h1>WhatsApp</h1><div class="icons"><span>📷</span><span onclick="logout()">⋮</span></div></div>
     <div class="wa-search"><span>🔍</span><input id="searchInput" placeholder="Tanya Meta AI atau cari" oninput="renderList()"></div>
   </div>
-
-  <!-- PROFIL SAYA - DARI PROFILES -->
   <div class="my-profile">
     <div class="avatar"><span id="myAvatar">R</span></div>
     <div style="flex:1;min-width:0">
@@ -113,7 +109,6 @@ body{background:#fff;display:flex;justify-content:center}
     </div>
     <div style="text-align:right"><span style="color:#25d366;font-size:12px;font-weight:700">● Online</span><br><small id="myHP" style="color:#8696a0">...</small></div>
   </div>
-
   <div id="tabChat">
     <div class="section-title">GRUP • BERDASARKAN UNIT & ROLE</div>
     <div id="grupList"></div>
@@ -121,11 +116,9 @@ body{background:#fff;display:flex;justify-content:center}
     <div class="chat-list" id="chatList"></div>
     <div class="fab" onclick="bukaTambah()">💬+</div>
   </div>
-
   <div id="tabStatus" style="display:none"><div class="empty-tab"><div style="font-size:50px">◎</div><h3>Pembaruan</h3><p>Status segera hadir</p></div></div>
   <div id="tabKomunitas" style="display:none"><div class="empty-tab"><div style="font-size:60px">👥</div><h3>Komunitas</h3><p>Grup per unit ada di tab Chat atas</p></div></div>
   <div id="tabPanggilan" style="display:none"><div class="empty-tab"><div style="font-size:50px">📞</div><h3>Panggilan</h3><p>Belum ada panggilan</p></div></div>
-
   <div class="bottom-nav">
     <div class="nav-item active" onclick="gantiTab(this,'chat')"><div class="pill">💬</div><b>Chat</b></div>
     <div class="nav-item" onclick="gantiTab(this,'status')"><div class="pill">◎</div><b>Pembaruan</b></div>
@@ -134,19 +127,25 @@ body{background:#fff;display:flex;justify-content:center}
   </div>
 </div>
 
-<!-- ROOM CHAT -->
 <div class="app chat-room" id="chatRoom">
   <div class="room-header"><span onclick="kembali()" style="font-size:24px;cursor:pointer">←</span><div class="avatar"><span id="chatAvatar">R</span></div><div style="flex:1;min-width:0"><b id="chatName">Nama</b><small id="chatSub">terakhir dilihat baru saja</small></div><div class="icons"><span>📹</span><span>📞</span><span>⋮</span></div></div>
   <div class="messages" id="messages"></div>
   <div id="uploadProgress" style="display:none;padding:8px 14px;background:#d9fdd3;font-size:13px;text-align:center">⏳ Lagi ngupload file...</div>
+  <!-- ===== FIX HP: PAKE LABEL, BUKAN onclick .click() ===== -->
   <div class="input-bar">
-    <div class="input-wrap"><input id="pesanInput" placeholder="Pesan" onkeydown="if(event.key==='Enter') kirimPesan()"><span>😊</span><span onclick="document.getElementById('fileInput').click()">📎</span><span onclick="document.getElementById('fileInput').click()">📷</span></div>
+    <div class="input-wrap">
+      <input id="pesanInput" placeholder="Pesan" onkeydown="if(event.key==='Enter') kirimPesan()">
+      <span>😊</span>
+      <label for="fileInput" class="icon-label">📎</label>
+      <label for="kameraInput" class="icon-label">📷</label>
+    </div>
     <button class="mic-btn" onclick="kirimPesan()">➤</button>
-    <input type="file" id="fileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.mp4,.mp3" hidden onchange="kirimFile(event)">
   </div>
+  <!-- 2 INPUT TERPISAH: 1 BUAT FILE/PDF, 1 BUAT KAMERA -->
+  <input type="file" id="fileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.mp4,.mp3" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" onchange="kirimFile(event)">
+  <input type="file" id="kameraInput" accept="image/*" capture="environment" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" onchange="kirimFile(event)">
 </div>
 
-<!-- MODAL PILIH KONTAK BERDASARKAN ROLE -->
 <div class="add-modal" id="addModal" onclick="if(event.target===this) tutupTambah()">
   <div class="add-sheet">
     <h3>👥 Kontak Baru - Pilih Pegawai WMC</h3>
@@ -167,7 +166,7 @@ let allProfiles = [];
 let currentHP = null, currentNama = '', currentConvId = '', isGrup = false;
 let channel = null;
 
-function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500);}
+function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',3500);}
 function buatConvId(a,b){ return [a,b].sort().join('_'); }
 function bukaTambah(){ document.getElementById('addModal').style.display='flex'; renderPickKontak(); }
 function tutupTambah(){ document.getElementById('addModal').style.display='none'; }
@@ -183,8 +182,6 @@ function gantiTab(el,tab){
   document.getElementById('tabKomunitas').style.display = tab==='komunitas'?'block':'none';
   document.getElementById('tabPanggilan').style.display = tab==='panggilan'?'block':'none';
 }
-
-// ===== LOGIN BERDASARKAN PROFILES =====
 async function login(){
   let hp=document.getElementById('loginHP').value.trim();
   if(!hp) return toast('Masukkan nomor HP!');
@@ -216,13 +213,10 @@ function tampilkanMain(){
   renderList();
 }
 function logout(){ if(confirm('Logout?')){ localStorage.clear(); location.reload(); } }
-
-// ===== PILIH KONTAK BERDASARKAN ROLE =====
 function bolehChatKe(target){
   if(!myProfile) return true;
   if(myProfile.role === 'super_admin') return true;
   if(myProfile.role === 'doctor') return true;
-  // petugas: boleh ke sesama unit + dokter + super_admin
   if(target.unit === myProfile.unit) return true;
   if(target.role === 'doctor' || target.role === 'super_admin') return true;
   return false;
@@ -237,7 +231,6 @@ async function renderPickKontak(){
     let div=document.createElement('div'); div.className='pick-item'; div.style.opacity = boleh?'1':'0.5';
     div.onclick=()=>{
       if(!boleh) return toast('Role kamu ('+myProfile.role+' - '+myProfile.unit+') tidak bisa DM '+p.nama_lengkap+' ('+p.unit+'). Coba via Grup Semua!');
-      // Tambah ke kontak & langsung buka chat
       if(!contacts.find(c=>c.hp===p.wa)) { contacts.unshift({nama:p.nama_lengkap, hp:p.wa}); localStorage.setItem('cat_kontak',JSON.stringify(contacts)); }
       tutupTambah(); bukaChat(p.wa, p.nama_lengkap, p);
     };
@@ -245,11 +238,8 @@ async function renderPickKontak(){
     list.appendChild(div);
   });
 }
-
-// ===== LIST CHAT + GRUP =====
 async function renderList(){
   let q=(document.getElementById('searchInput')?.value||'').toLowerCase();
-  // 1. Grup saya
   let {data:myGrup} = await supabaseClient.from('grup_anggota').select('grup_id, grup_chat(nama,deskripsi,tipe,unit)').eq('user_wa', myHP);
   let gList=document.getElementById('grupList'); gList.innerHTML='';
   (myGrup||[]).forEach(g=>{
@@ -261,8 +251,6 @@ async function renderList(){
     gList.appendChild(div);
   });
   if(gList.innerHTML==='') gList.innerHTML='<p style="padding:0 16px 8px;color:#8696a0;font-size:13px">Kamu belum masuk grup mana-mana</p>';
-
-  // 2. Chat pribadi
   let list=document.getElementById('chatList'); list.innerHTML='';
   let {data:percakapan} = await supabaseClient.from('percakapan').select('*').or(`user1_wa.eq.${myHP},user2_wa.eq.${myHP}`).order('jam_terakhir',{ascending:false});
   let {data:profiles} = await supabaseClient.from('profiles').select('*').eq('status','active');
@@ -288,7 +276,6 @@ async function renderList(){
     list.appendChild(div);
   });
 }
-
 async function bukaGrup(grupId, namaGrup){
   isGrup=true; currentHP=grupId; currentNama=namaGrup; currentConvId='grup_'+grupId;
   document.getElementById('mainApp').style.display='none';
@@ -302,7 +289,6 @@ async function bukaGrup(grupId, namaGrup){
 }
 async function bukaChat(hp,nama,prof){
   isGrup=false; currentHP=hp; currentNama=nama; currentConvId=buatConvId(myHP,hp);
-  // Kalau prof belum ada, ambil dari profiles
   if(!prof){ let {data}=await supabaseClient.from('profiles').select('*').eq('wa',hp).single(); prof=data; }
   if(prof) currentNama=prof.nama_lengkap;
   document.getElementById('mainApp').style.display='none';
@@ -315,7 +301,6 @@ async function bukaChat(hp,nama,prof){
   channel=supabaseClient.channel('chat-'+currentConvId).on('postgres_changes',{event:'INSERT',schema:'public',table:'pesan',filter:`conversation_id=eq.${currentConvId}`},()=>loadPesan()).subscribe();
 }
 function kembali(){ document.getElementById('chatRoom').style.display='none'; document.getElementById('mainApp').style.display='flex'; renderList(); }
-
 async function loadPesan(){
   let {data} = await supabaseClient.from('pesan').select('*').eq('conversation_id',currentConvId).order('created_at',{ascending:true});
   let box=document.getElementById('messages'); box.innerHTML='';
@@ -342,18 +327,35 @@ async function kirimPesan(){
   let {error}=await supabaseClient.from('pesan').insert({nama:myNama, wa:myHP, pengirim_wa:myHP, penerima_wa:penerima, conversation_id:currentConvId, pesan:teks, pengirim:'user', tipe_pesan:'teks'});
   if(error) toast('Gagal: '+error.message); else loadPesan();
 }
+// ===== FIX HP: KIRIM FILE - VERSI HP FRIENDLY =====
 async function kirimFile(e){
-  let file=e.target.files[0]; if(!file) return; e.target.value='';
-  let prog=document.getElementById('uploadProgress'); prog.style.display='block'; prog.innerText='⏳ Lagi ngupload '+file.name+'...';
+  let file=e.target.files[0];
+  if(!file) return;
+  // Reset langsung biar bisa pilih file yang sama lagi
+  e.target.value='';
+  // HP sering gagal kalau file > 10MB
+  if(file.size > 10*1024*1024){ toast('❌ File kegedean! Max 10MB. Foto HP biasanya 3-5MB, coba yang kecil!'); return; }
+  let prog=document.getElementById('uploadProgress');
+  prog.style.display='block'; prog.innerText='⏳ Lagi ngupload '+file.name+'... ('+(file.size/1024).toFixed(0)+' KB)';
   try{
-    let namaFile=Date.now()+'_'+file.name.replace(/\s/g,'_');
-    let {error:upErr}=await supabaseClient.storage.from('chat-files').upload(namaFile,file); if(upErr) throw upErr;
+    let namaFile=Date.now()+'_'+file.name.replace(/\s/g,'_').replace(/[^a-zA-Z0-9._-]/g,'');
+    let {error:upErr}=await supabaseClient.storage.from('chat-files').upload(namaFile,file);
+    if(upErr) throw upErr;
     let {data:urlData}=supabaseClient.storage.from('chat-files').getPublicUrl(namaFile);
-    let tipe='file'; if(file.type.startsWith('image/')) tipe='gambar'; else if(file.type==='application/pdf'||file.name.endsWith('.pdf')) tipe='pdf';
+    let tipe='file';
+    if(file.type.startsWith('image/')) tipe='gambar';
+    else if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf')) tipe='pdf';
     let teksPesan=tipe==='gambar'?'📷 Foto':tipe==='pdf'?'📕 Mengirim PDF: '+file.name:'📄 Mengirim file: '+file.name;
     let {error}=await supabaseClient.from('pesan').insert({nama:myNama, wa:myHP, pengirim_wa:myHP, penerima_wa:currentHP, conversation_id:currentConvId, pesan:teksPesan, pengirim:'user', tipe_pesan:tipe, file_url:urlData.publicUrl, file_nama:file.name, file_tipe:file.type, file_ukuran:file.size});
-    if(error) throw error; prog.style.display='none'; toast('✅ File terkirim!'); loadPesan();
-  }catch(err){ prog.style.display='none'; toast('❌ Gagal: '+err.message); }
+    if(error) throw error;
+    prog.style.display='none'; toast('✅ File terkirim!'); loadPesan();
+  }catch(err){
+    prog.style.display='none';
+    toast('❌ Gagal: '+err.message);
+    // Kasih tau kalau bucket-nya yang salah
+    if(err.message.includes('Bucket not found') || err.message.includes('not found')) toast('❌ Bucket chat-files belum ada! Bikin di Storage dulu jo!');
+    if(err.message.includes('row-level security') || err.message.includes('policy')) toast('❌ Policy Storage belum dibuka! RUN SQL policy-nya jo!');
+  }
 }
 if(myHP && myProfile){ tampilkanMain(); }
 </script>
