@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Jadwal Dokter - WMC</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="koneksi.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#172033;
+}
+header{
+ background:linear-gradient(120deg,#075985,#0e7490);
+ color:white;padding:22px;
+}
+header h2{margin:0 0 7px}
+header p{margin:0;font-size:13px}
+.container{max-width:1100px;margin:auto;padding:18px}
+.card{
+ background:white;border-radius:14px;
+ padding:18px;margin-bottom:18px;
+ box-shadow:0 3px 15px #0000000a;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{
+ background:#ecfeff;padding:16px;border-radius:12px;
+}
+.stat strong{display:block;font-size:25px;color:#0e7490}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #dbe2ea;
+ border-radius:9px;font-size:14px;background:white;
+}
+button{
+ border:0;border-radius:9px;padding:12px 16px;
+ background:#0e7490;color:white;font-weight:bold;
+ cursor:pointer;margin-top:12px;
+}
+button.danger{background:#dc2626}
+button.secondary{background:#64748b}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;font-size:13px}
+th{background:#f8fafc}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.Bertugas{background:#dcfce7;color:#15803d}
+.Cuti,.Izin{background:#fef3c7;color:#92400e}
+.Pindah-Tugas{background:#dbeafe;color:#1d4ed8}
+.Tidak-Bertugas{background:#fee2e2;color:#b91c1c}
+#pesan{font-size:13px;margin-top:12px}
+@media(max-width:600px){
+ .stats{grid-template-columns:1fr 1fr}
+ .formgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Jadwal Dokter WMC</h2>
+<p>ADMINISTRASI PENEMPATAN DAN JADWAL DOKTER</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Ringkasan Jadwal</h3>
+<div class="stats">
+<div class="stat">
+<strong id="total">0</strong>
+<small>Total Jadwal</small>
+</div>
+<div class="stat">
+<strong id="aktif">0</strong>
+<small>Sedang Bertugas</small>
+</div>
+<div class="stat">
+<strong id="pindah">0</strong>
+<small>Pindah / Izin / Cuti</small>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3 id="judulForm">Tambah Jadwal Dokter</h3>
+
+<form id="formJadwal">
+<input type="hidden" id="id">
+
+<label>Nama Dokter</label>
+<input id="nama" required placeholder="Nama dokter">
+
+<label>Poli / Unit Tujuan</label>
+<select id="poli" required>
+<option value="">Pilih Poli</option>
+<option>Poli Umum</option>
+<option>Poli Penyakit Dalam</option>
+<option>Poli Anak</option>
+<option>Poli Bedah</option>
+<option>Poli Kandungan</option>
+<option>Poli Gigi</option>
+<option>UGD</option>
+<option>Rawat Inap</option>
+<option>ICU</option>
+</select>
+
+<div class="formgrid">
+<div>
+<label>Tanggal Tugas</label>
+<input type="date" id="tanggal" required>
+</div>
+<div>
+<label>Hari</label>
+<select id="hari" required>
+<option>Senin</option><option>Selasa</option>
+<option>Rabu</option><option>Kamis</option>
+<option>Jumat</option><option>Sabtu</option>
+<option>Minggu</option>
+</select>
+</div>
+<div>
+<label>Jam Mulai</label>
+<input type="time" id="mulai">
+</div>
+<div>
+<label>Jam Selesai</label>
+<input type="time" id="selesai">
+</div>
+</div>
+
+<label>Status</label>
+<select id="status">
+<option>Bertugas</option>
+<option>Pindah Tugas</option>
+<option>Cuti</option>
+<option>Izin</option>
+<option>Tidak Bertugas</option>
+</select>
+
+<label>Keterangan</label>
+<textarea id="keterangan" rows="3" placeholder="Keterangan tambahan"></textarea>
+
+<button type="submit" id="simpan">Simpan Jadwal</button>
+<button type="button" class="secondary" onclick="resetForm()">Batal / Reset</button>
+</form>
+
+<div id="pesan"></div>
+</div>
+
+<div class="card">
+<h3>Daftar Jadwal Dokter</h3>
+<input id="cari" placeholder="Cari nama dokter atau poli..." oninput="tampilkan()">
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Dokter</th>
+<th>Poli</th>
+<th>Tanggal</th>
+<th>Hari</th>
+<th>Jam</th>
+<th>Status</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="daftar">
+<tr><td colspan="7">Memuat data...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let dataJadwal = [];
+
+function tanggalHari(t){
+ const d = new Date(t + 'T12:00:00');
+ return ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()];
+}
+
+function hariOtomatis(){
+ if(!$('tanggal').value)return;
+ $('hari').value = tanggalHari($('tanggal').value);
+}
+
+$('tanggal').addEventListener('change',hariOtomatis);
+
+function escapeHTML(v){
+ return String(v ?? '').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+async function muatData(){
+ const {data,error} = await supabaseClient
+ .from('jadwal_dokter_live')
+ .select('*')
+ .order('tanggal',{ascending:true});
+
+ if(error){
+  $('daftar').innerHTML =
+   `<tr><td colspan="7">${escapeHTML(error.message)}</td></tr>`;
+  return;
+ }
+
+ dataJadwal = data || [];
+ tampilkan();
+}
+
+function tampilkan(){
+ const q = $('cari').value.toLowerCase();
+
+ const hasil = dataJadwal.filter(x =>
+  (x.nama_dokter || '').toLowerCase().includes(q) ||
+  (x.poli || '').toLowerCase().includes(q)
+ );
+
+ $('total').textContent = dataJadwal.length;
+ $('aktif').textContent = dataJadwal.filter(x=>x.status==='Bertugas').length;
+ $('pindah').textContent = dataJadwal.filter(x=>x.status!=='Bertugas').length;
+
+ if(!hasil.length){
+  $('daftar').innerHTML='<tr><td colspan="7">Belum ada jadwal dokter.</td></tr>';
+  return;
+ }
+
+ $('daftar').innerHTML = hasil.map(x=>`
+ <tr>
+ <td>${escapeHTML(x.nama_dokter)}</td>
+ <td>${escapeHTML(x.poli)}</td>
+ <td>${escapeHTML(x.tanggal)}</td>
+ <td>${escapeHTML(x.hari)}</td>
+ <td>${escapeHTML(x.jam_mulai || '-') } - ${escapeHTML(x.jam_selesai || '-')}</td>
+ <td><span class="status ${escapeHTML(x.status).replaceAll(' ','-')}">${escapeHTML(x.status)}</span></td>
+ <td>
+ <button onclick="editJadwal('${x.id}')">Edit</button>
+ <button class="danger" onclick="hapusJadwal('${x.id}')">Hapus</button>
+ </td>
+ </tr>`).join('');
+}
+
+$('formJadwal').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ const id = $('id').value;
+
+ const payload = {
+  nama_dokter:$('nama').value.trim(),
+  poli:$('poli').value,
+  tanggal:$('tanggal').value,
+  hari:$('hari').value,
+  jam_mulai:$('mulai').value || null,
+  jam_selesai:$('selesai').value || null,
+  status:$('status').value,
+  keterangan:$('keterangan').value.trim(),
+  updated_at:new Date().toISOString()
+ };
+
+ let result;
+
+ if(id){
+  result = await supabaseClient
+   .from('jadwal_dokter_live')
+   .update(payload)
+   .eq('id',id);
+ }else{
+  result = await supabaseClient
+   .from('jadwal_dokter_live')
+   .insert(payload);
+ }
+
+ if(result.error){
+  $('pesan').textContent='Gagal: '+result.error.message;
+  return;
+ }
+
+ $('pesan').textContent='Jadwal berhasil disimpan.';
+ resetForm();
+ await muatData();
+});
+
+function editJadwal(id){
+ const x = dataJadwal.find(a=>a.id===id);
+ if(!x)return;
+
+ $('id').value=x.id;
+ $('nama').value=x.nama_dokter;
+ $('poli').value=x.poli;
+ $('tanggal').value=x.tanggal;
+ $('hari').value=x.hari;
+ $('mulai').value=x.jam_mulai || '';
+ $('selesai').value=x.jam_selesai || '';
+ $('status').value=x.status;
+ $('keterangan').value=x.keterangan || '';
+
+ $('judulForm').textContent='Edit Jadwal Dokter';
+ $('simpan').textContent='Update Jadwal';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function hapusJadwal(id){
+ if(!confirm('Yakin ingin menghapus jadwal ini?'))return;
+
+ const {error} = await supabaseClient
+  .from('jadwal_dokter_live')
+  .delete()
+  .eq('id',id);
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ await muatData();
+}
+
+function resetForm(){
+ $('formJadwal').reset();
+ $('id').value='';
+ $('judulForm').textContent='Tambah Jadwal Dokter';
+ $('simpan').textContent='Simpan Jadwal';
+ $('pesan').textContent='';
+}
+
+supabaseClient
+ .channel('admin-jadwal-dokter')
+ .on('postgres_changes',{
+  event:'*',
+  schema:'public',
+  table:'jadwal_dokter_live'
+ },muatData)
+ .subscribe();
+
+muatData();
+</script>
+
+</body>
+</html>
