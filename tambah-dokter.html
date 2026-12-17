@@ -3,73 +3,471 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tambah Dokter - I-Medis</title>
+<title>Tambah Dokter - I-Medis Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f1f5f9;padding:15px}
-.box{background:white;max-width:500px;margin:20px auto;padding:20px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
-h1{text-align:center;font-size:22px}
-input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:12px;background:#38bdf8;border:none;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:10px}
-#status{text-align:center;font-weight:bold;margin-top:10px}
-a{display:block;text-align:center;margin-top:12px;color:#0284c7}
-img{width:80px;height:80px;border-radius:50%;object-fit:cover;display:block;margin:10px auto;background:#e2e8f0}
+  :root {
+    --primary: #0284c7;
+    --primary-hover: #0369a1;
+    --primary-light: #e0f2fe;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --error: #ef4444;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(#e0f2fe 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text-main);
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .container {
+    background: var(--surface);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px -10px rgba(2, 132, 199, 0.15), 0 0 0 1px rgba(226, 232, 240, 0.6);
+    padding: 32px;
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .header-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 28px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+
+  .header p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .form-grid .col-2 {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    letter-spacing: 0.01em;
+  }
+
+  .required::after {
+    content: " *";
+    color: var(--error);
+  }
+
+  input[type="text"],
+  input[type="time"],
+  select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-main);
+    background: var(--surface);
+    transition: all 0.2s ease;
+    outline: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+  }
+
+  input::placeholder {
+    color: #94a3b8;
+  }
+
+  /* Custom File Upload */
+  .file-upload-wrapper {
+    position: relative;
+    margin-top: 4px;
+  }
+
+  .file-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #fafafa;
+  }
+
+  .file-upload-area:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .file-upload-area input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .upload-icon {
+    font-size: 32px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .upload-text {
+    font-size: 14px;
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  .upload-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* Preview Image */
+  .preview-container {
+    margin-top: 16px;
+    display: none;
+    text-align: center;
+  }
+
+  .preview-container.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .preview-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-light);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .file-name {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    word-break: break-all;
+  }
+
+  /* Button */
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  /* Status Message */
+  #status {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    display: none;
+  }
+
+  #status.success {
+    display: block;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+
+  #status.error {
+    display: block;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+
+  /* Footer Link */
+  .footer-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .footer-link:hover {
+    color: var(--primary);
+  }
+
+  /* Spinner */
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
 </style>
 </head>
 <body>
-<div class="box">
-<h1>➕ Tambah Dokter</h1>
-<img id="preview" src="">
-<form id="formDokter">
-  <input id="nama" placeholder="Nama, contoh: dr. Ahmad" required>
-  <input id="spesialis" placeholder="Spesialis, contoh: Dokter Umum" required>
-  <input id="hari" placeholder="Hari, contoh: Senin - Jumat" required>
-  <input id="jam_mulai" placeholder="Jam mulai, contoh: 08:00" required>
-  <input id="jam_selesai" placeholder="Jam selesai, contoh: 14:00" required>
-  <label style="font-size:13px;color:#475569">Foto Dokter (boleh kosong dulu)</label>
-  <input id="fotoFile" type="file" accept="image/*">
-  <button type="submit">Simpan Dokter</button>
-</form>
-<p id="status"></p>
-<a href="jadwal-dokter.html">👀 Lihat Jadwal Dokter</a>
+
+<div class="container">
+  <div class="header">
+    <div class="header-icon">🏥</div>
+    <h1>Tambah Dokter Baru</h1>
+    <p>Lengkapi data di bawah ini untuk mendaftarkan dokter ke dalam sistem</p>
+  </div>
+
+  <form id="formDokter">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="nama" class="required">Nama Lengkap & Gelar</label>
+        <input type="text" id="nama" placeholder="Contoh: dr. Ahmad Sp.PD" required>
+      </div>
+
+      <div class="form-group">
+        <label for="spesialis" class="required">Poli / Spesialis</label>
+        <select id="spesialis" required>
+          <option value="" disabled selected>Pilih Spesialis</option>
+          <option value="Dokter Umum">Dokter Umum</option>
+          <option value="Spesialis Penyakit Dalam">Spesialis Penyakit Dalam</option>
+          <option value="Spesialis Anak">Spesialis Anak</option>
+          <option value="Spesialis Kandungan">Spesialis Kandungan</option>
+          <option value="Spesialis Bedah">Spesialis Bedah</option>
+          <option value="Spesialis Jantung">Spesialis Jantung</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="hari" class="required">Hari Praktik</label>
+        <input type="text" id="hari" placeholder="Contoh: Senin - Kamis" required>
+      </div>
+
+      <div class="form-grid col-2">
+        <div class="form-group">
+          <label for="jam_mulai" class="required">Jam Mulai</label>
+          <input type="time" id="jam_mulai" required>
+        </div>
+        <div class="form-group">
+          <label for="jam_selesai" class="required">Jam Selesai</label>
+          <input type="time" id="jam_selesai" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Foto Dokter</label>
+        <div class="file-upload-wrapper">
+          <div class="file-upload-area" id="dropZone">
+            <input type="file" id="fotoFile" accept="image/*">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Klik atau seret foto ke sini</div>
+            <div class="upload-hint">Format: JPG, PNG (Maks. 2MB)</div>
+          </div>
+        </div>
+        <div class="preview-container" id="previewContainer">
+          <img id="preview" class="preview-image" src="" alt="Preview Foto">
+          <div class="file-name" id="fileName"></div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit" id="btnSubmit">
+      <span id="btnText">Simpan Data Dokter</span>
+    </button>
+  </form>
+
+  <div id="status"></div>
+
+  <a href="jadwal-dokter.html" class="footer-link">
+    <span>👀</span> Lihat Jadwal Dokter Terdaftar
+  </a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="koneksi.js"></script>
 <script>
-document.getElementById('fotoFile').addEventListener('change', e => {
-  const f = e.target.files[0];
-  if(f) document.getElementById('preview').src = URL.createObjectURL(f);
-});
+  const fotoFileInput = document.getElementById('fotoFile');
+  const previewContainer = document.getElementById('previewContainer');
+  const previewImage = document.getElementById('preview');
+  const fileName = document.getElementById('fileName');
+  const dropZone = document.getElementById('dropZone');
 
-document.getElementById('formDokter').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const status = document.getElementById('status');
-  status.innerText = "Menyimpan...";
-  status.style.color = "black";
+  // Handle file selection & preview
+  fotoFileInput.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (file) {
+      const objectUrl = URL.createObjectURL(file);
+      previewImage.src = objectUrl;
+      fileName.textContent = file.name;
+      previewContainer.classList.add('active');
+      dropZone.style.borderColor = 'var(--primary)';
+      dropZone.style.background = 'var(--primary-light)';
+    }
+  });
 
-  let fotoUrl = "";
-  const file = document.getElementById('fotoFile').files[0];
-  if(file){
-    const namaFile = Date.now() + '-' + file.name.replace(/\s/g,'_');
-    const { error: upErr } = await supabaseClient.storage.from('dokter-foto').upload(namaFile, file);
-    if(upErr){ status.innerText = "Gagal upload foto: " + upErr.message; status.style.color="red"; return; }
-    const { data } = supabaseClient.storage.from('dokter-foto').getPublicUrl(namaFile);
-    fotoUrl = data.publicUrl;
-  }
+  // Form submission
+  document.getElementById('formDokter').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const statusEl = document.getElementById('status');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const btnText = document.getElementById('btnText');
 
-  const { error } = await supabaseClient.from('dokter').insert([{
-    nama: document.getElementById('nama').value,
-    spesialis: document.getElementById('spesialis').value,
-    hari: document.getElementById('hari').value,
-    jam_mulai: document.getElementById('jam_mulai').value,
-    jam_selesai: document.getElementById('jam_selesai').value,
-    foto: fotoUrl,
-    is_active: true
-  }]);
+    // Set loading state
+    btnSubmit.disabled = true;
+    btnText.innerHTML = '<div class="spinner"></div> Menyimpan...';
+    statusEl.className = '';
+    statusEl.style.display = 'none';
 
-  if(error){ status.innerText = "Gagal: " + error.message; status.style.color="red"; }
-  else{ status.innerText = "Dokter berhasil ditambah! ✅"; status.style.color="green"; e.target.reset(); document.getElementById('preview').src=""; }
-});
+    let fotoUrl = "";
+    const file = fotoFileInput.files[0];
+    
+    try {
+      if (file) {
+        const namaFile = Date.now() + '-' + file.name.replace(/\s/g, '_');
+        const { error: upErr } = await supabaseClient.storage
+          .from('dokter-foto')
+          .upload(namaFile, file);
+          
+        if (upErr) throw new Error("Gagal upload foto: " + upErr.message);
+        
+        const { data } = supabaseClient.storage
+          .from('dokter-foto')
+          .getPublicUrl(namaFile);
+        fotoUrl = data.publicUrl;
+      }
+
+      const { error } = await supabaseClient.from('dokter').insert([{
+        nama: document.getElementById('nama').value.trim(),
+        spesialis: document.getElementById('spesialis').value,
+        hari: document.getElementById('hari').value.trim(),
+        jam_mulai: document.getElementById('jam_mulai').value,
+        jam_selesai: document.getElementById('jam_selesai').value,
+        foto: fotoUrl,
+        is_active: true
+      }]);
+
+      if (error) throw new Error(error.message);
+
+      // Success state
+      statusEl.textContent = "✅ Data dokter berhasil disimpan ke sistem!";
+      statusEl.className = "success";
+      e.target.reset();
+      previewContainer.classList.remove('active');
+      dropZone.style.borderColor = 'var(--border)';
+      dropZone.style.background = '#fafafa';
+      
+    } catch (err) {
+      statusEl.textContent = "❌ " + err.message;
+      statusEl.className = "error";
+    } finally {
+      // Reset button state
+      btnSubmit.disabled = false;
+      btnText.textContent = 'Simpan Data Dokter';
+    }
+  });
 </script>
 </body>
 </html>
