@@ -37,9 +37,27 @@ button,input,select{font:inherit}.shell{max-width:1080px;margin:auto}
 .spinner{width:14px;height:14px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.hero{padding:26px}}
 @media(max-width:560px){body{padding:15px 11px}.topbar{margin-bottom:15px}.top-tag{font-size:0;padding:10px}.top-tag i{font-size:13px}.hero{padding:23px 20px;border-radius:19px}.hero-icon{width:57px;height:57px;flex-basis:57px;border-radius:17px;font-size:24px}.hero p{font-size:11px}.form-panel{padding:20px 16px}.form-grid{grid-template-columns:1fr;gap:14px}.field.full{grid-column:auto}.side{grid-template-columns:1fr}.actions{flex-direction:column-reverse}.btn{width:100%}.upload-box{align-items:flex-start;padding:14px}.upload-avatar{width:55px;height:55px;flex-basis:55px}.footer{flex-direction:column;text-align:center}}
+
+/* Toast notification */
+.toast-wrap{position:fixed;top:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 28px));pointer-events:none}
+.toast{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;border-radius:14px;background:#fff;box-shadow:0 16px 45px rgba(15,39,59,.20);border:1px solid #e5edf3;pointer-events:auto;opacity:0;transform:translateX(24px);animation:toastIn .28s ease forwards;overflow:hidden;position:relative}
+.toast.success{border-left:4px solid #0d9b70}.toast.error{border-left:4px solid #dc4b55}
+.toast-icon{width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;font-size:14px}
+.toast.success .toast-icon{background:#e7f8f0;color:#0d9b70}.toast.error .toast-icon{background:#fff0f0;color:#dc4b55}
+.toast-copy{flex:1;min-width:0}.toast-copy strong{display:block;font-size:12px;color:#172b3d;margin:1px 0 4px}.toast-copy span{display:block;font-size:11px;line-height:1.55;color:#718397;overflow-wrap:anywhere}
+.toast-close{border:0;background:transparent;color:#91a0ad;cursor:pointer;padding:2px;font-size:14px}
+.toast-bar{position:absolute;bottom:0;left:0;height:3px;background:#0d9b70;width:100%;transform-origin:left;animation:toastProgress 4.5s linear forwards}
+.toast.error .toast-bar{background:#dc4b55}
+.toast.hide{animation:toastOut .22s ease forwards}
+@keyframes toastIn{to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(22px)}}
+@keyframes toastProgress{to{transform:scaleX(0)}}
+@media(max-width:560px){.toast-wrap{top:12px;right:14px}}
+
 </style>
 </head>
 <body>
+<div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
 <div class="shell">
   <header class="topbar">
     <div class="brand">
@@ -177,10 +195,47 @@ button,input,select{font:inherit}.shell{max-width:1080px;margin:auto}
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  let toastTimer = null;
+  function showToast(message, type) {
+    const wrap = document.getElementById('toastWrap');
+    const toast = document.createElement('div');
+    toast.className = 'toast ' + (type === 'success' ? 'success' : 'error');
+    const iconName = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation';
+    const heading = type === 'success' ? 'Berhasil disimpan!' : 'Gagal menyimpan!';
+    const iconBox = document.createElement('div');
+    iconBox.className = 'toast-icon';
+    const icon = document.createElement('i');
+    icon.className = 'fa-solid ' + iconName;
+    iconBox.appendChild(icon);
+    const copy = document.createElement('div');
+    copy.className = 'toast-copy';
+    const title = document.createElement('strong');
+    title.textContent = heading;
+    const detail = document.createElement('span');
+    detail.textContent = message;
+    copy.append(title, detail);
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'toast-close';
+    close.setAttribute('aria-label', 'Tutup notifikasi');
+    close.innerHTML = '&times;';
+    const bar = document.createElement('div');
+    bar.className = 'toast-bar';
+    toast.append(iconBox, copy, close, bar);
+    wrap.appendChild(toast);
+    const dismiss = () => {
+      if (!toast.isConnected) return;
+      toast.classList.add('hide');
+      setTimeout(() => toast.remove(), 240);
+    };
+    close.addEventListener('click', dismiss);
+    setTimeout(dismiss, 4600);
+    while (wrap.children.length > 4) wrap.firstElementChild.remove();
+  }
   function showStatus(message, type) {
     statusEl.textContent = message;
     statusEl.className = 'status ' + type;
-    statusEl.scrollIntoView({behavior:'smooth', block:'nearest'});
+    showToast(message, type);
   }
   function clearStatus() {
     statusEl.textContent = '';
