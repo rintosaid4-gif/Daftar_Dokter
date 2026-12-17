@@ -3,526 +3,359 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WhatsApp Business</title>
+<title>WhatsApp - WMC</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="koneksi.js"></script>
 <style>
-:root {
-  --wa-primary: #008069;
-  --wa-primary-light: #00a884;
-  --wa-bg: #efeae2;
-  --wa-bubble-me: #d9fdd3;
-  --wa-bubble-other: #ffffff;
-  --wa-text-primary: #111b21;
-  --wa-text-secondary: #667781;
-  --wa-border: #e9edef;
-}
-* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; -webkit-tap-highlight-color:transparent; }
-body { background:#d1d7db; display:flex; justify-content:center; }
-.app { width:100%; max-width:480px; background:#fff; min-height:100dvh; display:flex; flex-direction:column; position:relative; overflow:hidden; padding-bottom:74px; }
-.wa-header { background:#fff; padding:12px 16px 6px; position:sticky; top:0; z-index:20; border-bottom:1px solid var(--wa-border); }
-.wa-top { display:flex; justify-content:space-between; align-items:center; }
-.wa-top h1 { font-size:22px; font-weight:600; color:var(--wa-text-primary); display:flex; align-items:center; gap:6px; }
-.wa-top .icons { display:flex; gap:20px; color:var(--wa-text-primary); cursor:pointer; }
-.wa-top .icons svg { width:24px; height:24px; stroke-width:2; }
-.wa-search { background:#f0f2f5; border-radius:8px; display:flex; align-items:center; gap:10px; padding:8px 12px; margin:10px 0 6px; color:var(--wa-text-secondary); }
-.wa-search input { border:none; outline:none; flex:1; font-size:15px; background:transparent; }
-.wa-search svg { width:20px; height:20px; flex-shrink:0; }
-
-/* Login */
-.login { padding:40px 24px; text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center; }
-.login .logo { width:80px; height:80px; background:var(--wa-primary); border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; color:#fff; }
-.login h2 { color:var(--wa-text-primary); font-size:24px; margin-bottom:8px; }
-.login p { color:var(--wa-text-secondary); font-size:14px; margin-bottom:24px; }
-.login input { width:100%; padding:14px; border:1px solid var(--wa-border); background:#fff; border-radius:8px; outline:none; font-size:16px; margin-bottom:12px; transition:0.2s; }
-.login input:focus { border-color:var(--wa-primary); }
-.login button { width:100%; padding:14px; background:var(--wa-primary); color:#fff; border:none; border-radius:24px; font-weight:600; font-size:16px; cursor:pointer; margin-top:10px; transition:0.2s; }
-.login button:active { background:var(--wa-primary-light); }
-
-/* Chat List */
-.chat-list { flex:1; overflow-y:auto; background:#fff; }
-.chat-item { display:flex; gap:14px; padding:12px 16px; align-items:center; cursor:pointer; transition:background 0.1s; border-bottom:1px solid #f5f6f6; }
-.chat-item:active { background:#f5f6f6; }
-.avatar { width:50px; height:50px; border-radius:50%; background:#dfe5e7; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:500; flex-shrink:0; overflow:hidden; position:relative; }
-.avatar img { width:100%; height:100%; object-fit:cover; }
-.chat-info { flex:1; min-width:0; }
-.chat-info-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:2px; }
-.chat-info-top b { font-size:17px; font-weight:500; color:var(--wa-text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; gap:4px; }
-.chat-info-top span { font-size:12px; color:var(--wa-text-secondary); flex-shrink:0; }
-.chat-info-bottom { display:flex; justify-content:space-between; align-items:center; }
-.chat-info-bottom p { font-size:14px; color:var(--wa-text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; gap:4px; flex:1; }
-.verified-badge { color:#00a884; width:18px; height:18px; flex-shrink:0; }
-.tick { color:#53bdeb; font-size:16px; display:flex; }
-.label-tag { font-size:10px; padding:2px 6px; border-radius:4px; font-weight:600; margin-left:6px; white-space:nowrap; }
-.label-new { background:#ffd279; color:#4a3000; }
-.label-unpaid { background:#ffcdd2; color:#c62828; }
-.label-paid { background:#c8e6c9; color:#2e7d32; }
-
-/* FAB & Nav */
-.fab { position:fixed; bottom:92px; right:calc(50% - 220px); width:56px; height:56px; background:var(--wa-primary); border-radius:16px; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,.2); cursor:pointer; z-index:30; transition:transform 0.2s; }
-.fab:active { transform:scale(0.95); }
-@media(max-width:480px){ .fab { right:16px; } }
-.bottom-nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:480px; background:#fff; border-top:1px solid var(--wa-border); display:flex; justify-content:space-around; padding:8px 0 12px; z-index:30; }
-.nav-item { flex:1; text-align:center; color:var(--wa-text-secondary); cursor:pointer; position:relative; padding:4px 0; display:flex; flex-direction:column; align-items:center; gap:4px; }
-.nav-item svg { width:24px; height:24px; }
-.nav-item.active { color:var(--wa-primary); }
-.nav-item.active svg { stroke-width:2.5; }
-.nav-item b { font-size:12px; font-weight:500; }
-.nav-item .dot-green { position:absolute; top:2px; right:calc(50% - 18px); width:10px; height:10px; background:#25d366; border-radius:50%; border:2px solid #fff; }
-
-/* Chat Room */
-.chat-room { display:none; flex-direction:column; min-height:100dvh; background:var(--wa-bg); position:fixed; top:0; left:50%; transform:translateX(-50%); width:100%; max-width:480px; z-index:40; padding-bottom:0; }
-.room-header { background:#fff; padding:8px 10px; display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:10; box-shadow:0 1px 3px rgba(0,0,0,.08); cursor:pointer; }
-.room-header .avatar { width:36px; height:36px; font-size:16px; }
-.room-header b { font-size:16px; display:block; color:var(--wa-text-primary); display:flex; align-items:center; gap:4px; }
-.room-header small { font-size:12px; color:var(--wa-text-secondary); }
-.room-header .icons { display:flex; gap:16px; color:var(--wa-text-primary); margin-left:auto; }
-.room-header .icons svg { width:22px; height:22px; cursor:pointer; }
-
-.messages { flex:1; padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:2px; background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 15h10v10H15zM55 55h10v10H55z' fill='%23d4cfc6' fill-opacity='0.4'/%3E%3C/svg%3E"); }
-.date-chip { align-self:center; background:#fff; padding:6px 12px; border-radius:8px; font-size:12px; color:var(--wa-text-secondary); box-shadow:0 1px 2px rgba(0,0,0,.1); margin:8px 0; font-weight:500; }
-.enc-box { align-self:center; background:#fdf3c6; padding:8px 12px; border-radius:8px; font-size:12px; color:#54656f; text-align:center; max-width:88%; box-shadow:0 1px 1px rgba(0,0,0,.1); margin-bottom:8px; line-height:1.4; }
-
-.bubble { max-width:82%; padding:6px 8px 8px; border-radius:8px; font-size:15px; line-height:1.4; position:relative; box-shadow:0 1px 1px rgba(0,0,0,.08); word-wrap:break-word; color:var(--wa-text-primary); }
-.bubble.me { align-self:flex-end; background:var(--wa-bubble-me); border-top-right-radius:0; }
-.bubble.me::before { content:''; position:absolute; top:0; right:-8px; width:0; height:0; border-left:8px solid var(--wa-bubble-me); border-top:8px solid transparent; }
-.bubble.other { align-self:flex-start; background:var(--wa-bubble-other); border-top-left-radius:0; }
-.bubble.other::before { content:''; position:absolute; top:0; left:-8px; width:0; height:0; border-right:8px solid var(--wa-bubble-other); border-top:8px solid transparent; }
-.bubble small { display:inline-block; float:right; font-size:11px; color:var(--wa-text-secondary); margin:6px 0 0 10px; display:flex; align-items:center; gap:3px; }
-.bubble img.chat-img { width:100%; max-width:260px; border-radius:6px; display:block; margin-bottom:4px; cursor:pointer; }
-.file-card { display:flex; gap:10px; align-items:center; padding:10px; border-radius:8px; cursor:pointer; background:rgba(0,0,0,0.03); }
-.file-card.pdf { background:#fff3f3; border-left:3px solid #ff5252; }
-
-.input-bar { display:flex; gap:6px; padding:8px; background:#fff; align-items:flex-end; border-top:1px solid var(--wa-border); }
-.input-wrap { flex:1; background:#f0f2f5; border-radius:24px; display:flex; align-items:center; padding:6px 8px 6px 14px; }
-.input-wrap input { flex:1; border:none; outline:none; font-size:16px; padding:6px 0; background:transparent; }
-.input-wrap svg { width:24px; height:24px; color:var(--wa-text-secondary); cursor:pointer; flex-shrink:0; margin:0 4px; }
-.mic-btn { width:46px; height:46px; min-width:46px; background:var(--wa-primary); border-radius:50%; color:#fff; border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,.2); }
-.mic-btn svg { width:22px; height:22px; fill:#fff; }
-
-/* Modal & Toast */
-.toast { position:fixed; top:20px; left:50%; transform:translateX(-50%); background:#233138; color:#fff; padding:10px 20px; border-radius:8px; font-size:14px; display:none; z-index:100; box-shadow:0 4px 12px rgba(0,0,0,.2); }
-.add-modal { position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; align-items:flex-end; justify-content:center; z-index:50; backdrop-filter:blur(2px); }
-.add-sheet { background:#fff; width:100%; max-width:480px; border-radius:16px 16px 0 0; padding:20px; animation:slideUp 0.3s ease; }
-@keyframes slideUp { from { transform:translateY(100%); } to { transform:translateY(0); } }
-.add-sheet h3 { margin-bottom:16px; color:var(--wa-text-primary); }
-.add-sheet input { width:100%; padding:14px; border:1px solid var(--wa-border); border-radius:8px; margin-bottom:12px; font-size:16px; outline:none; }
-.add-sheet input:focus { border-color:var(--wa-primary); }
-.add-sheet button { width:100%; padding:14px; background:var(--wa-primary); color:#fff; border:none; border-radius:24px; font-weight:600; font-size:16px; cursor:pointer; }
-
-/* Business Profile Sheet */
-.profile-sheet { text-align:center; padding:24px 20px; }
-.profile-sheet .avatar { width:80px; height:80px; font-size:32px; margin:0 auto 12px; }
-.profile-sheet h2 { font-size:22px; margin-bottom:4px; display:flex; align-items:center; justify-content:center; gap:6px; }
-.profile-sheet .biz-info { text-align:left; margin-top:20px; background:#f0f2f5; padding:16px; border-radius:12px; }
-.profile-sheet .biz-row { display:flex; gap:12px; margin-bottom:14px; align-items:flex-start; }
-.profile-sheet .biz-row svg { width:20px; height:20px; color:var(--wa-text-secondary); margin-top:2px; flex-shrink:0; }
-.profile-sheet .biz-row div b { display:block; font-size:14px; color:var(--wa-text-primary); margin-bottom:2px; }
-.profile-sheet .biz-row div p { font-size:13px; color:var(--wa-text-secondary); line-height:1.4; }
-.close-profile { margin-top:20px; width:100%; padding:12px; background:#f0f2f5; border:none; border-radius:24px; font-weight:600; color:var(--wa-text-primary); cursor:pointer; }
-
-.empty-tab { padding:40px 20px; text-align:center; color:var(--wa-text-secondary); }
-.empty-tab svg { width:64px; height:64px; color:#dfe5e7; margin-bottom:12px; }
-.empty-tab h3 { color:var(--wa-text-primary); margin:10px 0 6px; font-size:18px; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#fff;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;background:#fff;min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;padding-bottom:74px}
+.wa-header{background:#fff;padding:12px 16px 6px;position:sticky;top:0;z-index:20}
+.wa-top{display:flex;justify-content:space-between;align-items:center}
+.wa-top h1{font-size:28px;font-weight:700;color:#1daa61;letter-spacing:-.5px}
+.wa-top .icons{font-size:24px;display:flex;gap:22px;color:#111b21;cursor:pointer}
+.wa-search{background:#f0f2f5;border-radius:25px;display:flex;align-items:center;gap:10px;padding:11px 14px;margin:12px 0 6px;color:#54656f}
+.wa-search input{border:none;outline:none;flex:1;font-size:15px;background:transparent}
+.login{padding:30px 24px;text-align:center}
+.login h2{color:#1daa61;font-size:26px;margin:14px 0 6px;font-weight:700}
+.login p{color:#8696a0;font-size:14px;margin-bottom:22px}
+.login input{width:100%;padding:15px;border:none;background:#f0f2f5;border-radius:12px;outline:none;font-size:16px;margin-bottom:12px}
+.login button{width:100%;padding:15px;background:#1daa61;color:#fff;border:none;border-radius:25px;font-weight:600;font-size:16px;cursor:pointer;margin-top:10px}
+.my-profile{display:flex;gap:12px;padding:12px 16px;align-items:center;border-bottom:8px solid #f0f2f5}
+.my-profile .avatar{width:52px;height:52px}
+.my-profile b{font-size:16px;display:block}
+.my-profile small{color:#54656f;font-size:12px}
+.badge-role{font-size:10px;padding:3px 7px;border-radius:10px;color:#fff;font-weight:700;display:inline-block;margin-top:3px}
+.badge-super{background:#ff4757}
+.badge-doctor{background:#1daa61}
+.badge-petugas{background:#e9edef;color:#54656f}
+.chat-list{flex:1;overflow-y:auto;background:#fff}
+.chat-item{display:flex;gap:13px;padding:10px 16px;align-items:center;cursor:pointer}
+.chat-item:active{background:#f0f2f5}
+.avatar{width:52px;height:52px;border-radius:50%;background:#dfe5e7;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;flex-shrink:0;overflow:hidden}
+.avatar span{background:#25d366;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.group span{background:#ffcf9e}
+.chat-info{flex:1;min-width:0}
+.chat-info-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.chat-info-top b{font-size:16px;font-weight:500;color:#111b21;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-info-top span{font-size:12px;color:#667781;flex-shrink:0}
+.chat-info-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.chat-info-bottom p{font-size:14px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px;flex:1}
+.tick{color:#53bdeb;font-size:16px}
+.section-title{padding:10px 16px 4px;color:#54656f;font-size:12px;font-weight:600;letter-spacing:.5px}
+.fab{position:fixed;bottom:92px;right:calc(50% - 220px);width:56px;height:56px;background:#1daa61;border-radius:16px;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;z-index:30}
+@media(max-width:480px){.fab{right:16px}}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #e9edef;display:flex;justify-content:space-around;padding:8px 4px 10px;z-index:30}
+.nav-item{flex:1;text-align:center;color:#111b21;cursor:pointer;padding:4px 0}
+.nav-item .pill{display:inline-flex;align-items:center;justify-content:center;padding:5px 22px;border-radius:20px;font-size:22px}
+.nav-item.active .pill{background:#d9fdd3}
+.nav-item b{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.empty-tab{padding:24px 20px;text-align:center;color:#8696a0}
+.empty-tab h3{color:#111b21;margin:10px 0 6px}
+.chat-room{display:none;flex-direction:column;min-height:100dvh;background:#efeae2;padding-bottom:0}
+.room-header{background:#fff;color:#111b21;padding:8px 10px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.room-header .avatar{width:38px;height:38px;font-size:16px}
+.room-header b{font-size:16px;display:block;color:#111b21}
+.room-header small{font-size:12px;color:#667781}
+.room-header .icons{font-size:20px;display:flex;gap:18px;color:#111b21}
+.messages{flex:1;padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.date-chip{align-self:center;background:#fff;padding:6px 12px;border-radius:8px;font-size:12px;color:#54656f;box-shadow:0 1px 1px rgba(0,0,0,.1);margin:8px 0}
+.enc-box{align-self:center;background:#fdf3c6;padding:8px 12px;border-radius:8px;font-size:12px;color:#54656f;text-align:center;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.1);margin-bottom:8px}
+.bubble{max-width:82%;padding:7px 8px 6px;border-radius:8px;font-size:15.5px;line-height:1.35;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.12);word-wrap:break-word}
+.bubble.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:0}
+.bubble.other{align-self:flex-start;background:#fff;border-top-left-radius:0}
+.bubble small{display:inline-block;float:right;font-size:11px;color:#667781;margin:8px 0 0 10px}
+.bubble img.chat-img{width:100%;max-width:240px;max-height:300px;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px;cursor:pointer}
+.file-card{display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;cursor:pointer}
+.file-card.pdf{background:#fff3f3;border:1px solid #ffcccc}
+.file-card.other{background:#f0f2f5}
+.input-bar{display:flex;gap:6px;padding:6px 8px;background:#fff;align-items:flex-end}
+.input-wrap{flex:1;background:#f0f2f5;border-radius:25px;display:flex;align-items:center;padding:4px 6px 4px 14px}
+.input-wrap input{flex:1;border:none;outline:none;font-size:16px;padding:8px 0;background:transparent}
+.input-wrap span{font-size:24px;padding:0 6px;color:#54656f;cursor:pointer}
+.mic-btn{width:48px;height:48px;min-width:48px;background:#1daa61;border-radius:50%;color:#fff;font-size:22px;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#233138;color:#fff;padding:10px 18px;border-radius:25px;font-size:14px;display:none;z-index:100}
+.add-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.add-sheet{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;padding-bottom:30px;max-height:80vh;overflow-y:auto}
+.add-sheet h3{margin-bottom:14px}
+.add-sheet input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:16px;outline:none}
+.add-sheet button{width:100%;padding:14px;background:#1daa61;color:#fff;border:none;border-radius:25px;font-weight:600;font-size:16px;cursor:pointer}
+.pick-item{display:flex;gap:10px;padding:10px;align-items:center;cursor:pointer;border-bottom:1px solid #f0f2f5}
+.pick-item:active{background:#f0f2f5}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
+<!-- LOGIN - PAKE PROFILES -->
 <div class="app" id="loginPage" style="padding-bottom:0">
-  <div class="login">
-    <div class="logo">
-      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-    </div>
-    <h2>WhatsApp Business</h2>
-    <p>Masuk untuk mengelola chat pelanggan Anda.</p>
-    <input id="loginNama" placeholder="Nama Anda / Nama Bisnis">
-    <input id="loginHP" placeholder="Nomor HP (cth: 081355330573)" inputmode="numeric">
-    <button onclick="login()">MASUK</button>
-  </div>
+  <div class="wa-header"><div class="wa-top"><h1>WhatsApp</h1><div class="icons"><span>📷</span><span>⋮</span></div></div></div>
+  <div class="login"><div style="font-size:80px">🏥</div><h2>CAT INTERNAL WMC</h2><p>Login pake nomor HP yang terdaftar di sistem WMC.<br>Role & jabatan otomatis dari profiles.</p>
+  <input id="loginHP" placeholder="Nomor HP, cth 081355330573" inputmode="numeric">
+  <button onclick="login()">MASUK →</button>
+  <p style="font-size:12px;margin-top:14px">Belum terdaftar? Hubungi Super Admin (Rinto Said)</p></div>
 </div>
 
 <!-- UTAMA -->
 <div class="app" id="mainApp" style="display:none">
   <div class="wa-header">
-    <div class="wa-top">
-      <h1>WhatsApp Business</h1>
-      <div class="icons">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="toast('Kamera')"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="logout()"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
-      </div>
-    </div>
-    <div class="wa-search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input id="searchInput" placeholder="Cari chat atau label" oninput="renderList()">
-    </div>
+    <div class="wa-top"><h1>WhatsApp</h1><div class="icons"><span>📷</span><span onclick="logout()">⋮</span></div></div>
+    <div class="wa-search"><span>🔍</span><input id="searchInput" placeholder="Tanya Meta AI atau cari" oninput="renderList()"></div>
   </div>
 
-  <div id="tabChat"><div class="chat-list" id="chatList"></div><div class="fab" onclick="bukaTambah()"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></div></div>
-
-  <div id="tabStatus" style="display:none">
-    <div class="empty-tab">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-      <h3>Status</h3>
-      <p>Fitur status untuk update promosi bisnis akan segera hadir.</p>
+  <!-- PROFIL SAYA - DARI PROFILES -->
+  <div class="my-profile">
+    <div class="avatar"><span id="myAvatar">R</span></div>
+    <div style="flex:1;min-width:0">
+      <b id="myName">...</b>
+      <small id="myJabatan">...</small><br>
+      <span id="myBadge" class="badge-role badge-petugas">PETUGAS</span>
     </div>
+    <div style="text-align:right"><span style="color:#25d366;font-size:12px;font-weight:700">● Online</span><br><small id="myHP" style="color:#8696a0">...</small></div>
   </div>
 
-  <div id="tabKomunitas" style="display:none">
-    <div class="empty-tab">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-      <h3>Komunitas</h3>
-      <p>Kelola grup WEDABAY MEDICAL CENTER atau MEDICAL RECORD WMC dalam satu tempat.</p>
-    </div>
+  <div id="tabChat">
+    <div class="section-title">GRUP • BERDASARKAN UNIT & ROLE</div>
+    <div id="grupList"></div>
+    <div class="section-title">CHAT PRIBADI • BERDASARKAN USER & ROLE</div>
+    <div class="chat-list" id="chatList"></div>
+    <div class="fab" onclick="bukaTambah()">💬+</div>
   </div>
 
-  <div id="tabPanggilan" style="display:none">
-    <div class="empty-tab">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-      <h3>Riwayat Panggilan</h3>
-      <p>Belum ada riwayat panggilan masuk atau keluar.</p>
-    </div>
-  </div>
+  <div id="tabStatus" style="display:none"><div class="empty-tab"><div style="font-size:50px">◎</div><h3>Pembaruan</h3><p>Status segera hadir</p></div></div>
+  <div id="tabKomunitas" style="display:none"><div class="empty-tab"><div style="font-size:60px">👥</div><h3>Komunitas</h3><p>Grup per unit ada di tab Chat atas</p></div></div>
+  <div id="tabPanggilan" style="display:none"><div class="empty-tab"><div style="font-size:50px">📞</div><h3>Panggilan</h3><p>Belum ada panggilan</p></div></div>
 
   <div class="bottom-nav">
-    <div class="nav-item active" onclick="gantiTab(this,'chat')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-      <b>Chat</b>
-    </div>
-    <div class="nav-item" onclick="gantiTab(this,'status')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-      <b>Pembaruan</b>
-      <span class="dot-green"></span>
-    </div>
-    <div class="nav-item" onclick="gantiTab(this,'komunitas')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-      <b>Komunitas</b>
-    </div>
-    <div class="nav-item" onclick="gantiTab(this,'panggilan')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-      <b>Panggilan</b>
-    </div>
+    <div class="nav-item active" onclick="gantiTab(this,'chat')"><div class="pill">💬</div><b>Chat</b></div>
+    <div class="nav-item" onclick="gantiTab(this,'status')"><div class="pill">◎</div><b>Pembaruan</b></div>
+    <div class="nav-item" onclick="gantiTab(this,'komunitas')"><div class="pill">👥</div><b>Komunitas</b></div>
+    <div class="nav-item" onclick="gantiTab(this,'panggilan')"><div class="pill">📞</div><b>Panggilan</b></div>
   </div>
 </div>
 
 <!-- ROOM CHAT -->
 <div class="app chat-room" id="chatRoom">
-  <div class="room-header" onclick="bukaProfilBisnis()">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" style="cursor:pointer; margin-right:4px;" onclick="event.stopPropagation(); kembali()"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-    <div class="avatar"><span id="chatAvatar">R</span></div>
-    <div style="flex:1;min-width:0">
-      <b id="chatName">Nama</b>
-      <small id="chatStatus">terakhir dilihat baru saja</small>
-    </div>
-    <div class="icons" onclick="event.stopPropagation()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
-    </div>
-  </div>
-  
+  <div class="room-header"><span onclick="kembali()" style="font-size:24px;cursor:pointer">←</span><div class="avatar"><span id="chatAvatar">R</span></div><div style="flex:1;min-width:0"><b id="chatName">Nama</b><small id="chatSub">terakhir dilihat baru saja</small></div><div class="icons"><span>📹</span><span>📞</span><span>⋮</span></div></div>
   <div class="messages" id="messages"></div>
-  
-  <div id="uploadProgress" style="display:none;padding:8px;background:var(--wa-bubble-me);font-size:13px;text-align:center;color:var(--wa-text-primary);font-weight:500;">⏳ Mengunggah file...</div>
-  
+  <div id="uploadProgress" style="display:none;padding:8px 14px;background:#d9fdd3;font-size:13px;text-align:center">⏳ Lagi ngupload file...</div>
   <div class="input-bar">
-    <div class="input-wrap">
-      <input id="pesanInput" placeholder="Ketik pesan... (ketik '/' untuk balasan cepat)" onkeydown="if(event.key==='Enter') kirimPesan()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="toast('Emoji')"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="document.getElementById('fileInput').click()"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
-    </div>
-    <button class="mic-btn" onclick="kirimPesan()">
-      <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
-    </button>
+    <div class="input-wrap"><input id="pesanInput" placeholder="Pesan" onkeydown="if(event.key==='Enter') kirimPesan()"><span>😊</span><span onclick="document.getElementById('fileInput').click()">📎</span><span onclick="document.getElementById('fileInput').click()">📷</span></div>
+    <button class="mic-btn" onclick="kirimPesan()">➤</button>
     <input type="file" id="fileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.mp4,.mp3" hidden onchange="kirimFile(event)">
   </div>
 </div>
 
-<!-- MODAL TAMBAH KONTAK -->
+<!-- MODAL PILIH KONTAK BERDASARKAN ROLE -->
 <div class="add-modal" id="addModal" onclick="if(event.target===this) tutupTambah()">
   <div class="add-sheet">
-    <h3>👥 Kontak Pelanggan Baru</h3>
-    <input id="hpInput" placeholder="Nomor HP (cth: 0832879034965)" inputmode="numeric">
-    <input id="namaInput" placeholder="Nama Pelanggan / Bisnis (opsional)">
-    <button onclick="tambahKontak()">+ TAMBAH KONTAK</button>
-    <button class="close-profile" onclick="tutupTambah()" style="margin-top:10px;">Batal</button>
+    <h3>👥 Kontak Baru - Pilih Pegawai WMC</h3>
+    <input id="searchKontak" placeholder="Cari nama / unit / jabatan..." oninput="renderPickKontak()">
+    <div id="pickList"></div>
+    <p style="font-size:12px;color:#8696a0;margin-top:10px">Hanya pegawai yang terdaftar di profiles yang muncul. Role petugas hanya bisa chat sesama unit + Dokter + Super Admin.</p>
+    <p onclick="tutupTambah()" style="text-align:center;margin-top:12px;color:#8696a0;cursor:pointer">Batal</p>
   </div>
 </div>
-
-<!-- MODAL PROFIL BISNIS -->
-<div class="add-modal" id="profileModal" onclick="if(event.target===this) tutupProfil()">
-  <div class="add-sheet profile-sheet">
-    <div class="avatar" style="background:var(--wa-primary);"><span id="profAvatar" style="color:#fff;">R</span></div>
-    <h2 id="profName">Nama Bisnis <svg class="verified-badge" viewBox="0 0 24 24" fill="#00a884"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></h2>
-    <p style="color:var(--wa-text-secondary); font-size:14px;">Akun Bisnis Resmi</p>
-    
-    <div class="biz-info">
-      <div class="biz-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-        <div><b>Alamat</b><p>Jl. Kesehatan No. 123, Jakarta Selatan</p></div>
-      </div>
-      <div class="biz-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-        <div><b>Jam Operasional</b><p>Senin - Jumat: 08.00 - 17.00 WIB<br>Sabtu: 08.00 - 12.00 WIB</p></div>
-      </div>
-      <div class="biz-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-        <div><b>Email</b><p>info@bisnisanda.com</p></div>
-      </div>
-    </div>
-    <button class="close-profile" onclick="tutupProfil()">Tutup</button>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
+let myProfile = JSON.parse(localStorage.getItem('cat_profile')||'null');
 let myNama = localStorage.getItem('cat_nama') || '';
 let myHP = localStorage.getItem('cat_hp') || '';
 let contacts = JSON.parse(localStorage.getItem('cat_kontak')||'[]');
-let currentHP = null, currentNama = '', currentConvId = '';
+let allProfiles = [];
+let currentHP = null, currentNama = '', currentConvId = '', isGrup = false;
 let channel = null;
-
-// SVG Icons
-const ICON_TICK = `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8l4 4L15 3"></path></svg>`;
-const ICON_DOUBLE_TICK = `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8l3 3 8-8"></path><path d="M5 8l3 3 8-8"></path></svg>`;
-const ICON_VERIFIED = `<svg class="verified-badge" viewBox="0 0 24 24" fill="#00a884"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
 
 function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500);}
 function buatConvId(a,b){ return [a,b].sort().join('_'); }
-function bukaTambah(){ document.getElementById('addModal').style.display='flex'; }
+function bukaTambah(){ document.getElementById('addModal').style.display='flex'; renderPickKontak(); }
 function tutupTambah(){ document.getElementById('addModal').style.display='none'; }
-function bukaProfilBisnis(){ document.getElementById('profileModal').style.display='flex'; document.getElementById('profName').innerHTML = currentNama + (isBusiness(currentNama) ? ICON_VERIFIED : ''); document.getElementById('profAvatar').innerText = currentNama[0].toUpperCase(); }
-function tutupProfil(){ document.getElementById('profileModal').style.display='none'; }
-
-function isBusiness(nama) {
-  const bizKeywords = ['wmc', 'klinik', 'admin', 'medical', 'record', 'wedabay'];
-  return bizKeywords.some(k => nama.toLowerCase().includes(k));
+function badgeHTML(role, unit){
+  if(role==='super_admin') return `<span class="badge-role badge-super">SUPER ADMIN</span>`;
+  if(role==='doctor') return `<span class="badge-role badge-doctor">DOKTER</span>`;
+  return `<span class="badge-role badge-petugas">${(unit||'PETUGAS').toUpperCase()}</span>`;
 }
-
 function gantiTab(el,tab){
   document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active')); el.classList.add('active');
   document.getElementById('tabChat').style.display = tab==='chat'?'block':'none';
   document.getElementById('tabStatus').style.display = tab==='status'?'block':'none';
   document.getElementById('tabKomunitas').style.display = tab==='komunitas'?'block':'none';
   document.getElementById('tabPanggilan').style.display = tab==='panggilan'?'block':'none';
-  document.querySelector('.fab').style.display = tab==='chat'?'flex':'none';
 }
 
+// ===== LOGIN BERDASARKAN PROFILES =====
 async function login(){
-  let nama=document.getElementById('loginNama').value.trim();
   let hp=document.getElementById('loginHP').value.trim();
-  if(!nama||!hp) return toast('Isi nama & nomor HP dulu!');
-  myNama=nama; myHP=hp;
-  localStorage.setItem('cat_nama',nama); localStorage.setItem('cat_hp',hp);
-  if(typeof supabaseClient !== 'undefined') {
-    await supabaseClient.from('users_chat').upsert({wa:hp, nama:nama, status:'Online'});
+  if(!hp) return toast('Masukkan nomor HP!');
+  let {data:profile, error} = await supabaseClient.from('profiles').select('*').eq('wa', hp).single();
+  if(error || !profile){
+    return toast('Nomor belum terdaftar di sistem WMC! Hubungi Admin (Rinto)');
   }
+  if(profile.status !== 'active') return toast('Akun kamu tidak aktif!');
+  myProfile = profile; myNama = profile.nama_lengkap; myHP = profile.wa;
+  localStorage.setItem('cat_nama', myNama);
+  localStorage.setItem('cat_hp', myHP);
+  localStorage.setItem('cat_profile', JSON.stringify(profile));
+  await supabaseClient.from('users_chat').upsert({wa:hp, nama:profile.nama_lengkap, foto_url:profile.foto_url, status:'Online'});
   tampilkanMain();
+  toast('Halo '+profile.nama_lengkap+' • '+profile.jabatan+' • '+profile.unit);
 }
-
 function tampilkanMain(){
-  if(!myHP) return;
+  if(!myHP || !myProfile) return;
   document.getElementById('loginPage').style.display='none';
   document.getElementById('mainApp').style.display='flex';
+  document.getElementById('myName').innerText = myProfile.nama_lengkap;
+  document.getElementById('myJabatan').innerText = myProfile.jabatan + ' • ' + myProfile.unit;
+  document.getElementById('myHP').innerText = myProfile.wa;
+  let b = document.getElementById('myBadge');
+  b.innerHTML = myProfile.role==='super_admin' ? 'SUPER ADMIN' : myProfile.role==='doctor' ? 'DOKTER' : myProfile.unit.toUpperCase();
+  b.className = 'badge-role ' + (myProfile.role==='super_admin'?'badge-super':myProfile.role==='doctor'?'badge-doctor':'badge-petugas');
+  if(myProfile.foto_url) document.getElementById('myAvatar').innerHTML = `<img src="${myProfile.foto_url}">`;
+  else document.getElementById('myAvatar').innerText = myProfile.nama_lengkap[0].toUpperCase();
   renderList();
 }
+function logout(){ if(confirm('Logout?')){ localStorage.clear(); location.reload(); } }
 
-function logout(){ if(confirm('Keluar dari aplikasi?')){ localStorage.clear(); location.reload(); } }
-
-async function tambahKontak(){
-  let hp=document.getElementById('hpInput').value.trim();
-  let namaManual=document.getElementById('namaInput').value.trim();
-  if(!hp) return toast('Masukkan nomor HP!');
-  if(hp===myHP) return toast('Itu nomor Anda sendiri!');
-  
-  let nama = namaManual || hp;
-  if(contacts.find(c=>c.hp===hp)) return toast('Kontak sudah ada!');
-  
-  // Simulasi label otomatis untuk demo
-  let label = 'new'; 
-  contacts.unshift({nama, hp, label});
-  localStorage.setItem('cat_kontak',JSON.stringify(contacts));
-  
-  document.getElementById('hpInput').value=''; document.getElementById('namaInput').value='';
-  tutupTambah(); renderList(); toast('Kontak berhasil ditambahkan!');
+// ===== PILIH KONTAK BERDASARKAN ROLE =====
+function bolehChatKe(target){
+  if(!myProfile) return true;
+  if(myProfile.role === 'super_admin') return true;
+  if(myProfile.role === 'doctor') return true;
+  // petugas: boleh ke sesama unit + dokter + super_admin
+  if(target.unit === myProfile.unit) return true;
+  if(target.role === 'doctor' || target.role === 'super_admin') return true;
+  return false;
 }
-
-async function ambilNamaAsli(hp, namaLama){
-  if(namaLama && isNaN(namaLama[0]) && namaLama !== hp) return namaLama;
-  if(typeof supabaseClient !== 'undefined') {
-    let {data} = await supabaseClient.from('users_chat').select('nama').eq('wa',hp).single();
-    return data ? data.nama : namaLama;
-  }
-  return namaLama;
-}
-
-async function renderList(){
-  let q=(document.getElementById('searchInput')?.value||'').toLowerCase();
-  let list=document.getElementById('chatList'); list.innerHTML='';
-  
-  let percakapan = [];
-  if(typeof supabaseClient !== 'undefined') {
-    let {data} = await supabaseClient.from('percakapan').select('*').or(`user1_wa.eq.${myHP},user2_wa.eq.${myHP}`).order('jam_terakhir',{ascending:false});
-    percakapan = data || [];
-  }
-  
-  let gabung=[...contacts];
-  percakapan.forEach(p=>{
-    let lawanHP=p.user1_wa===myHP?p.user2_wa:p.user1_wa;
-    if(!gabung.find(c=>c.hp===lawanHP)) gabung.push({nama:lawanHP, hp:lawanHP, label: 'new'});
-  });
-  
-  for(let c of gabung){ c.nama = await ambilNamaAsli(c.hp, c.nama); }
-  contacts = gabung;
-  localStorage.setItem('cat_kontak', JSON.stringify(contacts));
-  
-  let tampil = gabung.filter(c=>c.nama.toLowerCase().includes(q)||c.hp.includes(q));
-  
-  if(tampil.length===0){ 
-    list.innerHTML=`<div class="empty-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><h3>Belum ada chat</h3><p>Ketuk tombol + di bawah untuk memulai chat dengan pelanggan.</p></div>`; 
-    return; 
-  }
-  
-  tampil.forEach((c)=>{
-    let p = percakapan.find(x=>x.user1_wa===c.hp||x.user2_wa===c.hp);
-    let last = p?.pesan_terakhir || 'Klik untuk memulai chat';
-    let jam = p?.jam_terakhir ? new Date(p.jam_terakhir).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) : '';
-    let huruf = isNaN(c.nama[0]) ? c.nama[0].toUpperCase() : '👤';
-    
-    let labelHtml = '';
-    if(c.label === 'new') labelHtml = `<span class="label-tag label-new">Pelanggan Baru</span>`;
-    else if(c.label === 'unpaid') labelHtml = `<span class="label-tag label-unpaid">Belum Bayar</span>`;
-    
-    let verifiedHtml = isBusiness(c.nama) ? ICON_VERIFIED : '';
-    
-    let div=document.createElement('div'); div.className='chat-item'; div.onclick=()=>bukaChat(c.hp,c.nama);
-    div.innerHTML=`
-      <div class="avatar"><span>${huruf}</span></div>
-      <div class="chat-info">
-        <div class="chat-info-top">
-          <b>${c.nama} ${verifiedHtml} ${labelHtml}</b>
-          <span>${jam}</span>
-        </div>
-        <div class="chat-info-bottom">
-          <p>${ICON_DOUBLE_TICK} ${last}</p>
-        </div>
-      </div>`;
+async function renderPickKontak(){
+  let q=(document.getElementById('searchKontak')?.value||'').toLowerCase();
+  let {data} = await supabaseClient.from('profiles').select('*').eq('status','active').order('nama_lengkap');
+  allProfiles = data||[];
+  let list=document.getElementById('pickList'); list.innerHTML='';
+  allProfiles.filter(p=>p.wa && p.wa!==myHP && (p.nama_lengkap.toLowerCase().includes(q)||(p.unit||'').toLowerCase().includes(q)||(p.jabatan||'').toLowerCase().includes(q))).forEach(p=>{
+    let boleh = bolehChatKe(p);
+    let div=document.createElement('div'); div.className='pick-item'; div.style.opacity = boleh?'1':'0.5';
+    div.onclick=()=>{
+      if(!boleh) return toast('Role kamu ('+myProfile.role+' - '+myProfile.unit+') tidak bisa DM '+p.nama_lengkap+' ('+p.unit+'). Coba via Grup Semua!');
+      // Tambah ke kontak & langsung buka chat
+      if(!contacts.find(c=>c.hp===p.wa)) { contacts.unshift({nama:p.nama_lengkap, hp:p.wa}); localStorage.setItem('cat_kontak',JSON.stringify(contacts)); }
+      tutupTambah(); bukaChat(p.wa, p.nama_lengkap, p);
+    };
+    div.innerHTML=`<div class="avatar">${p.foto_url?`<img src="${p.foto_url}">`:`<span>${p.nama_lengkap[0].toUpperCase()}</span>`}</div><div style="flex:1"><b>${p.nama_lengkap}</b> ${badgeHTML(p.role,p.unit)}<br><small style="color:#8696a0">${p.jabatan} • ${p.unit} • ${p.wa}</small>${!boleh?`<br><small style="color:#ff4757">🔒 Tidak bisa DM beda unit</small>`:''}</div><span style="font-size:20px">›</span>`;
     list.appendChild(div);
   });
 }
 
-async function bukaChat(hp,nama){
-  currentHP=hp; currentNama=nama; currentConvId=buatConvId(myHP,hp);
+// ===== LIST CHAT + GRUP =====
+async function renderList(){
+  let q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+  // 1. Grup saya
+  let {data:myGrup} = await supabaseClient.from('grup_anggota').select('grup_id, grup_chat(nama,deskripsi,tipe,unit)').eq('user_wa', myHP);
+  let gList=document.getElementById('grupList'); gList.innerHTML='';
+  (myGrup||[]).forEach(g=>{
+    if(!g.grup_chat) return;
+    if(q && !g.grup_chat.nama.toLowerCase().includes(q)) return;
+    let div=document.createElement('div'); div.className='chat-item';
+    div.onclick=()=>bukaGrup(g.grup_id, g.grup_chat.nama);
+    div.innerHTML=`<div class="avatar group"><span>👥</span></div><div class="chat-info"><div class="chat-info-top"><b>${g.grup_chat.nama}</b><span></span></div><div class="chat-info-bottom"><p>${g.grup_chat.deskripsi||''}</p></div></div>`;
+    gList.appendChild(div);
+  });
+  if(gList.innerHTML==='') gList.innerHTML='<p style="padding:0 16px 8px;color:#8696a0;font-size:13px">Kamu belum masuk grup mana-mana</p>';
+
+  // 2. Chat pribadi
+  let list=document.getElementById('chatList'); list.innerHTML='';
+  let {data:percakapan} = await supabaseClient.from('percakapan').select('*').or(`user1_wa.eq.${myHP},user2_wa.eq.${myHP}`).order('jam_terakhir',{ascending:false});
+  let {data:profiles} = await supabaseClient.from('profiles').select('*').eq('status','active');
+  let profilMap={}; (profiles||[]).forEach(p=>{ if(p.wa) profilMap[p.wa]=p; });
+  let gabung=[...contacts];
+  if(percakapan) percakapan.forEach(p=>{
+    let lawanHP=p.user1_wa===myHP?p.user2_wa:p.user1_wa;
+    let namaAsli = profilMap[lawanHP]?.nama_lengkap || lawanHP;
+    if(!gabung.find(c=>c.hp===lawanHP)) gabung.push({nama:namaAsli, hp:lawanHP});
+    else { let idx=gabung.findIndex(c=>c.hp===lawanHP); gabung[idx].nama=namaAsli; }
+  });
+  contacts=gabung; localStorage.setItem('cat_kontak',JSON.stringify(gabung));
+  let tampil=gabung.filter(c=>c.nama.toLowerCase().includes(q)||c.hp.includes(q));
+  if(tampil.length===0){ list.innerHTML=`<div class="empty-tab"><h3>Belum ada chat</h3><p>Ketuk 💬+ untuk pilih pegawai WMC</p></div>`; return; }
+  tampil.forEach(c=>{
+    let p=percakapan?.find(x=>x.user1_wa===c.hp||x.user2_wa===c.hp);
+    let last=p?.pesan_terakhir||'Klik untuk chat';
+    let jam=p?.jam_terakhir?new Date(p.jam_terakhir).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';
+    let prof=profilMap[c.hp];
+    let huruf=isNaN(c.nama[0])?c.nama[0].toUpperCase():c.nama[0];
+    let div=document.createElement('div'); div.className='chat-item'; div.onclick=()=>bukaChat(c.hp,c.nama,prof);
+    div.innerHTML=`<div class="avatar">${prof?.foto_url?`<img src="${prof.foto_url}">`:`<span>${huruf}</span>`}</div><div class="chat-info"><div class="chat-info-top"><b>${c.nama} ${prof?badgeHTML(prof.role,prof.unit):''}</b><span>${jam}</span></div><div class="chat-info-bottom"><p><span class="tick">✓✓</span> ${last}</p></div><small style="color:#8696a0;font-size:11px">${prof?prof.jabatan+' • '+prof.unit:''}</small></div>`;
+    list.appendChild(div);
+  });
+}
+
+async function bukaGrup(grupId, namaGrup){
+  isGrup=true; currentHP=grupId; currentNama=namaGrup; currentConvId='grup_'+grupId;
   document.getElementById('mainApp').style.display='none';
   document.getElementById('chatRoom').style.display='flex';
-  document.getElementById('chatName').innerHTML = nama + (isBusiness(nama) ? ICON_VERIFIED : '');
-  document.getElementById('chatAvatar').innerText = nama[0].toUpperCase();
+  document.getElementById('chatName').innerText=namaGrup;
+  document.getElementById('chatSub').innerText='Grup • '+namaGrup;
+  document.getElementById('chatAvatar').innerText='👥';
   await loadPesan();
-  
-  if(typeof supabaseClient !== 'undefined' && channel) supabaseClient.removeChannel(channel);
-  if(typeof supabaseClient !== 'undefined') {
-    channel=supabaseClient.channel('chat-'+currentConvId).on('postgres_changes',{event:'INSERT',schema:'public',table:'pesan',filter:`conversation_id=eq.${currentConvId}`},()=>loadPesan()).subscribe();
-  }
+  if(channel) supabaseClient.removeChannel(channel);
+  channel=supabaseClient.channel('chat-'+currentConvId).on('postgres_changes',{event:'INSERT',schema:'public',table:'pesan',filter:`conversation_id=eq.${currentConvId}`},()=>loadPesan()).subscribe();
 }
-
-function kembali(){ 
-  document.getElementById('chatRoom').style.display='none'; 
-  document.getElementById('mainApp').style.display='flex'; 
-  renderList(); 
+async function bukaChat(hp,nama,prof){
+  isGrup=false; currentHP=hp; currentNama=nama; currentConvId=buatConvId(myHP,hp);
+  // Kalau prof belum ada, ambil dari profiles
+  if(!prof){ let {data}=await supabaseClient.from('profiles').select('*').eq('wa',hp).single(); prof=data; }
+  if(prof) currentNama=prof.nama_lengkap;
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('chatRoom').style.display='flex';
+  document.getElementById('chatName').innerText=currentNama;
+  document.getElementById('chatSub').innerText=prof?prof.jabatan+' • '+prof.unit+' • '+prof.role:'terakhir dilihat baru saja';
+  document.getElementById('chatAvatar').innerHTML=prof?.foto_url?`<img src="${prof.foto_url}">`:currentNama[0].toUpperCase();
+  await loadPesan();
+  if(channel) supabaseClient.removeChannel(channel);
+  channel=supabaseClient.channel('chat-'+currentConvId).on('postgres_changes',{event:'INSERT',schema:'public',table:'pesan',filter:`conversation_id=eq.${currentConvId}`},()=>loadPesan()).subscribe();
 }
+function kembali(){ document.getElementById('chatRoom').style.display='none'; document.getElementById('mainApp').style.display='flex'; renderList(); }
 
 async function loadPesan(){
-  let data = [];
-  if(typeof supabaseClient !== 'undefined') {
-    let {data: d} = await supabaseClient.from('pesan').select('*').eq('conversation_id',currentConvId).order('created_at',{ascending:true});
-    data = d || [];
-  }
-  
+  let {data} = await supabaseClient.from('pesan').select('*').eq('conversation_id',currentConvId).order('created_at',{ascending:true});
   let box=document.getElementById('messages'); box.innerHTML='';
-  box.innerHTML+=`<div class="enc-box">🔒 Pesan terenkripsi ujung-ke-ujung<br><span style="font-size:11px">Hanya Anda dan ${currentNama} yang bisa membaca pesan ini.</span></div><div class="date-chip">HARI INI</div>`;
-  
-  data.forEach(m=>{
+  box.innerHTML+=`<div class="enc-box">🔒 Pesan terenkripsi ujung-ke-ujung<br><span style="font-size:11px">Hanya peserta yang bisa baca</span></div><div class="date-chip">HARI INI</div>`;
+  (data||[]).forEach(m=>{
     let d=document.createElement('div'); d.className='bubble '+(m.pengirim_wa===myHP?'me':'other');
-    let jam = new Date(m.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-    let tick = m.pengirim_wa===myHP ? `<span style="color:#53bdeb;display:flex;">${ICON_DOUBLE_TICK}</span>` : '';
-    let isi = '';
-    
-    if(m.tipe_pesan === 'gambar' || (m.file_tipe && m.file_tipe.startsWith('image/'))){
-      isi = `<img src="${m.file_url}" class="chat-img" onclick="window.open('${m.file_url}','_blank')"><div>${m.pesan||''}</div>`;
-    } else if(m.tipe_pesan === 'pdf' || m.file_tipe === 'application/pdf' || (m.file_nama && m.file_nama.endsWith('.pdf'))){
-      isi = `<div class="file-card pdf" onclick="window.open('${m.file_url}','_blank')"><div style="font-size:28px;">📕</div><div><b style="font-size:14px">${m.file_nama||'Dokumen.pdf'}</b><br><small style="color:#888">${((m.file_ukuran||0)/1024).toFixed(0)} KB • PDF</small></div></div><div style="margin-top:4px">${m.pesan||''}</div>`;
-    } else if(m.file_url){
-      isi = `<div class="file-card" onclick="window.open('${m.file_url}','_blank')"><div style="font-size:28px;">📄</div><div><b style="font-size:14px">${m.file_nama||'File'}</b><br><small style="color:#888">${((m.file_ukuran||0)/1024).toFixed(0)} KB</small></div></div><div style="margin-top:4px">${m.pesan||''}</div>`;
-    } else {
-      isi = `<div>${m.pesan}</div>`;
-    }
-    d.innerHTML = isi + `<small>${jam} ${tick}</small>`;
+    let jam=new Date(m.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    let tick=m.pengirim_wa===myHP?`<span style="color:#53bdeb">✓✓</span>`:'';
+    let namaPengirim = isGrup && m.pengirim_wa!==myHP ? `<b style="font-size:12px;color:#1daa61;display:block;margin-bottom:2px">${m.nama}</b>` : '';
+    let isi='';
+    if(m.tipe_pesan==='gambar'||(m.file_tipe&&m.file_tipe.startsWith('image/'))){ isi=`<img src="${m.file_url}" class="chat-img" onclick="window.open('${m.file_url}','_blank')"><div>${m.pesan}</div>`; }
+    else if(m.tipe_pesan==='pdf'||m.file_tipe==='application/pdf'||(m.file_nama&&m.file_nama.endsWith('.pdf'))){ isi=`<div class="file-card pdf" onclick="window.open('${m.file_url}','_blank')"><div style="font-size:34px">📕</div><div><b style="font-size:14px">${m.file_nama||'Dokumen.pdf'}</b><br><small style="color:#888">${((m.file_ukuran||0)/1024).toFixed(0)} KB • PDF</small></div></div><div style="margin-top:4px">${m.pesan}</div>`; }
+    else if(m.file_url){ isi=`<div class="file-card other" onclick="window.open('${m.file_url}','_blank')"><div style="font-size:34px">📄</div><div><b style="font-size:14px">${m.file_nama||'File'}</b><br><small style="color:#888">${((m.file_ukuran||0)/1024).toFixed(0)} KB</small></div></div><div style="margin-top:4px">${m.pesan}</div>`; }
+    else { isi=`<div>${m.pesan}</div>`; }
+    d.innerHTML=namaPengirim+isi+`<small>${jam} ${tick}</small>`;
     box.appendChild(d);
   });
   box.scrollTop=box.scrollHeight;
 }
-
 async function kirimPesan(){
   let inp=document.getElementById('pesanInput'); let teks=inp.value.trim(); if(!teks) return;
-  
-  // Simulasi Quick Reply sederhana
-  if(teks.startsWith('/')) {
-    if(teks === '/halo') teks = 'Halo! Terima kasih telah menghubungi kami. Ada yang bisa kami bantu?';
-    else if(teks === '/rek') teks = 'Berikut adalah nomor rekening kami:\nBCA: 123-456-7890\na.n. Klinik Sehat';
-    else if(teks === '/jam') teks = 'Kami buka setiap Senin-Jumat pukul 08.00 - 17.00 WIB.';
-  }
-  
   inp.value='';
-  if(typeof supabaseClient !== 'undefined') {
-    let {error}=await supabaseClient.from('pesan').insert({nama:myNama, wa:myHP, pengirim_wa:myHP, penerima_wa:currentHP, conversation_id:currentConvId, pesan:teks, pengirim:'user', tipe_pesan:'teks'});
-    if(error) toast('Gagal: '+error.message); else loadPesan();
-  } else {
-    toast('Mode Demo: Supabase belum terhubung');
-  }
+  let penerima = isGrup ? currentHP : currentHP;
+  let {error}=await supabaseClient.from('pesan').insert({nama:myNama, wa:myHP, pengirim_wa:myHP, penerima_wa:penerima, conversation_id:currentConvId, pesan:teks, pengirim:'user', tipe_pesan:'teks'});
+  if(error) toast('Gagal: '+error.message); else loadPesan();
 }
-
 async function kirimFile(e){
-  let file = e.target.files[0]; if(!file) return;
-  e.target.value = '';
-  let prog = document.getElementById('uploadProgress');
-  prog.style.display='block'; prog.innerText='⏳ Mengunggah ' + file.name + '...';
-  
+  let file=e.target.files[0]; if(!file) return; e.target.value='';
+  let prog=document.getElementById('uploadProgress'); prog.style.display='block'; prog.innerText='⏳ Lagi ngupload '+file.name+'...';
   try{
-    if(typeof supabaseClient !== 'undefined') {
-      let namaFile = Date.now() + '_' + file.name.replace(/\s/g,'_');
-      let {error:upErr} = await supabaseClient.storage.from('chat-files').upload(namaFile, file);
-      if(upErr) throw upErr;
-      let {data:urlData} = supabaseClient.storage.from('chat-files').getPublicUrl(namaFile);
-      let fileUrl = urlData.publicUrl;
-      
-      let tipe = 'file';
-      if(file.type.startsWith('image/')) tipe = 'gambar';
-      else if(file.type === 'application/pdf' || file.name.endsWith('.pdf')) tipe = 'pdf';
-      
-      let teksPesan = tipe==='gambar' ? '📷 Foto' : tipe==='pdf' ? '📕 Dokumen PDF' : '📄 File';
-      
-      let {error} = await supabaseClient.from('pesan').insert({
-        nama: myNama, wa: myHP, pengirim_wa: myHP, penerima_wa: currentHP,
-        conversation_id: currentConvId, pesan: teksPesan, pengirim: 'user', tipe_pesan: tipe,
-        file_url: fileUrl, file_nama: file.name, file_tipe: file.type, file_ukuran: file.size
-      });
-      if(error) throw error;
-    }
-    prog.style.display='none';
-    toast('✅ File terkirim!');
-    loadPesan();
-  }catch(err){
-    prog.style.display='none';
-    toast('❌ Gagal upload: ' + err.message);
-  }
+    let namaFile=Date.now()+'_'+file.name.replace(/\s/g,'_');
+    let {error:upErr}=await supabaseClient.storage.from('chat-files').upload(namaFile,file); if(upErr) throw upErr;
+    let {data:urlData}=supabaseClient.storage.from('chat-files').getPublicUrl(namaFile);
+    let tipe='file'; if(file.type.startsWith('image/')) tipe='gambar'; else if(file.type==='application/pdf'||file.name.endsWith('.pdf')) tipe='pdf';
+    let teksPesan=tipe==='gambar'?'📷 Foto':tipe==='pdf'?'📕 Mengirim PDF: '+file.name:'📄 Mengirim file: '+file.name;
+    let {error}=await supabaseClient.from('pesan').insert({nama:myNama, wa:myHP, pengirim_wa:myHP, penerima_wa:currentHP, conversation_id:currentConvId, pesan:teksPesan, pengirim:'user', tipe_pesan:tipe, file_url:urlData.publicUrl, file_nama:file.name, file_tipe:file.type, file_ukuran:file.size});
+    if(error) throw error; prog.style.display='none'; toast('✅ File terkirim!'); loadPesan();
+  }catch(err){ prog.style.display='none'; toast('❌ Gagal: '+err.message); }
 }
-
-if(myHP && myNama){ 
-  document.getElementById('loginNama').value=myNama; 
-  document.getElementById('loginHP').value=myHP; 
-  tampilkanMain(); 
-}
+if(myHP && myProfile){ tampilkanMain(); }
 </script>
 </body>
 </html>
