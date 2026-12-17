@@ -12,10 +12,8 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f1f5f9;
- color:#172033;
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f5f9;color:#172033;
 }
 header{
  background:linear-gradient(120deg,#075985,#0e7490);
@@ -30,9 +28,7 @@ header p{margin:0;font-size:13px}
  box-shadow:0 3px 15px #0000000a;
 }
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{
- background:#ecfeff;padding:16px;border-radius:12px;
-}
+.stat{background:#ecfeff;padding:16px;border-radius:12px}
 .stat strong{display:block;font-size:25px;color:#0e7490}
 label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
 input,select,textarea{
@@ -40,15 +36,16 @@ input,select,textarea{
  border-radius:9px;font-size:14px;background:white;
 }
 button{
- border:0;border-radius:9px;padding:12px 16px;
+ border:0;border-radius:9px;padding:11px 15px;
  background:#0e7490;color:white;font-weight:bold;
  cursor:pointer;margin-top:12px;
 }
 button.danger{background:#dc2626}
 button.secondary{background:#64748b}
+button:disabled{opacity:.6;cursor:not-allowed}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:700px}
+table{width:100%;border-collapse:collapse;min-width:780px}
 th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;font-size:13px}
 th{background:#f8fafc}
 .status{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}
@@ -56,10 +53,27 @@ th{background:#f8fafc}
 .Cuti,.Izin{background:#fef3c7;color:#92400e}
 .Pindah-Tugas{background:#dbeafe;color:#1d4ed8}
 .Tidak-Bertugas{background:#fee2e2;color:#b91c1c}
-#pesan{font-size:13px;margin-top:12px}
+#pesan{font-size:13px;margin-top:12px;white-space:pre-wrap}
+.foto-area{
+ display:flex;align-items:center;gap:16px;
+ flex-wrap:wrap;margin-top:10px;
+}
+.foto-preview{
+ width:105px;height:105px;border-radius:50%;
+ object-fit:cover;background:#e2e8f0;
+ border:3px solid #cffafe;
+}
+.foto-tabel{
+ width:48px;height:48px;border-radius:50%;
+ object-fit:cover;background:#e2e8f0;
+ vertical-align:middle;
+}
+.foto-info{font-size:12px;color:#64748b;line-height:1.6}
+#fileFoto{padding:10px;background:#f8fafc}
 @media(max-width:600px){
  .stats{grid-template-columns:1fr 1fr}
  .formgrid{grid-template-columns:1fr}
+ .container{padding:10px}
 }
 </style>
 </head>
@@ -76,18 +90,18 @@ th{background:#f8fafc}
 <div class="card">
 <h3>Ringkasan Jadwal</h3>
 <div class="stats">
-<div class="stat">
-<strong id="total">0</strong>
-<small>Total Jadwal</small>
-</div>
-<div class="stat">
-<strong id="aktif">0</strong>
-<small>Sedang Bertugas</small>
-</div>
-<div class="stat">
-<strong id="pindah">0</strong>
-<small>Pindah / Izin / Cuti</small>
-</div>
+ <div class="stat">
+  <strong id="total">0</strong>
+  <small>Total Jadwal</small>
+ </div>
+ <div class="stat">
+  <strong id="aktif">0</strong>
+  <small>Sedang Bertugas</small>
+ </div>
+ <div class="stat">
+  <strong id="pindah">0</strong>
+  <small>Pindah / Izin / Cuti</small>
+ </div>
 </div>
 </div>
 
@@ -96,9 +110,31 @@ th{background:#f8fafc}
 
 <form id="formJadwal">
 <input type="hidden" id="id">
+<input type="hidden" id="fotoLama">
 
 <label>Nama Dokter</label>
 <input id="nama" required placeholder="Nama dokter">
+
+<label>Foto Dokter</label>
+<input
+ type="file"
+ id="fileFoto"
+ accept="image/jpeg,image/png,image/webp"
+>
+
+<div class="foto-area">
+ <img
+  id="previewFoto"
+  class="foto-preview"
+  src="https://placehold.co/150x150?text=Foto"
+  alt="Preview foto dokter"
+ >
+ <div class="foto-info">
+  Pilih foto dokter dari perangkat Anda.<br>
+  Format: JPG, PNG, atau WEBP.<br>
+  Maksimal ukuran file: 5 MB.
+ </div>
+</div>
 
 <label>Poli / Unit Tujuan</label>
 <select id="poli" required>
@@ -115,27 +151,30 @@ th{background:#f8fafc}
 </select>
 
 <div class="formgrid">
-<div>
-<label>Tanggal Tugas</label>
-<input type="date" id="tanggal" required>
-</div>
-<div>
-<label>Hari</label>
-<select id="hari" required>
-<option>Senin</option><option>Selasa</option>
-<option>Rabu</option><option>Kamis</option>
-<option>Jumat</option><option>Sabtu</option>
-<option>Minggu</option>
-</select>
-</div>
-<div>
-<label>Jam Mulai</label>
-<input type="time" id="mulai">
-</div>
-<div>
-<label>Jam Selesai</label>
-<input type="time" id="selesai">
-</div>
+ <div>
+  <label>Tanggal Tugas</label>
+  <input type="date" id="tanggal" required>
+ </div>
+ <div>
+  <label>Hari</label>
+  <select id="hari" required>
+   <option>Senin</option>
+   <option>Selasa</option>
+   <option>Rabu</option>
+   <option>Kamis</option>
+   <option>Jumat</option>
+   <option>Sabtu</option>
+   <option>Minggu</option>
+  </select>
+ </div>
+ <div>
+  <label>Jam Mulai</label>
+  <input type="time" id="mulai">
+ </div>
+ <div>
+  <label>Jam Selesai</label>
+  <input type="time" id="selesai">
+ </div>
 </div>
 
 <label>Status</label>
@@ -160,10 +199,12 @@ th{background:#f8fafc}
 <div class="card">
 <h3>Daftar Jadwal Dokter</h3>
 <input id="cari" placeholder="Cari nama dokter atau poli..." oninput="tampilkan()">
+
 <div class="tablewrap">
 <table>
 <thead>
 <tr>
+<th>Foto</th>
 <th>Dokter</th>
 <th>Poli</th>
 <th>Tanggal</th>
@@ -174,7 +215,7 @@ th{background:#f8fafc}
 </tr>
 </thead>
 <tbody id="daftar">
-<tr><td colspan="7">Memuat data...</td></tr>
+<tr><td colspan="8">Memuat data...</td></tr>
 </tbody>
 </table>
 </div>
@@ -184,6 +225,10 @@ th{background:#f8fafc}
 
 <script>
 const $ = id => document.getElementById(id);
+
+const BUCKET_FOTO = 'foto-dokter';
+const BATAS_FOTO = 5 * 1024 * 1024;
+
 let dataJadwal = [];
 
 function tanggalHari(t){
@@ -200,19 +245,110 @@ $('tanggal').addEventListener('change',hariOtomatis);
 
 function escapeHTML(v){
  return String(v ?? '').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
  })[c]);
+}
+
+function fotoDefault(){
+ return 'https://placehold.co/150x150?text=Dokter';
+}
+
+function fotoAman(url){
+ if(!url)return fotoDefault();
+
+ try{
+  const parsed = new URL(url);
+  if(parsed.protocol === 'https:' || parsed.protocol === 'http:'){
+   return parsed.href;
+  }
+ }catch(e){}
+
+ return fotoDefault();
+}
+
+// Preview foto sebelum upload
+$('fileFoto').addEventListener('change',function(){
+ const file = this.files[0];
+
+ if(!file){
+  $('previewFoto').src = $('fotoLama').value || fotoDefault();
+  return;
+ }
+
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+  alert('Format foto harus JPG, PNG, atau WEBP.');
+  this.value='';
+  return;
+ }
+
+ if(file.size > BATAS_FOTO){
+  alert('Ukuran foto maksimal 5 MB.');
+  this.value='';
+  return;
+ }
+
+ const reader = new FileReader();
+
+ reader.onload = function(e){
+  $('previewFoto').src = e.target.result;
+ };
+
+ reader.readAsDataURL(file);
+});
+
+// Upload foto ke Supabase Storage
+async function uploadFotoDokter(){
+ const file = $('fileFoto').files[0];
+
+ // Jika tidak memilih foto baru, gunakan foto lama
+ if(!file){
+  return $('fotoLama').value || null;
+ }
+
+ if(file.size > BATAS_FOTO){
+  throw new Error('Ukuran foto maksimal 5 MB.');
+ }
+
+ const ekstensi = file.name.split('.').pop().toLowerCase();
+ const namaFile = 'dokter-' + Date.now() + '-' +
+  Math.random().toString(36).substring(2,10) + '.' + ekstensi;
+
+ const path = namaFile;
+
+ const {data,error} = await supabaseClient
+  .storage
+  .from(BUCKET_FOTO)
+  .upload(path,file,{
+   cacheControl:'3600',
+   upsert:false,
+   contentType:file.type
+  });
+
+ if(error){
+  throw new Error('Upload foto gagal: ' + error.message);
+ }
+
+ const {data:publicData} = supabaseClient
+  .storage
+  .from(BUCKET_FOTO)
+  .getPublicUrl(data.path);
+
+ return publicData.publicUrl;
 }
 
 async function muatData(){
  const {data,error} = await supabaseClient
- .from('jadwal_dokter_live')
- .select('*')
- .order('tanggal',{ascending:true});
+  .from('jadwal_dokter_live')
+  .select('*')
+  .order('tanggal',{ascending:true});
 
  if(error){
   $('daftar').innerHTML =
-   `<tr><td colspan="7">${escapeHTML(error.message)}</td></tr>`;
+   `<tr><td colspan="8">${escapeHTML(error.message)}</td></tr>`;
   return;
  }
 
@@ -229,67 +365,107 @@ function tampilkan(){
  );
 
  $('total').textContent = dataJadwal.length;
- $('aktif').textContent = dataJadwal.filter(x=>x.status==='Bertugas').length;
- $('pindah').textContent = dataJadwal.filter(x=>x.status!=='Bertugas').length;
+ $('aktif').textContent =
+  dataJadwal.filter(x=>x.status==='Bertugas').length;
+ $('pindah').textContent =
+  dataJadwal.filter(x=>x.status!=='Bertugas').length;
 
  if(!hasil.length){
-  $('daftar').innerHTML='<tr><td colspan="7">Belum ada jadwal dokter.</td></tr>';
+  $('daftar').innerHTML =
+   '<tr><td colspan="8">Belum ada jadwal dokter.</td></tr>';
   return;
  }
 
  $('daftar').innerHTML = hasil.map(x=>`
  <tr>
- <td>${escapeHTML(x.nama_dokter)}</td>
- <td>${escapeHTML(x.poli)}</td>
- <td>${escapeHTML(x.tanggal)}</td>
- <td>${escapeHTML(x.hari)}</td>
- <td>${escapeHTML(x.jam_mulai || '-') } - ${escapeHTML(x.jam_selesai || '-')}</td>
- <td><span class="status ${escapeHTML(x.status).replaceAll(' ','-')}">${escapeHTML(x.status)}</span></td>
- <td>
- <button onclick="editJadwal('${x.id}')">Edit</button>
- <button class="danger" onclick="hapusJadwal('${x.id}')">Hapus</button>
- </td>
- </tr>`).join('');
+  <td>
+   <img
+    class="foto-tabel"
+    src="${escapeHTML(fotoAman(x.foto_url))}"
+    alt="Foto dokter"
+    onerror="this.onerror=null;this.src='${fotoDefault()}'"
+   >
+  </td>
+  <td>${escapeHTML(x.nama_dokter)}</td>
+  <td>${escapeHTML(x.poli)}</td>
+  <td>${escapeHTML(x.tanggal)}</td>
+  <td>${escapeHTML(x.hari)}</td>
+  <td>
+   ${escapeHTML(x.jam_mulai || '-')}
+   -
+   ${escapeHTML(x.jam_selesai || '-')}
+  </td>
+  <td>
+   <span class="status ${escapeHTML(x.status).replaceAll(' ','-')}">
+    ${escapeHTML(x.status)}
+   </span>
+  </td>
+  <td>
+   <button onclick="editJadwal('${escapeHTML(x.id)}')">Edit</button>
+   <button class="danger" onclick="hapusJadwal('${escapeHTML(x.id)}')">Hapus</button>
+  </td>
+ </tr>
+ `).join('');
 }
 
+// Simpan jadwal dan foto
 $('formJadwal').addEventListener('submit',async e=>{
  e.preventDefault();
 
+ const tombol = $('simpan');
  const id = $('id').value;
 
- const payload = {
-  nama_dokter:$('nama').value.trim(),
-  poli:$('poli').value,
-  tanggal:$('tanggal').value,
-  hari:$('hari').value,
-  jam_mulai:$('mulai').value || null,
-  jam_selesai:$('selesai').value || null,
-  status:$('status').value,
-  keterangan:$('keterangan').value.trim(),
-  updated_at:new Date().toISOString()
- };
+ tombol.disabled = true;
+ tombol.textContent = 'Menyimpan...';
+ $('pesan').textContent = 'Sedang menyimpan jadwal dan foto...';
 
- let result;
+ try{
+  // Upload foto dahulu jika ada foto baru
+  const fotoUrl = await uploadFotoDokter();
 
- if(id){
-  result = await supabaseClient
-   .from('jadwal_dokter_live')
-   .update(payload)
-   .eq('id',id);
- }else{
-  result = await supabaseClient
-   .from('jadwal_dokter_live')
-   .insert(payload);
+  const payload = {
+   nama_dokter:$('nama').value.trim(),
+   foto_url:fotoUrl,
+   poli:$('poli').value,
+   tanggal:$('tanggal').value,
+   hari:$('hari').value,
+   jam_mulai:$('mulai').value || null,
+   jam_selesai:$('selesai').value || null,
+   status:$('status').value,
+   keterangan:$('keterangan').value.trim(),
+   updated_at:new Date().toISOString()
+  };
+
+  let result;
+
+  if(id){
+   result = await supabaseClient
+    .from('jadwal_dokter_live')
+    .update(payload)
+    .eq('id',id);
+  }else{
+   result = await supabaseClient
+    .from('jadwal_dokter_live')
+    .insert(payload);
+  }
+
+  if(result.error){
+   throw new Error(result.error.message);
+  }
+
+  $('pesan').textContent = 'Jadwal dan foto dokter berhasil disimpan.';
+
+  resetForm();
+  $('pesan').textContent = 'Jadwal dan foto dokter berhasil disimpan.';
+
+  await muatData();
+
+ }catch(error){
+  $('pesan').textContent = 'Gagal: ' + error.message;
+ }finally{
+  tombol.disabled = false;
+  tombol.textContent = $('id').value ? 'Update Jadwal' : 'Simpan Jadwal';
  }
-
- if(result.error){
-  $('pesan').textContent='Gagal: '+result.error.message;
-  return;
- }
-
- $('pesan').textContent='Jadwal berhasil disimpan.';
- resetForm();
- await muatData();
 });
 
 function editJadwal(id){
@@ -297,17 +473,23 @@ function editJadwal(id){
  if(!x)return;
 
  $('id').value=x.id;
- $('nama').value=x.nama_dokter;
- $('poli').value=x.poli;
- $('tanggal').value=x.tanggal;
- $('hari').value=x.hari;
+ $('nama').value=x.nama_dokter || '';
+ $('poli').value=x.poli || '';
+ $('tanggal').value=x.tanggal || '';
+ $('hari').value=x.hari || '';
  $('mulai').value=x.jam_mulai || '';
  $('selesai').value=x.jam_selesai || '';
- $('status').value=x.status;
+ $('status').value=x.status || 'Bertugas';
  $('keterangan').value=x.keterangan || '';
+
+ // Simpan alamat foto lama agar tidak hilang saat edit
+ $('fotoLama').value=x.foto_url || '';
+ $('fileFoto').value='';
+ $('previewFoto').src=fotoAman(x.foto_url);
 
  $('judulForm').textContent='Edit Jadwal Dokter';
  $('simpan').textContent='Update Jadwal';
+
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -330,9 +512,12 @@ async function hapusJadwal(id){
 function resetForm(){
  $('formJadwal').reset();
  $('id').value='';
+ $('fotoLama').value='';
+ $('fileFoto').value='';
+ $('previewFoto').src=fotoDefault();
+
  $('judulForm').textContent='Tambah Jadwal Dokter';
  $('simpan').textContent='Simpan Jadwal';
- $('pesan').textContent='';
 }
 
 supabaseClient
