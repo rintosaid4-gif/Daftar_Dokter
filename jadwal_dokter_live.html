@@ -3,8 +3,8 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jadwal Dokter LIVE - WMC</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Dokter - WMC</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="koneksi.js"></script>
@@ -14,102 +14,282 @@
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#f1f5f9;
- color:#172033;
+ background:#e9edef;
+ color:#202c33;
 }
 header{
- background:linear-gradient(120deg,#075985,#0e7490);
+ background:#075e54;
  color:white;
- padding:28px 20px;
+ padding:13px 16px;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-.header-inner{max-width:1100px;margin:auto}
-header h1{margin:0 0 8px;font-size:25px}
-header p{margin:0;font-size:13px;opacity:.9}
-.container{max-width:1100px;margin:auto;padding:20px}
-.toolbar{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;flex-wrap:wrap;margin-bottom:18px;
+.header{
+ max-width:850px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ gap:12px;
 }
-.live{
- display:flex;align-items:center;gap:7px;
- color:#15803d;font-weight:bold;font-size:13px;
+.logo{
+ width:43px;height:43px;
+ border-radius:50%;
+ background:#d9fdd3;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#075e54;
+ font-weight:bold;
+ font-size:20px;
 }
-.dot{
- width:9px;height:9px;border-radius:50%;
- background:#16a34a;
- box-shadow:0 0 0 4px #bbf7d0;
+.header-title{flex:1}
+.header-title h2{font-size:18px;margin:0 0 4px}
+.header-title small{color:#d0f4e9;font-size:12px}
+.online{
+ font-size:11px;
+ background:#128c7e;
+ padding:7px 10px;
+ border-radius:20px;
 }
-button,select,input{
- border:1px solid #dbe2ea;
- border-radius:9px;padding:11px;
- background:white;font-size:14px;
+.container{
+ max-width:850px;
+ margin:auto;
+ min-height:calc(100vh - 70px);
+ background:#efeae2;
 }
-button{cursor:pointer;background:#0e7490;color:white;border:0}
-.filters{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
- margin-bottom:18px;
+.search-area{
+ background:white;
+ padding:13px;
+ border-bottom:1px solid #eee;
 }
-.filters input,.filters select{width:100%}
+.search{
+ width:100%;
+ padding:12px 15px;
+ border:0;
+ background:#f0f2f5;
+ border-radius:25px;
+ outline:none;
+ font-size:14px;
+}
 .summary{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin-bottom:20px;
+ display:flex;
+ gap:9px;
+ padding:12px;
+ overflow-x:auto;
 }
 .stat{
- background:white;padding:17px;border-radius:13px;
- box-shadow:0 3px 12px #00000008;
+ min-width:110px;
+ background:white;
+ border-radius:12px;
+ padding:12px;
 }
-.stat strong{display:block;font-size:26px;color:#0e7490}
-.stat span{font-size:12px;color:#64748b}
-.section-title{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;margin-bottom:14px;
+.stat strong{
+ display:block;
+ color:#075e54;
+ font-size:21px;
 }
-.section-title h2{font-size:18px;margin:0}
-.cards{
- display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+.stat small{color:#667781;font-size:11px}
+.section{
+ padding:10px 15px;
+ font-size:12px;
+ color:#667781;
+ font-weight:bold;
 }
+.doctor-list{background:white}
 .doctor{
- background:white;border-radius:14px;padding:18px;
- box-shadow:0 3px 12px #00000008;
- border-left:4px solid #0e7490;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:14px 13px;
+ border-bottom:1px solid #edf0f1;
+ cursor:pointer;
+ transition:.2s;
 }
-.doctor-top{
- display:flex;justify-content:space-between;
- gap:10px;align-items:flex-start;
+.doctor:hover{background:#f7fafa}
+.avatar{
+ width:57px;
+ height:57px;
+ flex-shrink:0;
+ border-radius:50%;
+ background:#d9fdd3;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#075e54;
+ font-size:22px;
+ font-weight:bold;
+ overflow:hidden;
 }
-.doctor h3{margin:0 0 7px;font-size:17px}
-.poli{font-size:13px;color:#64748b}
-.badge{
- display:inline-block;padding:6px 10px;border-radius:20px;
- font-size:11px;font-weight:bold;white-space:nowrap;
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
 }
-.Bertugas{background:#dcfce7;color:#15803d}
-.Pindah-Tugas{background:#dbeafe;color:#1d4ed8}
-.Cuti,.Izin{background:#fef3c7;color:#92400e}
-.Tidak-Bertugas{background:#fee2e2;color:#b91c1c}
-.info{
- display:grid;grid-template-columns:1fr 1fr;
- gap:10px;margin-top:17px;
+.doctor-content{
+ flex:1;
+ min-width:0;
 }
-.info div{
- background:#f8fafc;padding:10px;border-radius:9px;
+.doctor-name{
+ font-size:15px;
+ font-weight:bold;
+ margin-bottom:5px;
+ text-transform:capitalize;
 }
-.info small{display:block;color:#64748b;font-size:11px;margin-bottom:5px}
-.info strong{font-size:13px}
-.keterangan{
- margin-top:12px;padding-top:12px;
- border-top:1px solid #eee;font-size:12px;color:#64748b;
+.doctor-poli{
+ font-size:12px;
+ color:#667781;
+ margin-bottom:6px;
+}
+.doctor-bottom{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:8px;
+}
+.status{
+ font-size:10px;
+ font-weight:bold;
+ padding:5px 8px;
+ border-radius:20px;
+}
+.status-bertugas{background:#d9fdd3;color:#087e38}
+.status-pindah{background:#dbeafe;color:#1d4ed8}
+.status-lain{background:#fff3cd;color:#856404}
+.status-tidak{background:#fee2e2;color:#b91c1c}
+.timer{
+ font-size:11px;
+ color:#128c7e;
+ font-weight:bold;
+ font-variant-numeric:tabular-nums;
+}
+.timer.done{color:#dc2626}
+.timer.wait{color:#d97706}
+.detail-btn{
+ border:0;
+ border-radius:20px;
+ background:#e7f5f2;
+ color:#075e54;
+ padding:8px 11px;
+ font-size:11px;
+ font-weight:bold;
+ cursor:pointer;
+ white-space:nowrap;
 }
 .empty{
- background:white;text-align:center;padding:40px 15px;
- border-radius:14px;color:#64748b;
+ text-align:center;
+ padding:45px 20px;
+ color:#667781;
+ font-size:13px;
+ background:white;
 }
-footer{text-align:center;padding:25px;color:#94a3b8;font-size:11px}
-@media(max-width:650px){
- .cards{grid-template-columns:1fr}
- .summary{grid-template-columns:1fr 1fr}
- .filters{grid-template-columns:1fr}
- header h1{font-size:21px}
+.footer{
+ text-align:center;
+ padding:18px;
+ font-size:11px;
+ color:#8696a0;
+}
+
+/* POPUP */
+.modal{
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:100;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.modal.show{display:flex}
+.modal-card{
+ width:100%;
+ max-width:420px;
+ background:white;
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 15px 50px #0003;
+ animation:masuk .2s ease;
+}
+@keyframes masuk{
+ from{transform:translateY(20px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+.modal-head{
+ background:#075e54;
+ color:white;
+ padding:20px;
+ text-align:center;
+ position:relative;
+}
+.close{
+ position:absolute;
+ right:15px;
+ top:13px;
+ border:0;
+ background:transparent;
+ color:white;
+ font-size:25px;
+ cursor:pointer;
+}
+.modal-avatar{
+ width:85px;height:85px;
+ border-radius:50%;
+ margin:10px auto;
+ background:#d9fdd3;
+ color:#075e54;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:30px;
+ font-weight:bold;
+ overflow:hidden;
+}
+.modal-avatar img{
+ width:100%;height:100%;
+ object-fit:cover;
+}
+.modal-head h3{
+ margin:8px 0;
+ font-size:19px;
+ text-transform:capitalize;
+}
+.modal-head p{margin:5px 0;font-size:12px;color:#d4eee8}
+.modal-body{padding:18px}
+.detail-row{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:12px 0;
+ border-bottom:1px solid #eee;
+ font-size:13px;
+}
+.detail-row span{color:#667781}
+.detail-row strong{text-align:right}
+.modal-note{
+ background:#f0f7f5;
+ padding:13px;
+ border-radius:10px;
+ margin-top:15px;
+ font-size:13px;
+}
+.modal-footer{
+ padding:0 18px 18px;
+}
+.modal-footer button{
+ width:100%;
+ border:0;
+ background:#075e54;
+ color:white;
+ padding:13px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+@media(max-width:500px){
+ .doctor{gap:10px}
+ .avatar{width:49px;height:49px}
+ .detail-btn{padding:8px}
 }
 </style>
 </head>
@@ -117,105 +297,222 @@ footer{text-align:center;padding:25px;color:#94a3b8;font-size:11px}
 <body>
 
 <header>
- <div class="header-inner">
-  <h1>Jadwal Dokter WMC</h1>
-  <p>WEBDABAY MEDICAL CENTER · INFORMASI PELAYANAN DOKTER</p>
+ <div class="header">
+  <div class="logo">W</div>
+  <div class="header-title">
+   <h2>WMC Dokter</h2>
+   <small>Informasi Pelayanan Dokter</small>
+  </div>
+  <div class="online">● LIVE</div>
  </div>
 </header>
 
 <div class="container">
 
- <div class="toolbar">
-  <div>
-   <div class="live"><span class="dot"></span> JADWAL LIVE AKTIF</div>
-   <small id="update" style="color:#64748b">Menghubungkan...</small>
-  </div>
-  <button onclick="muatJadwal()">↻ Refresh</button>
+ <div class="search-area">
+  <input class="search" id="cari"
+   placeholder="Cari nama dokter atau poli..."
+   oninput="tampilkan()">
  </div>
 
  <div class="summary">
   <div class="stat">
    <strong id="total">0</strong>
-   <span>Total Jadwal</span>
+   <small>Total Jadwal</small>
   </div>
   <div class="stat">
    <strong id="aktif">0</strong>
-   <span>Dokter Bertugas</span>
+   <small>Bertugas</small>
   </div>
   <div class="stat">
-   <strong id="nonaktif">0</strong>
-   <span>Status Lainnya</span>
+   <strong id="lain">0</strong>
+   <small>Status Lain</small>
   </div>
  </div>
 
- <div class="filters">
-  <input type="search" id="cari"
-   placeholder="Cari nama dokter atau poli..."
-   oninput="tampilkan()">
-
-  <select id="filterTanggal" onchange="tampilkan()">
-   <option value="mendatang">Hari ini dan selanjutnya</option>
-   <option value="semua">Semua tanggal</option>
-   <option value="hariini">Hari ini saja</option>
-  </select>
+ <div class="section">
+  DAFTAR JADWAL DOKTER
+  <span id="waktuUpdate" style="float:right;font-weight:normal">
+   Menghubungkan...
+  </span>
  </div>
 
- <div class="section-title">
-  <h2>Daftar Jadwal Dokter</h2>
-  <small id="jumlah" style="color:#64748b">0 jadwal</small>
- </div>
-
- <div class="cards" id="daftar">
+ <div class="doctor-list" id="daftar">
   <div class="empty">Memuat jadwal dokter...</div>
+ </div>
+
+ <div class="footer">
+  Sistem Informasi Wedabay Medical Center<br>
+  Jadwal tersinkronisasi otomatis
  </div>
 
 </div>
 
-<footer>
- Sistem Informasi Wedabay Medical Center<br>
- Jadwal diperbarui otomatis melalui Supabase Realtime.
-</footer>
+<!-- POPUP DETAIL -->
+<div class="modal" id="modal" onclick="tutupLuar(event)">
+ <div class="modal-card">
+
+  <div class="modal-head">
+   <button class="close" onclick="tutupDetail()">×</button>
+   <div class="modal-avatar" id="modalFoto">W</div>
+   <h3 id="modalNama">Nama Dokter</h3>
+   <p id="modalPoli">Poli</p>
+   <span class="status status-bertugas" id="modalStatus">BERTUGAS</span>
+  </div>
+
+  <div class="modal-body">
+
+   <div class="detail-row">
+    <span>Tanggal Tugas</span>
+    <strong id="modalTanggal">-</strong>
+   </div>
+
+   <div class="detail-row">
+    <span>Hari</span>
+    <strong id="modalHari">-</strong>
+   </div>
+
+   <div class="detail-row">
+    <span>Jam Mulai</span>
+    <strong id="modalMulai">-</strong>
+   </div>
+
+   <div class="detail-row">
+    <span>Jam Selesai</span>
+    <strong id="modalSelesai">-</strong>
+   </div>
+
+   <div class="detail-row">
+    <span>Waktu Berjalan</span>
+    <strong id="modalTimer">-</strong>
+   </div>
+
+   <div class="modal-note">
+    <strong>Keterangan Tugas</strong>
+    <p id="modalKeterangan">Tidak ada keterangan</p>
+   </div>
+
+  </div>
+
+  <div class="modal-footer">
+   <button onclick="tutupDetail()">Tutup Detail</button>
+  </div>
+
+ </div>
+</div>
 
 <script>
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-let jadwal = [];
-let channel = null;
+let jadwal=[];
+let dokterDipilih=null;
+let channel=null;
 
-function tanggalLokal(){
- const d = new Date();
- const y = d.getFullYear();
- const m = String(d.getMonth()+1).padStart(2,'0');
- const t = String(d.getDate()).padStart(2,'0');
- return `${y}-${m}-${t}`;
+function hariIni(){
+ const d=new Date();
+ return [
+  d.getFullYear(),
+  String(d.getMonth()+1).padStart(2,'0'),
+  String(d.getDate()).padStart(2,'0')
+ ].join('-');
 }
 
-function aman(v){
- return String(v ?? '').replace(/[&<>"']/g,c=>({
- '&':'&amp;',
- '<':'&lt;',
- '>':'&gt;',
- '"':'&quot;',
- "'":'&#39;'
+function escapeHTML(v){
+ return String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
  })[c]);
 }
 
-function formatTanggal(t){
+function fotoDokter(x){
+ const foto=x.foto_url||x.foto||x.avatar_url||'';
+ if(foto && /^https?:\/\//i.test(foto)){
+  return `<img src="${escapeHTML(foto)}" alt="Foto dokter"
+   onerror="this.parentElement.innerHTML='${inisial(x.nama_dokter)}'">`;
+ }
+ return inisial(x.nama_dokter);
+}
+
+function inisial(nama){
+ return escapeHTML(
+  String(nama||'W').trim().split(/\s+/)
+   .slice(0,2).map(x=>x[0]).join('').toUpperCase()
+ );
+}
+
+function tanggalFormat(t){
  if(!t)return '-';
- const d = new Date(t+'T12:00:00');
- return d.toLocaleDateString('id-ID',{
+ return new Date(t+'T12:00:00').toLocaleDateString('id-ID',{
   day:'numeric',month:'long',year:'numeric'
  });
 }
 
-function formatJam(t){
- if(!t)return '-';
- return String(t).slice(0,5);
+function waktu(t){
+ return t?String(t).substring(0,5):'-';
+}
+
+function waktuJadwal(x){
+ if(!x.tanggal||!x.jam_mulai||!x.jam_selesai)
+  return {text:'Jam belum ditentukan',type:'wait'};
+
+ const awal=new Date(x.tanggal+'T'+x.jam_mulai);
+ let akhir=new Date(x.tanggal+'T'+x.jam_selesai);
+
+ if(akhir<=awal) akhir.setDate(akhir.getDate()+1);
+
+ const sekarang=new Date();
+
+ if(sekarang<awal){
+  const sisa=awal-sekarang;
+  return {
+   text:'Mulai dalam '+durasi(sisa),
+   type:'wait'
+  };
+ }
+
+ if(sekarang>=akhir){
+  return {text:'Waktu tugas selesai',type:'done'};
+ }
+
+ return {
+  text:'Berjalan '+durasi(sekarang-awal),
+  type:'active'
+ };
+}
+
+function durasi(ms){
+ const total=Math.max(0,Math.floor(ms/1000));
+ const jam=Math.floor(total/3600);
+ const menit=Math.floor((total%3600)/60);
+ const detik=total%60;
+
+ return [
+  String(jam).padStart(2,'0'),
+  String(menit).padStart(2,'0'),
+  String(detik).padStart(2,'0')
+ ].join(':');
+}
+
+function kelasStatus(status){
+ if(status==='Bertugas')return 'status-bertugas';
+ if(status==='Pindah Tugas')return 'status-pindah';
+ if(status==='Tidak Bertugas')return 'status-tidak';
+ return 'status-lain';
+}
+
+function hitungRingkasan(){
+ $('total').textContent=jadwal.length;
+ $('aktif').textContent=jadwal.filter(x=>
+  x.status==='Bertugas' &&
+  waktuJadwal(x).type==='active'
+ ).length;
+ $('lain').textContent=jadwal.filter(x=>
+  x.status!=='Bertugas' ||
+  waktuJadwal(x).type!=='active'
+ ).length;
 }
 
 async function muatJadwal(){
- $('update').textContent='Memperbarui data...';
-
  const {data,error}=await supabaseClient
   .from('jadwal_dokter_live')
   .select('*')
@@ -224,103 +521,148 @@ async function muatJadwal(){
 
  if(error){
   $('daftar').innerHTML=
-   `<div class="empty">Gagal mengambil jadwal: ${aman(error.message)}</div>`;
-  $('update').textContent='Gagal memperbarui';
+   `<div class="empty">Gagal memuat: ${escapeHTML(error.message)}</div>`;
+  $('waktuUpdate').textContent='Koneksi gagal';
   return;
  }
 
  jadwal=data||[];
  tampilkan();
 
- $('update').textContent=
-  'Terakhir diperbarui: '+new Date().toLocaleTimeString('id-ID');
+ $('waktuUpdate').textContent=
+  'Diperbarui '+new Date().toLocaleTimeString('id-ID');
 }
 
 function tampilkan(){
  const q=$('cari').value.toLowerCase().trim();
- const filter=$('filterTanggal').value;
- const hariIni=tanggalLokal();
 
- const hasil=jadwal.filter(x=>{
-  const cocokNama=(x.nama_dokter||'').toLowerCase().includes(q);
-  const cocokPoli=(x.poli||'').toLowerCase().includes(q);
+ const hasil=jadwal.filter(x=>
+  (x.nama_dokter||'').toLowerCase().includes(q)||
+  (x.poli||'').toLowerCase().includes(q)
+ );
 
-  let cocokTanggal=true;
-
-  if(filter==='mendatang'){
-   cocokTanggal=x.tanggal>=hariIni;
-  }
-
-  if(filter==='hariini'){
-   cocokTanggal=x.tanggal===hariIni;
-  }
-
-  return (cocokNama||cocokPoli)&&cocokTanggal;
- });
-
- $('total').textContent=jadwal.length;
- $('aktif').textContent=jadwal.filter(x=>x.status==='Bertugas').length;
- $('nonaktif').textContent=jadwal.filter(x=>x.status!=='Bertugas').length;
- $('jumlah').textContent=hasil.length+' jadwal';
+ hitungRingkasan();
 
  if(!hasil.length){
   $('daftar').innerHTML=`
-   <div class="empty" style="grid-column:1/-1">
+   <div class="empty">
     <h3>Belum ada jadwal dokter</h3>
-    <p>Jadwal dokter akan muncul di sini setelah admin menyimpannya.</p>
+    Jadwal akan muncul setelah admin menambahkan data.
    </div>`;
   return;
  }
 
  $('daftar').innerHTML=hasil.map(x=>{
-  const status=String(x.status||'').replaceAll(' ','-');
+  const timer=waktuJadwal(x);
+  const status=kelasStatus(x.status);
 
   return `
-   <div class="doctor">
-    <div class="doctor-top">
-     <div>
-      <h3>${aman(x.nama_dokter)}</h3>
-      <div class="poli">${aman(x.poli)}</div>
-     </div>
-     <span class="badge ${aman(status)}">${aman(x.status)}</span>
-    </div>
+   <div class="doctor" data-id="${escapeHTML(x.id)}">
 
-    <div class="info">
-     <div>
-      <small>Tanggal Tugas</small>
-      <strong>${aman(formatTanggal(x.tanggal))}</strong>
-     </div>
-     <div>
-      <small>Hari</small>
-      <strong>${aman(x.hari)}</strong>
-     </div>
-     <div>
-      <small>Jam Mulai</small>
-      <strong>${aman(formatJam(x.jam_mulai))}</strong>
-     </div>
-     <div>
-      <small>Jam Selesai</small>
-      <strong>${aman(formatJam(x.jam_selesai))}</strong>
+    <div class="avatar">${fotoDokter(x)}</div>
+
+    <div class="doctor-content">
+     <div class="doctor-name">${escapeHTML(x.nama_dokter)}</div>
+     <div class="doctor-poli">${escapeHTML(x.poli)}</div>
+
+     <div class="doctor-bottom">
+      <span class="status ${status}">
+       ${escapeHTML(x.status)}
+      </span>
+      <span class="timer ${timer.type==='done'?'done':timer.type==='wait'?'wait':''}"
+       data-timer="${escapeHTML(x.id)}">
+       ${escapeHTML(timer.text)}
+      </span>
      </div>
     </div>
 
-    ${x.keterangan?`
-     <div class="keterangan">
-      Keterangan: ${aman(x.keterangan)}
-     </div>`:''}
+    <button class="detail-btn" type="button"
+     data-detail="${escapeHTML(x.id)}">
+     Lihat Detail
+    </button>
+
    </div>
   `;
  }).join('');
 }
 
-// Sinkronisasi otomatis dari database
-function aktifkanRealtime(){
- if(channel){
-  supabaseClient.removeChannel(channel);
+function bukaDetail(id){
+ const x=jadwal.find(a=>String(a.id)===String(id));
+ if(!x)return;
+
+ dokterDipilih=x;
+
+ $('modalFoto').innerHTML=fotoDokter(x);
+ $('modalNama').textContent=x.nama_dokter||'-';
+ $('modalPoli').textContent=x.poli||'-';
+
+ $('modalStatus').textContent=x.status||'-';
+ $('modalStatus').className='status '+kelasStatus(x.status);
+
+ $('modalTanggal').textContent=tanggalFormat(x.tanggal);
+ $('modalHari').textContent=x.hari||'-';
+ $('modalMulai').textContent=waktu(x.jam_mulai);
+ $('modalSelesai').textContent=waktu(x.jam_selesai);
+ $('modalKeterangan').textContent=x.keterangan||'Tidak ada keterangan';
+
+ perbaruiTimerPopup();
+
+ $('modal').classList.add('show');
+}
+
+function perbaruiTimerPopup(){
+ if(!dokterDipilih)return;
+ $('modalTimer').textContent=waktuJadwal(dokterDipilih).text;
+}
+
+function tutupDetail(){
+ $('modal').classList.remove('show');
+ dokterDipilih=null;
+}
+
+function tutupLuar(e){
+ if(e.target===$('modal'))tutupDetail();
+}
+
+$('daftar').addEventListener('click',e=>{
+ const tombol=e.target.closest('[data-detail]');
+ const kartu=e.target.closest('.doctor');
+
+ if(tombol){
+  bukaDetail(tombol.dataset.detail);
+ }else if(kartu){
+  bukaDetail(kartu.dataset.id);
  }
+});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')tutupDetail();
+});
+
+// Timer berjalan setiap detik tanpa mengambil ulang database
+setInterval(()=>{
+ document.querySelectorAll('[data-timer]').forEach(el=>{
+  const x=jadwal.find(a=>String(a.id)===el.dataset.timer);
+  if(!x)return;
+
+  const timer=waktuJadwal(x);
+  el.textContent=timer.text;
+  el.className='timer '+(
+   timer.type==='done'?'done':
+   timer.type==='wait'?'wait':''
+  );
+ });
+
+ hitungRingkasan();
+ perbaruiTimerPopup();
+},1000);
+
+// Realtime Supabase
+function realtime(){
+ if(channel)supabaseClient.removeChannel(channel);
 
  channel=supabaseClient
-  .channel('jadwal-dokter-live-wmc')
+  .channel('wmc-wa-dokter')
   .on('postgres_changes',{
    event:'*',
    schema:'public',
@@ -330,17 +672,16 @@ function aktifkanRealtime(){
   })
   .subscribe(status=>{
    if(status==='SUBSCRIBED'){
-    $('update').textContent='Terhubung · LIVE AKTIF';
+    $('waktuUpdate').textContent='● LIVE TERHUBUNG';
    }
   });
 }
 
-// Periksa kembali saat halaman dibuka dari background
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)muatJadwal();
 });
 
-aktifkanRealtime();
+realtime();
 muatJadwal();
 </script>
 
